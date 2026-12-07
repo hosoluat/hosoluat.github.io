@@ -1159,6 +1159,7 @@ function toVerdict(){gc(RS.rep>0?'choi/thang-vu':'choi/thua-vu',(RS.rep>0?'Thắ
 function verdictHtml(){const w=RS.rep>0,r=Math.max(RS.rep,0);const rank=r>=5?'Xuất sắc':r>=3?'Đạt':w?'Thắng sát nút':'Cần ôn lại';
   return `<div class="vd"><div class="stp ${w?'w':'l'}">${w?'THẮNG KIỆN':'THUA KIỆN'}</div>
   <p style="color:var(--mu);max-width:65ch">${esc(w?K.winT:K.loseT)} Uy tín còn lại ${r}/5, xếp loại <b style="color:var(--tx)">${rank}</b>.</p>
+  ${svBlock()}
   ${ghiDanhHtml(w)}
   <div class="rep"><div class="hd"><span class="mono">BÁO CÁO ĐIỀU TRA · ${caseCode(K.id)}</span><span class="mono">${esc(K.title)}</span></div>
    <div class="dh"><div><h3 style="font-size:16px">Chứng cứ then chốt</h3><ul style="color:var(--mu);padding-left:18px">${K.key.map(i=>`<li>${esc(byId(K.ev,i).title)}${RS.pins.includes(i)?' (bạn đã ghim)':''}</li>`).join('')}</ul><p class="mono">${esc(K.keyNote)}</p></div>
@@ -1167,7 +1168,7 @@ function verdictHtml(){const w=RS.rep>0,r=Math.max(RS.rep,0);const rank=r>=5?'Xu
    <h3 style="font-size:16px;margin-top:14px;color:var(--gold)">Phân tích pháp lý</h3>${K.ana.map(p=>`<p style="color:var(--mu);font-size:14px">${p}</p>`).join('')}</div>
   ${lessonHtml()}
   ${unlockHtml(w)}
-  <div class="row"><button class="btn" onclick="toSurvey()">Làm khảo sát 1 phút</button><a class="btn g" href="#/library/${K.chap}">Về chương</a><button class="btn g" onclick="replayCase()">Chơi lại vụ này</button></div></div>`;
+  <div class="row"><a class="btn g" href="#/library/${K.chap}">Về chương</a><button class="btn g" onclick="replayCase()">Chơi lại vụ này</button></div></div>`;
 }
 function replayCase(){room(K.id)}
 function lessonHtml(){const L=LEARN[K.id];if(!L)return '';const bk=SHELF.find(x=>x.k===K.chap);RS.qz=RS.qz||{};
@@ -1194,7 +1195,16 @@ const SQ=[
 {k:'pro',q:()=>`Gói Pro (mở toàn bộ chương, bẫy khó hơn, hỏi AI không giới hạn) giá ${PR[RS.pv]} đồng/tháng. Bạn sẽ:`,o:['Đăng ký ngay','Cân nhắc','Không đăng ký']},
 {k:'txt',q:'Điều gì khiến bạn chưa muốn dùng thường xuyên? (không bắt buộc)',t:1}];
 function toSurvey(){RS.stage='survey';if(!RS.pv)RS.pv=Math.random()<.5?'A':'B';renderRoom()}
-function svSet(i,j){RS.sv[SQ[i].k]=j;renderRoom()}
+function svSet(i,j){RS.sv[SQ[i].k]=j;if(RS.stage==='verdict')vdRe();else renderRoom()}
+function vdRe(){const y=window.scrollY;app.innerHTML=verdictHtml();window.scrollTo(0,y)}
+function svBlock(){if(!RS.pv)RS.pv=Math.random()<.5?'A':'B';RS.sv=RS.sv||{};
+  if(RS.sent==='ok'||RS.sent==='dang')return `<div class="rep" style="margin:16px 0;border-color:var(--ok)"><div class="hd"><span class="mono" style="color:var(--ok)">KHẢO SÁT NHANH</span></div><p style="color:var(--tx)">${RS.sent==='ok'?'Câu trả lời đã được gửi tới nhóm. Cảm ơn bạn đã giúp HoSoLuat tốt hơn!':'Đang gửi câu trả lời...'}</p></div>`;
+  if(RS.sent==='loi')return `<div class="rep" style="margin:16px 0;border-color:var(--rw)"><div class="hd"><span class="mono" style="color:var(--rw)">KHẢO SÁT NHANH</span></div><p style="color:var(--mu);font-size:14px">Chưa gửi tự động được. Bạn sao chép đoạn dưới đây và dán vào form nhóm gửi bạn nhé.</p><textarea class="rs" id="res" readonly>${esc(resultText())}</textarea><div class="row"><button class="btn" id="cp" onclick="copyRes()">Sao chép kết quả</button><button class="btn g" onclick="sendSurvey()">Thử gửi lại</button></div></div>`;
+  const ok=SQ.every(q=>q.t||RS.sv[q.k]!==undefined);
+  return `<div class="rep" style="margin:16px 0;border-color:var(--red)"><div class="hd"><span class="mono" style="color:var(--rw)">KHẢO SÁT NHANH · KHOẢNG 1 PHÚT</span><span class="mono">ẩn danh</span></div>
+  <p style="color:var(--mu);font-size:14px">Bạn vừa chơi xong, cho nhóm xin cảm nhận ngay nhé. Không hỏi họ tên hay liên hệ; dùng cho tiểu luận môn Khởi nghiệp và Đổi mới sáng tạo. Gói Pro trong bản thử nghiệm chưa thu tiền thật.</p>
+  ${SQ.map((q,i)=>`<div class="sq"><h3>${typeof q.q==='function'?q.q():q.q}</h3>${q.t?`<textarea oninput="RS.sv.txt=this.value">${esc(RS.sv.txt||'')}</textarea>`:`<div class="oo">${q.o.map((o,j)=>`<button aria-pressed="${RS.sv[q.k]===j}" onclick="svSet(${i},${j})">${o}</button>`).join('')}</div>`}</div>`).join('')}
+  <div class="row"><button class="btn" ${ok?'':'disabled'} onclick="sendSurvey()">Gửi câu trả lời</button>${ok?'':'<span class="mono">Trả lời đủ câu bắt buộc để gửi.</span>'}</div></div>`}
 function surveyHtml(){const ok=SQ.every(q=>q.t||RS.sv[q.k]!==undefined);
   return `<div class="vd"><h2>Khảo sát 1 phút</h2><p style="color:var(--mu)">Ẩn danh, không hỏi họ tên hay liên hệ. Dùng cho tiểu luận môn Khởi nghiệp và Đổi mới sáng tạo. Gói Pro trong bản thử nghiệm chưa thu tiền thật.</p>
   ${SQ.map((q,i)=>`<div class="sq"><h3>${typeof q.q==='function'?q.q():q.q}</h3>${q.t?`<textarea oninput="RS.sv.txt=this.value">${esc(RS.sv.txt)}</textarea>`:`<div class="oo">${q.o.map((o,j)=>`<button aria-pressed="${RS.sv[q.k]===j}" onclick="svSet(${i},${j})">${o}</button>`).join('')}</div>`}</div>`).join('')}
@@ -1210,12 +1220,13 @@ function joinShow(){if(hslName()||hslAsked())return;const d=document.createEleme
 function joinGo(){const n=($('#jnn').value||'').trim().slice(0,30);if(!n){$('#jnm').textContent='Nhập biệt danh hoặc bấm Bỏ qua.';return}hslSetName(n);try{localStorage.setItem('hsl_asked','1')}catch(e){}gc('ghi-danh/vao-web','Ghi danh khi vào web');hslPost({type:'join',name:n}).catch(()=>{});$('#jn').remove()}
 function joinSkip(){try{localStorage.setItem('hsl_asked','1')}catch(e){}gc('ghi-danh/bo-qua','Bỏ qua ghi danh');$('#jn').remove()}
 function hslPost(o){return fetch(HSL_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})}
-function sendSurvey(){RS.stage='thanks';RS.sent='dang';renderRoom();gc('khao-sat/gui','Gửi khảo sát '+K.id);
-  hslPost({type:'survey',line:resultText()}).then(()=>{RS.sent='ok';if(RS.stage==='thanks')renderRoom()}).catch(()=>{RS.sent='loi';if(RS.stage==='thanks')renderRoom()})}
+function sendSurvey(){const inl=RS.stage==='verdict';if(!inl)RS.stage='thanks';RS.sent='dang';inl?vdRe():renderRoom();gc('khao-sat/gui','Gửi khảo sát '+K.id);
+  const re=()=>{if(RS.stage==='verdict')vdRe();else if(RS.stage==='thanks')renderRoom()};
+  hslPost({type:'survey',line:resultText()}).then(()=>{RS.sent='ok';re()}).catch(()=>{RS.sent='loi';re()})}
 function ghiDanh(){const v=($('#vdn')||{}).value||'';const n=v.trim().slice(0,30);if(!n){$('#vdm').textContent='Nhập biệt danh trước nhé.';return}
   const r=Math.max(RS.rep,0);const rank=r>=5?'Xuất sắc':r>=3?'Đạt':'Thắng sát nút';$('#vdb').disabled=true;$('#vdm').textContent='Đang ghi danh...';gc('choi/ghi-danh','Ghi danh '+K.id);
   hslPost({type:'name',name:n,id:K.id,title:K.title,rank:rank,rep:r}).then(()=>{hslSetName(n);RS.named=n;$('#vdm').textContent='Đã ghi danh "'+n+'" vào Sổ vinh danh.'}).catch(()=>{$('#vdb').disabled=false;$('#vdm').textContent='Chưa gửi được, thử lại sau.'})}
-function ghiDanhHtml(w){if(!w)return'';if(!RS.named&&hslName()&&!RS.autoNamed){RS.autoNamed=1;setTimeout(()=>{const r=Math.max(RS.rep,0);hslPost({type:'name',name:hslName(),id:K.id,title:K.title,rank:r>=5?'Xuất sắc':r>=3?'Đạt':'Thắng sát nút',rep:r}).then(()=>{RS.named=hslName();if(RS.stage==='verdict')renderRoom()}).catch(()=>{})},0);gc('choi/ghi-danh','Ghi danh '+K.id)}return `<div class="rep" style="margin:16px 0;border-color:var(--gold)"><div class="hd"><span class="mono" style="color:var(--gold)">SỔ VINH DANH</span><span class="mono">không bắt buộc</span></div>
+function ghiDanhHtml(w){if(!w)return'';if(!RS.named&&hslName()&&!RS.autoNamed){RS.autoNamed=1;setTimeout(()=>{const r=Math.max(RS.rep,0);hslPost({type:'name',name:hslName(),id:K.id,title:K.title,rank:r>=5?'Xuất sắc':r>=3?'Đạt':'Thắng sát nút',rep:r}).then(()=>{RS.named=hslName();if(RS.stage==='verdict')vdRe()}).catch(()=>{})},0);gc('choi/ghi-danh','Ghi danh '+K.id)}return `<div class="rep" style="margin:16px 0;border-color:var(--gold)"><div class="hd"><span class="mono" style="color:var(--gold)">SỔ VINH DANH</span><span class="mono">không bắt buộc</span></div>
   ${RS.named?`<p style="color:var(--tx)">Đã ghi danh "${esc(RS.named)}".</p>`:`<p style="color:var(--mu);font-size:14px">Nhập biệt danh để lưu tên bạn vào danh sách người đã phá vụ này. Không nhập họ tên thật hay số điện thoại.</p>
   <div class="row" style="gap:8px;margin-top:8px"><input id="vdn" maxlength="30" value="${esc(hslName())}" placeholder="Biệt danh, ví dụ: Thám tử K48" style="flex:1;min-width:180px;background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:10px 12px;font:inherit"><button class="btn" id="vdb" onclick="ghiDanh()">Ghi danh</button></div><p class="mono" id="vdm" style="margin-top:6px"></p>`}</div>`}
 function thanksHtml(){if(RS.sent!=='loi')return `<div class="vd"><h2>Cảm ơn bạn</h2><p style="color:var(--mu)">${RS.sent==='ok'?'Câu trả lời đã được gửi tới nhóm. Cảm ơn bạn đã giúp HoSoLuat tốt hơn.':'Đang gửi câu trả lời...'}</p>
