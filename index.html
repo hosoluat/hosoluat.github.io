@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HồSơLuật · Hệ thống điều tra pháp lý</title>
+<link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="HồSơLuật · Hệ thống điều tra pháp lý">
+<meta property="og:description" content="Luyện tư duy pháp lý qua hồ sơ vụ án: đọc tài liệu, nối chứng cứ, tra luật còn hiệu lực rồi ra tòa.">
+<meta property="og:image" content="https://hosoluat.github.io/og.png">
+<meta property="og:url" content="https://hosoluat.github.io/">
+<meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -167,10 +174,16 @@ footer.ft .wrap{display:grid;gap:12px}
 .evb{max-height:380px;overflow:auto;margin-top:8px;border-top:1px dashed #0004;padding-top:6px;cursor:text;user-select:text}
 .evb .doc{background:transparent;box-shadow:none;padding:4px 2px;max-width:none;font-size:13.5px}
 .evb .doc h2{font-size:15px}.evb .doc .dd{margin-bottom:8px}
-.ck{list-style:none;padding:0;margin:10px 0 0;font-size:12.5px}
-.ck li{padding:4px 0 4px 20px;position:relative;color:var(--mu)}
-.ck li::before{content:"";position:absolute;left:0;top:8px;width:11px;height:11px;border:1px solid var(--bd)}
-.ck li.ok{color:var(--tx)}.ck li.ok::before{background:var(--ok);border-color:var(--ok)}
+.ckb{margin:14px 0 0;border:1px solid var(--red);background:#b52d2d14;padding:12px}
+.ckh{display:flex;justify-content:space-between;align-items:center;font:500 11px/1 var(--m);letter-spacing:1.5px;color:var(--rw);margin-bottom:8px}.ckh b{font:700 15px/1 var(--h);color:var(--tx);letter-spacing:0}
+.ck{list-style:none;padding:0;margin:0;font-size:13.5px}
+.ck li{display:flex;align-items:flex-start;gap:10px;padding:8px;margin:4px 0;color:var(--mu);border:1px solid transparent}
+.ck .cn{flex:0 0 22px;height:22px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font:700 12px/1 var(--m);color:var(--mu)}
+.ck .ct{flex:1;line-height:1.35}.ck em{font-style:normal;font-family:var(--m);font-size:12px;color:var(--mu);margin-left:4px}.ck small{display:block;font-size:12px;color:var(--mu);margin-top:3px}
+.ck li.ok{color:var(--tx)}.ck li.ok .cn{background:var(--ok);border-color:var(--ok);color:#fff}.ck li.ok .ct{text-decoration:line-through;text-decoration-color:#5d927d99}
+.ck li.cur{background:var(--card);border-color:var(--rw);color:var(--tx);font-weight:600}.ck li.cur .cn{background:var(--red);border-color:var(--red);color:#fff}.ck li.cur small{font-weight:400}
+.ck .tag{font:500 10px/1 var(--m);letter-spacing:1px;color:#fff;background:var(--red);padding:4px 6px;font-style:normal;white-space:nowrap;animation:ckp 1.6s ease-in-out infinite}
+@keyframes ckp{50%{opacity:.55}}.ckd{margin:8px 0 0;font-size:13px;color:var(--ok)}
 .pp{display:inline-flex;gap:4px;vertical-align:-1px;margin-left:6px}.pp i{width:10px;height:10px;border:2px solid var(--red);transform:rotate(45deg)}.pp i.f{background:var(--red)}
 .lq{max-width:560px}.lq h3{font-size:17px;line-height:1.3;margin:4px 0 6px}.lq .opt{font-size:14px}
 .tf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:10px 0}
@@ -248,6 +261,15 @@ a.ch:hover{border-color:var(--rw);border-top-color:var(--c2)}
 .mis .ml{font:700 11px var(--h);letter-spacing:.22em;color:var(--rw)}
 .mis .mr{font-size:12.5px;color:var(--gold);margin:6px 0 5px}
 .mis .mt2{font:600 15px/1.45 var(--b);color:#fff;margin:0}
+.lp{background:#fff;color:#1d1a14;--tx:#1d1a14;--mu:#5b5f66;--bd:#d9d4c7;--card:#f6f1e6;--gold:#8a6d2f;--ok:#2e6b4a;--rw:#b52d2d;border-right:1px solid #d9d4c7}
+.lp h3{color:#1d1a14}
+.lp .mis{background:#fdf3f2;border-color:#ecc3bf;border-left-color:#b52d2d;box-shadow:none}.lp .mis .mt2{color:#1d1a14}
+.lp .ckb{border:2px solid #b52d2d;background:#fff7f6;box-shadow:0 6px 18px #b52d2d26;padding:14px 12px}
+.lp .ckh{font-size:12px;color:#b52d2d}.lp .ckh b{font-size:18px}
+.lp .ck{font-size:14.5px}.lp .ck li{color:#3d3f44;background:#fff;border-color:#ece6d8}
+.lp .ck li.ok{color:#2e6b4a;background:#f1f7f3;border-color:#cfe3d6}
+.lp .ck li.cur{background:#fff;border:2px solid #b52d2d;color:#1d1a14}
+.lp .nv button:hover,.lp .nv button.on{background:#f6f1e6}.lp .btn.g:hover{background:#fdf3f2}
 .tb .lkb{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--rw)!important;color:#fff!important;background:#3a1a1c!important;font:600 13px var(--b)!important;padding:6px 12px!important}
 .tb .lkb b{font:500 11px var(--m);background:#0006;padding:1px 6px}
 .tb .lkb.on{background:var(--red)!important;animation:pulse 1.8s infinite}
@@ -296,7 +318,7 @@ a.ch:hover{border-color:var(--rw);border-top-color:var(--c2)}
 </head>
 <body>
 <nav class="top"><div class="wrap">
-<a class="logo" href="#/"><svg viewBox="0 0 32 32" fill="none" stroke="#E8E8E6" stroke-width="1.6"><path d="M7 4h13l6 6v18H7z"/><path d="M20 4v6h6" stroke="#B52D2D"/><circle cx="16" cy="19" r="4.5"/><path d="M16 14.5v-2M16 25.5v-2M11.5 19h-2M22.5 19h-2" stroke="#B52D2D"/></svg><span><b>HỒSƠLUẬT</b><small>LEGAL CASE FILE SYSTEM</small></span></a>
+<a class="logo" href="#/"><img src="icon.png" alt="" width="32" height="32" style="border-radius:50%;display:block"><span><b>HỒSƠLUẬT</b><small>LEGAL CASE FILE SYSTEM</small></span></a>
 <button class="burger" id="bg" aria-label="Menu">MENU</button>
 <div class="links" id="lk"><a href="#/" data-k="home">Trang chủ</a><a href="#/library" data-k="library">Hồ sơ vụ án</a><a href="#/how" data-k="how">Cách chơi</a><a href="#/giangvien" data-k="gv">Cổng giảng viên</a></div>
 </div></nav>
@@ -1004,12 +1026,8 @@ function renderRoom(){
     <div class="mis"><div class="ml">NHIỆM VỤ CỦA BẠN</div><p class="mr">Bạn là ${esc(K.role)}.</p><p class="mt2">${esc(K.task)}</p></div>
     <div class="mono">UY TÍN <span class="pp">${[0,1,2,3,4].map(i=>`<i class="${i<RS.rep?'f':''}"></i>`).join('')}</span></div>
     <div class="prog"><i style="width:${Math.round(nRead/tot*100)}%"></i></div>
-    <ul class="ck">
-     <li class="${nRead>=tot?'ok':''}">Đọc hết tài liệu (${nRead}/${tot})</li>
-     <li class="${RS.vl.length>=nl?'ok':''}">Nối dây đúng ${nl} cặp then chốt (${RS.vl.length}/${nl})</li>
-     <li class="${RS.pins.length===3?'ok':''}">Ghim 3 chứng cứ (${RS.pins.length}/3)</li>
-     <li class="${RS.law?'ok':''}">Ghim 1 điều luật làm căn cứ${chosen?`: <b>${esc(chosen.t.split(':')[0])}</b>`:''}</li>
-    </ul>
+    ${(()=>{const st=[[nRead>=tot,`Đọc hết tài liệu`,`${nRead}/${tot}`,'Bấm vào từng tài liệu trên bảng để mở'],[RS.vl.length>=nl,`Nối dây đúng ${nl} cặp then chốt`,`${RS.vl.length}/${nl}`,'Bấm nút Nối dây rồi chọn hai tài liệu liên quan'],[RS.pins.length===3,'Ghim 3 chứng cứ',`${RS.pins.length}/3`,'Mở tài liệu và bấm Ghim chứng cứ'],[!!RS.law,'Ghim 1 điều luật làm căn cứ',chosen?esc(chosen.t.split(':')[0]):'0/1','Tra hiệu lực điều luật trước khi chọn']];const cur=st.findIndex(x=>!x[0]);const dn=st.filter(x=>x[0]).length;
+     return `<div class="ckb"><div class="ckh"><span>VIỆC CẦN LÀM ĐỂ VÀO PHIÊN TÒA</span><b>${dn}/4</b></div><ol class="ck">${st.map((x,i)=>`<li class="${x[0]?'ok':''} ${i===cur?'cur':''}"><span class="cn">${x[0]?'✓':i+1}</span><span class="ct">${x[1]} <em>${x[2]}</em>${i===cur?`<small>${x[3]}</small>`:''}</span>${i===cur?'<i class="tag">LÀM TIẾP</i>':''}</li>`).join('')}</ol>${cur<0?'<p class="ckd">Đủ điều kiện. Bấm <b>Vào phiên tòa</b> trên thanh công cụ.</p>':''}</div>`})()}
     <div class="nv" style="margin-top:14px">
      ${K.ev.map(e=>`<button onclick="focusEv('${e.id}')"><span>${esc(e.title)}</span><em class="${RS.read[e.id]?'d':''}">${RS.read[e.id]?'ĐÃ ĐỌC':'CHƯA'}</em></button>`).join('')}
      ${K.law.map(l=>`<button onclick="focusEv('law_${l.id}')"><span>§ ${esc(l.t.split(':')[0])}</span><em class="${RS.law===l.id?'d':''}">${RS.law===l.id?'CĂN CỨ':''}</em></button>`).join('')}
