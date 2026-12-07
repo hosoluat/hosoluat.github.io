@@ -674,8 +674,9 @@ function caseArt(id){ // decorative board thumbnail
 // ---------- router ----------
 function parseHash(){const h=(location.hash||'#/').slice(1);const p=h.split('/').filter(Boolean);return p}
 function setActive(k){document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.dataset.k===k))}
+function gc(p,t){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:p,title:t||p,event:true})}catch(e){}}
 function route(){
-  const p=parseHash();$('#md').hidden=true;$('#lk').classList.remove('open');
+  const p=parseHash();gc('xem/'+(p.join('/')||'trang-chu'));$('#md').hidden=true;$('#lk').classList.remove('open');
   if(!p.length){setActive('home');return home()}
   if(p[0]==='library'){setActive('library');return p[1]?chapter(p[1]):library()}
   if(p[0]==='how'){setActive('how');return how()}
@@ -796,7 +797,7 @@ function how(){
   window.scrollTo(0,0);
 }
 function caseDetail(id){
-  const c=getCase(id);if(!c){location.hash='#/library';return}
+  const c=getCase(id);if(!c){location.hash='#/library';return}gc(c.free?'xem/ho-so-mien-phi':'xem/ho-so-pro',(c.free?'Hồ sơ miễn phí ':'Hồ sơ Pro ')+id);
   const bk=SHELF.find(x=>x.k===c.chap);
   if(!isUnlocked(id)){const o=ORDER[c.chap];const pv=getCase(o[o.indexOf(id)-1]);
     app.innerHTML=`<section class="blk"><div class="wrap"><div class="crumb"><a href="#/library">Kệ bộ luật</a> / <a href="#/library/${c.chap}">${bk.n}</a></div><div class="empty" style="margin-top:20px">${LOCK}<h2 style="margin:10px 0">Hồ sơ còn khóa</h2><p>Phá vụ "${esc(pv.title)}" để mở khóa hồ sơ này.</p><div class="row" style="justify-content:center"><a class="btn" href="#/case/${pv.id}">Đến vụ "${esc(pv.title)}"</a></div></div></div></section>`;return}
@@ -975,7 +976,7 @@ const isEv=id=>!!(K&&byId(K.ev,id));
 const nReadF=()=>K.ev.filter(e=>RS.read[e.id]).length;
 const LINKI='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
 function room(id){
-  K=getCase(id);if(!K){location.hash='#/library';return}
+  K=getCase(id);if(!K){location.hash='#/library';return}gc('choi/vao-ban-dieu-tra','Vào bảng điều tra '+id);
   const saved=load(id)||{};
   RS={read:saved.read||{},pins:saved.pins||[],law:saved.law||null,seen:saved.seen||{},looks:saved.looks!=null?saved.looks:2,
       vl:saved.vl||[],pos:{...defaultPos(K),...(saved.pos||{})},
@@ -1138,7 +1139,7 @@ async function askAI(){const q=($('#aiq').value||'').trim();if(!q||RS.ai.busy||R
   RS.ai.busy=false;renderRoom();
 }
 // ----- court -----
-function toCourt(){RS.stage='court';RS.round=0;RS.fb=null;RS.picks=[];renderRoom()}
+function toCourt(){gc('choi/vao-phien-toa','Vào phiên tòa '+K.id);RS.stage='court';RS.round=0;RS.fb=null;RS.picks=[];renderRoom()}
 const pinnedEv=()=>RS.pins.map(i=>byId(K.ev,i));
 function courtHtml(){
   const n=K.rd.length,head=`<div class="vd"><div class="crumb"><a href="#/room/${K.id}">← Bảng điều tra</a></div><div class="row" style="margin:10px 0"><span class="tag red">${caseCode(K.id)}</span><span class="tag">PHIÊN TÒA</span><span class="tag ${RS.rep>2?'ok':'red'}">Uy tín ${Math.max(RS.rep,0)}/5</span></div>`;
@@ -1154,7 +1155,7 @@ const fbBox=f=>`<div class="fb ${f.ok?'g':'b'}"><b style="font-family:var(--h);l
 function answer(p){const r=K.rd[RS.round];if(p===r.need){const cb=RS.vl.map(i=>LK().p[i]).find(L=>L&&(L.a===p||L.b===p));RS.fb={ok:true,t:r.g+(cb?' Luận điểm được củng cố bằng mối liên hệ bạn đã chứng minh: '+cb.s+'.':'')}}else{RS.rep--;RS.fb={ok:false,t:p==='none'?'Bạn im lặng. Đối phương giữ nguyên luận điểm và bạn mất 1 điểm uy tín.':r.b}}renderRoom()}
 function nextRound(){RS.round++;RS.fb=null;renderRoom()}
 function presentLaw(){const l=RS.law;if(l===K.ok)RS.fb={ok:true,t:K.okR};else if(byId(K.law,l).st==='bad'){RS.rep-=2;RS.fb={ok:false,t:K.badR}}else{RS.rep-=1;RS.fb={ok:false,t:K.naR}}renderRoom()}
-function toVerdict(){RS.stage='verdict';RS.qz={};const d=load(K.id)||{};RS.wasNew=!d.won&&RS.rep>0;d.done=1;if(RS.rep>0)d.won=1;store(K.id,{...d,read:RS.read,pins:RS.pins,law:RS.law,seen:RS.seen,looks:RS.looks,vl:RS.vl,pos:RS.pos});renderRoom()}
+function toVerdict(){gc(RS.rep>0?'choi/thang-vu':'choi/thua-vu',(RS.rep>0?'Thắng vụ ':'Thua vụ ')+K.id);RS.stage='verdict';RS.qz={};const d=load(K.id)||{};RS.wasNew=!d.won&&RS.rep>0;d.done=1;if(RS.rep>0)d.won=1;store(K.id,{...d,read:RS.read,pins:RS.pins,law:RS.law,seen:RS.seen,looks:RS.looks,vl:RS.vl,pos:RS.pos});renderRoom()}
 function verdictHtml(){const w=RS.rep>0,r=Math.max(RS.rep,0);const rank=r>=5?'Xuất sắc':r>=3?'Đạt':w?'Thắng sát nút':'Cần ôn lại';
   return `<div class="vd"><div class="stp ${w?'w':'l'}">${w?'THẮNG KIỆN':'THUA KIỆN'}</div>
   <p style="color:var(--mu);max-width:65ch">${esc(w?K.winT:K.loseT)} Uy tín còn lại ${r}/5, xếp loại <b style="color:var(--tx)">${rank}</b>.</p>
@@ -1209,5 +1210,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#md').hidden)cl
 $('#md').addEventListener('click',e=>{if(e.target===$('#md')){$('#md').hidden=true;if(RS)RS.ask=null}});
 route();
 </script>
+<style>.devby{position:fixed;right:18px;bottom:16px;z-index:9999;pointer-events:none;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2.5px;color:#E8E8E6;background:rgba(11,13,16,.82);border:1px solid #B52D2D;padding:7px 12px 7px 10px;box-shadow:0 0 14px rgba(224,68,68,.35);display:flex;align-items:center;gap:8px;animation:devglow 3s ease-in-out infinite}.devby i{width:7px;height:7px;border-radius:50%;background:#E04444;box-shadow:0 0 8px #E04444}.devby b{color:#C5A66B;font-weight:500}@keyframes devglow{50%{box-shadow:0 0 22px rgba(224,68,68,.55)}}@media(max-width:600px){.devby{font-size:9px;right:10px;bottom:10px;padding:5px 8px}}</style>
+<div class="devby" aria-label="Developed by tuanquan7"><i></i>DEVELOPED BY <b>TUANQUAN7</b></div>
+<script data-goatcounter="https://hosoluat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
