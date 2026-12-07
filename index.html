@@ -993,6 +993,11 @@ async function gvAct(ev){
 <script>
 // ---------- investigation room ----------
 let K=null, RS=null, SAMPLE=null, SAMPLE_TRIED=false;
+function arrangeBoard(){const adj={};RS.vl.forEach(i=>{const L=LK().p[i];if(!L)return;(adj[L.a]=adj[L.a]||[]).push(L.b);(adj[L.b]=adj[L.b]||[]).push(L.a)});
+  const seen={},groups=[];RS.vl.forEach(i=>{const L=LK().p[i];if(!L||seen[L.a])return;const g=[],q=[L.a];seen[L.a]=1;while(q.length){const v=q.shift();g.push(v);(adj[v]||[]).forEach(w=>{if(!seen[w]){seen[w]=1;q.push(w)}})}groups.push(g)});
+  let y=70;groups.forEach(g=>{g.forEach((id,j)=>{RS.pos[id]={x:30+(j%4)*200,y:y+Math.floor(j/4)*170}});y+=Math.ceil(g.length/4)*170+30});
+  const rest=K.ev.filter(e=>!seen[e.id]);if(rest.length&&groups.length)y+=10;rest.forEach((e,i)=>{RS.pos[e.id]={x:30+(i%3)*260,y:y+Math.floor(i/3)*170}});
+  RS.ex={};RS.sel=null;RS.px=0;RS.py=0}
 function defaultPos(c){const pos={};c.ev.forEach((e,i)=>{pos[e.id]={x:30+(i%2)*420+((i*37)%20),y:70+Math.floor(i/2)*170+((i*53)%24)}});c.law.forEach((l,i)=>{pos['law_'+l.id]={x:850,y:70+i*150}});pos.ai_box={x:850,y:90+c.law.length*150};return pos}
 const isEv=id=>!!(K&&byId(K.ev,id));
 const nReadF=()=>K.ev.filter(e=>RS.read[e.id]).length;
@@ -1132,7 +1137,7 @@ function answerLink(i){
   const q=RS.ask;if(!q)return;$('#md').hidden=true;RS.ask=null;
   if(i<0){toast(q.pi>=0?'Bạn bỏ nối. Thật ra hai tài liệu này có liên hệ quan trọng.':'Đúng, hai tài liệu này không liên quan.');renderRoom();return}
   const o=q.opts[i];
-  if(q.pi>=0&&o.k===q.pi){RS.vl.push(q.pi);persist();toast('Đã chứng minh: '+LK().p[q.pi].s);renderRoom();return}
+  if(q.pi>=0&&o.k===q.pi){RS.vl.push(q.pi);arrangeBoard();persist();toast('Đã chứng minh: '+LK().p[q.pi].s+'. Bảng đã tự sắp xếp.');renderRoom();return}
   RS.rep=Math.max(0,RS.rep-1);
   toast(q.pi>=0?'Hai tài liệu có liên hệ, nhưng lập luận chưa đúng. −1 uy tín':'Hai tài liệu này không chứng minh điều đó. −1 uy tín');
   renderRoom();
