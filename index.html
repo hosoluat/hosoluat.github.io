@@ -1159,6 +1159,7 @@ function toVerdict(){gc(RS.rep>0?'choi/thang-vu':'choi/thua-vu',(RS.rep>0?'Thắ
 function verdictHtml(){const w=RS.rep>0,r=Math.max(RS.rep,0);const rank=r>=5?'Xuất sắc':r>=3?'Đạt':w?'Thắng sát nút':'Cần ôn lại';
   return `<div class="vd"><div class="stp ${w?'w':'l'}">${w?'THẮNG KIỆN':'THUA KIỆN'}</div>
   <p style="color:var(--mu);max-width:65ch">${esc(w?K.winT:K.loseT)} Uy tín còn lại ${r}/5, xếp loại <b style="color:var(--tx)">${rank}</b>.</p>
+  ${ghiDanhHtml(w)}
   <div class="rep"><div class="hd"><span class="mono">BÁO CÁO ĐIỀU TRA · ${caseCode(K.id)}</span><span class="mono">${esc(K.title)}</span></div>
    <div class="dh"><div><h3 style="font-size:16px">Chứng cứ then chốt</h3><ul style="color:var(--mu);padding-left:18px">${K.key.map(i=>`<li>${esc(byId(K.ev,i).title)}${RS.pins.includes(i)?' (bạn đã ghim)':''}</li>`).join('')}</ul><p class="mono">${esc(K.keyNote)}</p></div>
    <div><h3 style="font-size:16px">Căn cứ pháp lý</h3><ul style="color:var(--mu);padding-left:18px"><li>${esc(K.okLaw)}${RS.law===K.ok?' (bạn đã chọn)':''}</li></ul><p class="mono">${esc(K.trapNote)}</p></div></div>
@@ -1197,19 +1198,39 @@ function svSet(i,j){RS.sv[SQ[i].k]=j;renderRoom()}
 function surveyHtml(){const ok=SQ.every(q=>q.t||RS.sv[q.k]!==undefined);
   return `<div class="vd"><h2>Khảo sát 1 phút</h2><p style="color:var(--mu)">Ẩn danh, không hỏi họ tên hay liên hệ. Dùng cho tiểu luận môn Khởi nghiệp và Đổi mới sáng tạo. Gói Pro trong bản thử nghiệm chưa thu tiền thật.</p>
   ${SQ.map((q,i)=>`<div class="sq"><h3>${typeof q.q==='function'?q.q():q.q}</h3>${q.t?`<textarea oninput="RS.sv.txt=this.value">${esc(RS.sv.txt)}</textarea>`:`<div class="oo">${q.o.map((o,j)=>`<button aria-pressed="${RS.sv[q.k]===j}" onclick="svSet(${i},${j})">${o}</button>`).join('')}</div>`}</div>`).join('')}
-  <div class="row"><button class="btn" ${ok?'':'disabled'} onclick="RS.stage='thanks';renderRoom()">Gửi câu trả lời</button>${ok?'':'<span class="mono">Trả lời đủ câu bắt buộc để gửi.</span>'}</div></div>`;
+  <div class="row"><button class="btn" ${ok?'':'disabled'} onclick="sendSurvey()">Gửi câu trả lời</button>${ok?'':'<span class="mono">Trả lời đủ câu bắt buộc để gửi.</span>'}</div></div>`;
 }
 function resultText(){const a=SQ.filter(q=>!q.t).map(q=>`${q.k}=${q.o[RS.sv[q.k]]}`).join(' | ');return `HSL | kenh=${CH} | vu=${K.id} | ai-hoi=${RS.ai.used} | noi=${RS.vl.length}/${LK().p.length} | gia=${RS.pv} ${PR[RS.pv]}d | uytin=${Math.max(RS.rep,0)}/5 | ${a}`+(RS.sv.txt?` | y-kien=${RS.sv.txt.replace(/\s+/g,' ')}`:'')}
 function copyRes(){const t=$('#res');t.select();try{navigator.clipboard.writeText(t.value).then(()=>{$('#cp').textContent='Đã sao chép'},()=>{document.execCommand('copy');$('#cp').textContent='Đã sao chép'})}catch(e){try{document.execCommand('copy');$('#cp').textContent='Đã sao chép'}catch(_){}}}
-function thanksHtml(){return `<div class="vd"><h2>Cảm ơn bạn</h2><p style="color:var(--mu)">Câu trả lời chỉ nằm trên màn hình này. Để nhóm ghi nhận, sao chép đoạn dưới đây và dán vào form nhóm gửi bạn.</p>
+var HSL_API='https://script.google.com/macros/s/AKfycbw4q8fk-qEtrEP8dH78lwOmPYyeV4hXgO3-5YbyTg8bZ0IB3m8xw71g2F1vL-QamV785Q/exec';
+function hslName(){try{return localStorage.getItem('hsl_name')||''}catch(e){return ''}}
+function hslSetName(n){try{localStorage.setItem('hsl_name',n)}catch(e){}}
+function hslAsked(){try{return localStorage.getItem('hsl_asked')==='1'}catch(e){return true}}
+function joinShow(){if(hslName()||hslAsked())return;const d=document.createElement('div');d.id='jn';d.innerHTML=`<div class="jn-b"><p class="mono" style="color:var(--rw);letter-spacing:3px">HỒ SƠ THÁM TỬ</p><h2 style="margin:6px 0 8px">Chào thám tử mới!</h2><p style="color:var(--mu);font-size:14px">Nhập biệt danh để ghi danh vào Sổ vinh danh mỗi khi bạn phá án. Không bắt buộc, không nhập họ tên thật hay số điện thoại.</p><input id="jnn" maxlength="30" placeholder="Biệt danh, ví dụ: Thám tử K48"><p class="mono" id="jnm" style="min-height:18px;margin:6px 0"></p><div class="row" style="gap:8px"><button class="btn" onclick="joinGo()">Ghi danh và vào chơi</button><button class="btn g" onclick="joinSkip()">Bỏ qua</button></div></div>`;document.body.appendChild(d);setTimeout(()=>{const i=$('#jnn');i&&i.focus();i&&i.addEventListener('keydown',e=>{if(e.key==='Enter')joinGo()})},50)}
+function joinGo(){const n=($('#jnn').value||'').trim().slice(0,30);if(!n){$('#jnm').textContent='Nhập biệt danh hoặc bấm Bỏ qua.';return}hslSetName(n);try{localStorage.setItem('hsl_asked','1')}catch(e){}gc('ghi-danh/vao-web','Ghi danh khi vào web');hslPost({type:'join',name:n}).catch(()=>{});$('#jn').remove()}
+function joinSkip(){try{localStorage.setItem('hsl_asked','1')}catch(e){}gc('ghi-danh/bo-qua','Bỏ qua ghi danh');$('#jn').remove()}
+function hslPost(o){return fetch(HSL_API,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(o)})}
+function sendSurvey(){RS.stage='thanks';RS.sent='dang';renderRoom();gc('khao-sat/gui','Gửi khảo sát '+K.id);
+  hslPost({type:'survey',line:resultText()}).then(()=>{RS.sent='ok';if(RS.stage==='thanks')renderRoom()}).catch(()=>{RS.sent='loi';if(RS.stage==='thanks')renderRoom()})}
+function ghiDanh(){const v=($('#vdn')||{}).value||'';const n=v.trim().slice(0,30);if(!n){$('#vdm').textContent='Nhập biệt danh trước nhé.';return}
+  const r=Math.max(RS.rep,0);const rank=r>=5?'Xuất sắc':r>=3?'Đạt':'Thắng sát nút';$('#vdb').disabled=true;$('#vdm').textContent='Đang ghi danh...';gc('choi/ghi-danh','Ghi danh '+K.id);
+  hslPost({type:'name',name:n,id:K.id,title:K.title,rank:rank,rep:r}).then(()=>{hslSetName(n);RS.named=n;$('#vdm').textContent='Đã ghi danh "'+n+'" vào Sổ vinh danh.'}).catch(()=>{$('#vdb').disabled=false;$('#vdm').textContent='Chưa gửi được, thử lại sau.'})}
+function ghiDanhHtml(w){if(!w)return'';if(!RS.named&&hslName()&&!RS.autoNamed){RS.autoNamed=1;setTimeout(()=>{const r=Math.max(RS.rep,0);hslPost({type:'name',name:hslName(),id:K.id,title:K.title,rank:r>=5?'Xuất sắc':r>=3?'Đạt':'Thắng sát nút',rep:r}).then(()=>{RS.named=hslName();if(RS.stage==='verdict')renderRoom()}).catch(()=>{})},0);gc('choi/ghi-danh','Ghi danh '+K.id)}return `<div class="rep" style="margin:16px 0;border-color:var(--gold)"><div class="hd"><span class="mono" style="color:var(--gold)">SỔ VINH DANH</span><span class="mono">không bắt buộc</span></div>
+  ${RS.named?`<p style="color:var(--tx)">Đã ghi danh "${esc(RS.named)}".</p>`:`<p style="color:var(--mu);font-size:14px">Nhập biệt danh để lưu tên bạn vào danh sách người đã phá vụ này. Không nhập họ tên thật hay số điện thoại.</p>
+  <div class="row" style="gap:8px;margin-top:8px"><input id="vdn" maxlength="30" value="${esc(hslName())}" placeholder="Biệt danh, ví dụ: Thám tử K48" style="flex:1;min-width:180px;background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:10px 12px;font:inherit"><button class="btn" id="vdb" onclick="ghiDanh()">Ghi danh</button></div><p class="mono" id="vdm" style="margin-top:6px"></p>`}</div>`}
+function thanksHtml(){if(RS.sent!=='loi')return `<div class="vd"><h2>Cảm ơn bạn</h2><p style="color:var(--mu)">${RS.sent==='ok'?'Câu trả lời đã được gửi tới nhóm. Cảm ơn bạn đã giúp HoSoLuat tốt hơn.':'Đang gửi câu trả lời...'}</p>
+  <div class="row"><a class="btn" href="#/library/${K.chap}">Về chương</a></div></div>`;
+  return thanksOld()}
+function thanksOld(){return `<div class="vd"><h2>Cảm ơn bạn</h2><p style="color:var(--mu)">Chưa gửi tự động được. Bạn sao chép đoạn dưới đây và dán vào form nhóm gửi bạn nhé.</p>
   <textarea class="rs" id="res" readonly>${esc(resultText())}</textarea>
   <div class="row"><button class="btn" id="cp" onclick="copyRes()">Sao chép kết quả</button><a class="btn g" href="#/library/${K.chap}">Về chương</a></div></div>`}
 // ---------- boot ----------
 $('#bg').onclick=()=>$('#lk').classList.toggle('open');
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#md').hidden)closeDoc()});
 $('#md').addEventListener('click',e=>{if(e.target===$('#md')){$('#md').hidden=true;if(RS)RS.ask=null}});
-route();
+route();joinShow();
 </script>
+<style>#jn{position:fixed;inset:0;z-index:9998;background:rgba(5,6,8,.78);display:flex;align-items:center;justify-content:center;padding:16px}#jn .jn-b{width:min(460px,100%);background:#12161B;border:1px solid #303741;border-top:3px solid #B52D2D;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.6)}#jn input{width:100%;margin-top:12px;background:#0B0D10;border:1px solid #303741;color:#E8E8E6;padding:11px 12px;font:inherit}</style>
 <style>.devby{position:fixed;right:18px;bottom:16px;z-index:9999;pointer-events:none;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:2.5px;color:#E8E8E6;background:rgba(11,13,16,.82);border:1px solid #B52D2D;padding:7px 12px 7px 10px;box-shadow:0 0 14px rgba(224,68,68,.35);display:flex;align-items:center;gap:8px;animation:devglow 3s ease-in-out infinite}.devby i{width:7px;height:7px;border-radius:50%;background:#E04444;box-shadow:0 0 8px #E04444}.devby b{color:#C5A66B;font-weight:500}@keyframes devglow{50%{box-shadow:0 0 22px rgba(224,68,68,.55)}}@media(max-width:600px){.devby{font-size:9px;right:10px;bottom:10px;padding:5px 8px}}</style>
 <div class="devby" aria-label="Developed by tuanquan7"><i></i>DEVELOPED BY <b>TUANQUAN7</b></div>
 <script data-goatcounter="https://hosoluat.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
