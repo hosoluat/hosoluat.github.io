@@ -1042,7 +1042,6 @@ function renderRoom(){
    </aside>
    <div class="cv ${RS.mode==='link'?'linking':''}" id="cv">
      <div class="tb"><button onclick="setMode('move')" class="${RS.mode==='move'?'on':''}">Di chuyển</button><button class="lkb ${RS.mode==='link'?'on':''}" onclick="setMode('${RS.mode==='link'?'move':'link'}')">${LINKI} Nối dây <b>${RS.vl.length}/${nl}</b></button><button onclick="zoomBy(0.1)" aria-label="Phóng to">+</button><button onclick="zoomBy(-0.1)" aria-label="Thu nhỏ">−</button><button onclick="resetBoard()">Xếp lại</button><button class="btn s" ${ready?'':'disabled'} onclick="toCourt()" style="border-color:${ready?'var(--red)':''};color:${ready?'#fff':''};background:${ready?'var(--red)':''}">Vào phiên tòa</button></div>
-     ${RS.mode==='link'?`<div class="lkbar"><span>${LINKI} NỐI DÂY: chọn tài liệu ${RS.from?`thứ hai để nối với "${esc(byId(K.ev,RS.from).title)}"`:'thứ nhất'}. Khẳng định sai bị trừ 1 uy tín.</span><button onclick="setMode('move')">Thoát</button></div>`:''}
      <div class="world" id="world"><svg id="svg"></svg>${K.ev.map(evCard).join('')}${K.law.map(lawCard).join('')}${aiCard()}</div>
    </div>
   </div>`;
@@ -1111,13 +1110,18 @@ function bindBoard(){
   cv.addEventListener('pointercancel',()=>{cv.classList.remove('pan');drag=null});
 }
 function applyTransform(){const w=$('#world');if(w)w.style.transform=`translate(${RS.px}px,${RS.py}px) scale(${RS.zoom})`}
-function zoomBy(d){RS.zoom=Math.min(1.6,Math.max(0.5,RS.zoom+d));applyTransform();drawLinks()}
+function zoomBy(d){RS.zoom=Math.min(1.6,Math.max(0.4,RS.zoom+d));applyTransform();drawLinks()}
+function fitBoard(){const cv=$('#cv'),els=[...document.querySelectorAll('#world .ev')];if(!cv||!els.length)return;
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;els.forEach(e=>{x0=Math.min(x0,e.offsetLeft);y0=Math.min(y0,e.offsetTop);x1=Math.max(x1,e.offsetLeft+e.offsetWidth);y1=Math.max(y1,e.offsetTop+e.offsetHeight)});
+  const pad=40,top=56,W=cv.clientWidth-pad*2,H=cv.clientHeight-top-pad;const z=Math.max(0.4,Math.min(1,W/(x1-x0),H/(y1-y0)));
+  RS.zoom=z;RS.px=pad+(W-(x1-x0)*z)/2-x0*z;RS.py=top+(H-(y1-y0)*z)/2-y0*z;applyTransform();drawLinks();toast('Đã mở hết tài liệu, bảng tự thu nhỏ để bạn thấy toàn bộ')}
+function afterOpen(was){const all=nReadF()>=K.ev.length;const allEx=K.ev.every(e=>RS.ex[e.id]);if((all&&!was)||allEx)setTimeout(fitBoard,60)}
 function setMode(m){RS.mode=m;RS.from=null;renderRoom()}
 function resetBoard(){RS.pos=defaultPos(K);RS.ex={};RS.px=0;RS.py=0;RS.fit=true;persist();renderRoom()}
 function syncSel(){document.querySelectorAll('.ev').forEach(c=>c.classList.toggle('sel',c.dataset.id===RS.sel))}
-function focusEv(id){RS.sel=id;if(isEv(id))RS.read[id]=1;RS.ex[id]=++RS.zc;persist();RS.mob='c';const p=RS.pos[id];const cv=$('#cv');if(cv){RS.px=cv.clientWidth/2-(p.x+88)*RS.zoom;RS.py=cv.clientHeight/2-(p.y+60)*RS.zoom}renderRoom()}
+function focusEv(id){const was=nReadF()>=K.ev.length;RS.sel=id;if(isEv(id))RS.read[id]=1;RS.ex[id]=++RS.zc;persist();RS.mob='c';const p=RS.pos[id];const cv=$('#cv');if(cv){RS.px=cv.clientWidth/2-(p.x+88)*RS.zoom;RS.py=cv.clientHeight/2-(p.y+60)*RS.zoom}renderRoom();afterOpen(was)}
 function linkPick(id){
-  if(!RS.from){RS.from=id;renderRoom();toast('Chọn tài liệu thứ hai để nối');return}
+  if(!RS.from){RS.from=id;renderRoom();return}
   if(RS.from===id){RS.from=null;renderRoom();return}
   const a=RS.from,b=id;RS.from=null;askLink(a,b);
 }
@@ -1137,7 +1141,7 @@ function answerLink(i){
   const q=RS.ask;if(!q)return;$('#md').hidden=true;RS.ask=null;
   if(i<0){toast(q.pi>=0?'Bạn bỏ nối. Thật ra hai tài liệu này có liên hệ quan trọng.':'Đúng, hai tài liệu này không liên quan.');renderRoom();return}
   const o=q.opts[i];
-  if(q.pi>=0&&o.k===q.pi){RS.vl.push(q.pi);arrangeBoard();persist();toast('Đã chứng minh: '+LK().p[q.pi].s+'. Bảng đã tự sắp xếp.');renderRoom();return}
+  if(q.pi>=0&&o.k===q.pi){RS.vl.push(q.pi);arrangeBoard();persist();toast('Đã chứng minh: '+LK().p[q.pi].s);renderRoom();return}
   RS.rep=Math.max(0,RS.rep-1);
   if(RS.rep<=0){RS.loseWhy='Bạn đã nối sai quá nhiều lần và mất hết uy tín ngay trong lúc điều tra, nên Hội đồng không cho bạn ra tòa.';toast('Hết uy tín. Bạn thua vụ này.');toVerdict();return}
   toast(q.pi>=0?'Hai tài liệu có liên hệ, nhưng lập luận chưa đúng. −1 uy tín':'Hai tài liệu này không chứng minh điều đó. −1 uy tín');
@@ -1147,7 +1151,7 @@ function drawLinks(){const svg=$('#svg');if(!svg)return;const c=id=>{const p=RS.
   svg.innerHTML=RS.vl.map(i=>{const L=LK().p[i];if(!L)return '';const p=c(L.a),q=c(L.b);const mx=(p.x+q.x)/2,my=(p.y+q.y)/2-30;const d=`M${p.x} ${p.y} Q${mx} ${my} ${q.x} ${q.y}`;const lx=(p.x+2*mx+q.x)/4,ly=(p.y+2*my+q.y)/4;const w=L.s.length*6.6+16;
    return `<path class="ln" d="${d}" stroke="#B52D2D"/><circle cx="${p.x}" cy="${p.y}" r="4" fill="#E04444"/><circle cx="${q.x}" cy="${q.y}" r="4" fill="#E04444"/><g transform="translate(${lx-w/2} ${ly-11})"><rect width="${w}" height="22" fill="#12201a" stroke="#5D927D"/><text x="8" y="15" fill="#9fd6bb" font-family="IBM Plex Mono,monospace" font-size="11">✓ ${esc(L.s)}</text></g>`}).join('');
 }
-function openDoc(id){if(isEv(id))RS.read[id]=1;RS.sel=id;RS.ex[id]=++RS.zc;persist();renderRoom()}
+function openDoc(id){const was=nReadF()>=K.ev.length;if(isEv(id))RS.read[id]=1;RS.sel=id;RS.ex[id]=++RS.zc;persist();renderRoom();afterOpen(was)}
 function toggleDoc(id){if(RS.ex[id]){delete RS.ex[id];RS.sel=id;renderRoom()}else openDoc(id)}
 function closeDoc(){$('#md').hidden=true}
 function togglePin(id){const i=RS.pins.indexOf(id);if(i>=0)RS.pins.splice(i,1);else if(RS.pins.length<3)RS.pins.push(id);else{toast('Chỉ ghim tối đa 3 chứng cứ');return}persist();renderRoom()}
