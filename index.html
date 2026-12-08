@@ -1139,6 +1139,7 @@ function answerLink(i){
   const o=q.opts[i];
   if(q.pi>=0&&o.k===q.pi){RS.vl.push(q.pi);arrangeBoard();persist();toast('Đã chứng minh: '+LK().p[q.pi].s+'. Bảng đã tự sắp xếp.');renderRoom();return}
   RS.rep=Math.max(0,RS.rep-1);
+  if(RS.rep<=0){RS.loseWhy='Bạn đã nối sai quá nhiều lần và mất hết uy tín ngay trong lúc điều tra, nên Hội đồng không cho bạn ra tòa.';toast('Hết uy tín. Bạn thua vụ này.');toVerdict();return}
   toast(q.pi>=0?'Hai tài liệu có liên hệ, nhưng lập luận chưa đúng. −1 uy tín':'Hai tài liệu này không chứng minh điều đó. −1 uy tín');
   renderRoom();
 }
@@ -1168,20 +1169,20 @@ function courtHtml(){
   const n=K.rd.length,head=`<div class="vd"><div class="crumb"><a href="#/room/${K.id}">← Bảng điều tra</a></div><div class="row" style="margin:10px 0"><span class="tag red">${caseCode(K.id)}</span><span class="tag">PHIÊN TÒA</span><span class="tag ${RS.rep>2?'ok':'red'}">Uy tín ${Math.max(RS.rep,0)}/5</span></div>`;
   if(RS.round<n){const r=K.rd[RS.round];
     return head+`<h2>Phiên tòa · lượt ${RS.round+1}/${n+1}</h2><div class="bub"><b>${esc(r.who)}</b>${esc(r.claim)}</div>
-    ${RS.fb?fbBox(RS.fb)+`<div class="row"><button class="btn" onclick="nextRound()">Tiếp tục</button></div>`:`<p class="mono">Chọn thẻ chứng cứ để phản bác.</p><div class="opts">${pinnedEv().map(e=>`<button class="opt" onclick="answer('${e.id}')"><b>${esc(e.title)}</b><br><span class="mono">${esc(e.tag)} · ${esc(e.date)}</span></button>`).join('')}<button class="opt" onclick="answer('none')">Không có thẻ phù hợp, im lặng</button></div>`}</div>`;
+    ${RS.fb?fbBox(RS.fb)+(RS.rep<=0?`<div class="row"><button class="btn" onclick="toVerdict()">Nghe tuyên án</button></div>`:`<div class="row"><button class="btn" onclick="nextRound()">Tiếp tục</button></div>`):`<p class="mono">Chọn thẻ chứng cứ để phản bác.</p><div class="opts">${pinnedEv().map(e=>`<button class="opt" onclick="answer('${e.id}')"><b>${esc(e.title)}</b><br><span class="mono">${esc(e.tag)} · ${esc(e.date)}</span></button>`).join('')}<button class="opt" onclick="answer('none')">Không có thẻ phù hợp, im lặng</button></div>`}</div>`;
   }
   return head+`<h2>Phiên tòa · lượt ${n+1}/${n+1}</h2><div class="bub"><b>Thẩm phán</b>${esc(K.judge)}</div>
   ${RS.fb?fbBox(RS.fb)+`<div class="row"><button class="btn" onclick="toVerdict()">Nghe tuyên án</button></div>`:`<div class="row"><button class="btn" onclick="presentLaw()">Trình bày: ${esc(byId(K.law,RS.law).t)}</button></div>`}</div>`;
 }
 function bindCourt(){window.scrollTo(0,0)}
 const fbBox=f=>`<div class="fb ${f.ok?'g':'b'}"><b style="font-family:var(--h);letter-spacing:.1em">${f.ok?'HỘI ĐỒNG CHẤP NHẬN':'HỘI ĐỒNG KHÔNG CHẤP NHẬN'}.</b> ${esc(f.t)}</div>`;
-function answer(p){const r=K.rd[RS.round];if(p===r.need){const cb=RS.vl.map(i=>LK().p[i]).find(L=>L&&(L.a===p||L.b===p));RS.fb={ok:true,t:r.g+(cb?' Luận điểm được củng cố bằng mối liên hệ bạn đã chứng minh: '+cb.s+'.':'')}}else{RS.rep--;RS.fb={ok:false,t:p==='none'?'Bạn im lặng. Đối phương giữ nguyên luận điểm và bạn mất 1 điểm uy tín.':r.b}}renderRoom()}
+function answer(p){const r=K.rd[RS.round];if(p===r.need){const cb=RS.vl.map(i=>LK().p[i]).find(L=>L&&(L.a===p||L.b===p));RS.fb={ok:true,t:r.g+(cb?' Luận điểm được củng cố bằng mối liên hệ bạn đã chứng minh: '+cb.s+'.':'')}}else{RS.rep--;RS.fb={ok:false,t:p==='none'?'Bạn im lặng. Đối phương giữ nguyên luận điểm và bạn mất 1 điểm uy tín.':r.b};if(RS.rep<=0){RS.loseWhy='Bạn mất hết uy tín giữa phiên tòa nên Hội đồng dừng phiên và tuyên bạn thua.';RS.fb.t+=' Bạn đã hết uy tín, Hội đồng dừng phiên tòa.'}}renderRoom()}
 function nextRound(){RS.round++;RS.fb=null;renderRoom()}
 function presentLaw(){const l=RS.law;if(l===K.ok)RS.fb={ok:true,t:K.okR};else if(byId(K.law,l).st==='bad'){RS.rep-=2;RS.fb={ok:false,t:K.badR}}else{RS.rep-=1;RS.fb={ok:false,t:K.naR}}renderRoom()}
 function toVerdict(){gc(RS.rep>0?'choi/thang-vu':'choi/thua-vu',(RS.rep>0?'Thắng vụ ':'Thua vụ ')+K.id);RS.stage='verdict';RS.qz={};const d=load(K.id)||{};RS.wasNew=!d.won&&RS.rep>0;d.done=1;if(RS.rep>0)d.won=1;store(K.id,{...d,read:RS.read,pins:RS.pins,law:RS.law,seen:RS.seen,looks:RS.looks,vl:RS.vl,pos:RS.pos});renderRoom()}
 function verdictHtml(){const w=RS.rep>0,r=Math.max(RS.rep,0);const rank=r>=5?'Xuất sắc':r>=3?'Đạt':w?'Thắng sát nút':'Cần ôn lại';
   return `<div class="vd"><div class="stp ${w?'w':'l'}">${w?'THẮNG KIỆN':'THUA KIỆN'}</div>
-  <p style="color:var(--mu);max-width:65ch">${esc(w?K.winT:K.loseT)} Uy tín còn lại ${r}/5, xếp loại <b style="color:var(--tx)">${rank}</b>.</p>
+  <p style="color:var(--mu);max-width:65ch">${!w&&RS.loseWhy?esc(RS.loseWhy)+' ':''}${esc(w?K.winT:K.loseT)} Uy tín còn lại ${r}/5, xếp loại <b style="color:var(--tx)">${rank}</b>.</p>
   ${svBlock()}
   ${ghiDanhHtml(w)}
   <div class="rep"><div class="hd"><span class="mono">BÁO CÁO ĐIỀU TRA · ${caseCode(K.id)}</span><span class="mono">${esc(K.title)}</span></div>
