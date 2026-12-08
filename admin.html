@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>HồSơLuật · Trang quản trị</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0D10;--bg2:#12161B;--card:#191E25;--bd:#303741;--tx:#E8E8E6;--mu:#9299A3;--red:#B52D2D;--rw:#E04444;--gold:#C5A66B;--ok:#5D927D;--h:'Oswald',sans-serif;--b:'Inter',system-ui,sans-serif;--m:'IBM Plex Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.5 var(--b)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 24px;border-bottom:1px solid var(--bd);background:var(--bg2)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--tx);text-decoration:none}.logo img{border-radius:50%}
+.logo b{font:700 18px var(--h);letter-spacing:.08em}.logo small{display:block;font:500 10px var(--m);letter-spacing:.2em;color:var(--rw)}
+main{max-width:1200px;margin:0 auto;padding:24px}
+h1,h2{font-family:var(--h);font-weight:700;letter-spacing:.04em;margin:0}h2{font-size:18px;margin:28px 0 12px}
+.mono{font:12px var(--m);letter-spacing:.06em;color:var(--mu)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--red);background:var(--red);color:#fff;padding:9px 14px;font:600 13px var(--b);cursor:pointer;text-decoration:none}
+.btn.g{background:transparent;border-color:var(--bd);color:var(--tx)}.btn.g:hover{border-color:var(--rw)}
+.btn:disabled{opacity:.5;cursor:default}
+.login{max-width:420px;margin:12vh auto;background:var(--card);border:1px solid var(--bd);border-top:3px solid var(--red);padding:28px}
+.login input{width:100%;margin:14px 0 10px;background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:11px 12px;font:inherit}
+.err{color:var(--rw);min-height:20px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--bd);padding:16px}.kpi b{display:block;font:700 34px/1.1 var(--h);margin-top:4px}.kpi span{font-size:12.5px;color:var(--mu)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--bd);padding:16px;min-width:0}
+.box h3{font:600 14px var(--b);margin:0 0 10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;margin:6px 0;font-size:13px}
+.bar .l{min-width:0}.bar .l span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bar .t{height:8px;background:var(--bg);margin-top:3px}.bar .t i{display:block;height:100%;background:var(--rw)}
+.bar em{font:500 12px var(--m);font-style:normal;text-align:right;color:var(--tx)}
+.days{display:flex;align-items:flex-end;gap:6px;height:150px;overflow-x:auto;padding-top:8px}
+.day{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;gap:4px;font:11px var(--m);color:var(--mu)}
+.day .st{width:28px;display:flex;flex-direction:column-reverse;height:110px}.day .st i{display:block;width:100%}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu);margin-top:8px}.lg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.tw{overflow-x:auto;border:1px solid var(--bd)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{background:var(--bg2);font:500 11px var(--m);letter-spacing:.08em;color:var(--mu);text-transform:uppercase;position:sticky;top:0}
+tr:hover td{background:#ffffff06}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{background:none;border:1px solid var(--bd);color:var(--mu);padding:7px 12px;font:500 12px var(--m);letter-spacing:.06em;cursor:pointer}.tabs button[aria-pressed="true"]{border-color:var(--red);color:var(--tx);background:#b52d2d22}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.tools input{background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:8px 10px;font:inherit;min-width:220px;flex:1}
+.empty{color:var(--mu);padding:14px}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="./"><img src="icon.png" alt="" width="32" height="32"><span><b>HỒSƠLUẬT</b><small>TRANG QUẢN TRỊ</small></span></a>
+  <div id="hd" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+</header>
+<main id="app"></main>
+<script>
+var API='https://script.google.com/macros/s/AKfycbw4q8fk-qEtrEP8dH78lwOmPYyeV4hXgO3-5YbyTg8bZ0IB3m8xw71g2F1vL-QamV785Q/exec';
+var GC='https://hosoluat.goatcounter.com';
+var D=null,TAB='vinh',Q='';
+var $=function(s){return document.querySelector(s)};
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function getKey(){try{return sessionStorage.getItem('hsl_admin')||''}catch(e){return ''}}
+function setKey(k){try{k?sessionStorage.setItem('hsl_admin',k):sessionStorage.removeItem('hsl_admin')}catch(e){}}
+function login(msg){$('#hd').innerHTML='';$('#app').innerHTML='<div class="login"><p class="mono" style="color:var(--rw);letter-spacing:3px;margin:0">KHU VỰC NHÓM 11</p><h1 style="margin:6px 0 4px">Đăng nhập quản trị</h1><p style="color:var(--mu);font-size:13.5px;margin:0">Nhập mã quản trị đã đặt trong Apps Script (thuộc tính ADMIN_KEY).</p><form id="lf"><label class="mono" for="k" style="display:block;margin-top:14px">MÃ QUẢN TRỊ</label><input id="k" type="password" autocomplete="current-password" required style="margin-top:6px"><p class="err" id="er">'+esc(msg||'')+'</p><button class="btn" id="lb" type="submit">Xem dữ liệu</button></form></div>';
+  $('#lf').onsubmit=function(e){e.preventDefault();var k=$('#k').value.trim();if(!k)return;$('#lb').disabled=true;$('#er').textContent='Đang tải...';load(k)};setTimeout(function(){$('#k').focus()},30)}
+function load(k){fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'admin',key:k})}).then(function(r){return r.json()}).then(function(d){
+    if(d.error==='sai-ma'){setKey('');return login('Sai mã quản trị.')}
+    if(d.error==='chua-dat-ma'){setKey('');return login('Chưa đặt mã: vào Apps Script › Cài đặt dự án › Thuộc tính tập lệnh, thêm ADMIN_KEY.')}
+    if(!d.ok)return login('Không đọc được dữ liệu.');
+    setKey(k);D=d;render()}).catch(function(){login('Không kết nối được máy chủ. Thử lại sau.')})}
+function rows(a){return (a||[]).slice(1).filter(function(r){return r.some(function(x){return String(x).trim()})})}
+function head(a){return (a||[])[0]||[]}
+function dayOf(s){s=String(s||'').trim();return s.split(' ')[0]||'?'}
+function count(list){var m={};list.forEach(function(v){v=String(v||'').trim()||'(trống)';m[v]=(m[v]||0)+1});return Object.keys(m).map(function(k){return [k,m[k]]}).sort(function(a,b){return b[1]-a[1]})}
+function bars(title,list){var c=count(list),mx=c.length?c[0][1]:1,tot=list.length;
+  return '<div class="box"><h3>'+esc(title)+'</h3>'+(c.length?c.map(function(x){return '<div class="bar"><div class="l"><span title="'+esc(x[0])+'">'+esc(x[0])+'</span><div class="t"><i style="width:'+Math.round(x[1]/mx*100)+'%"></i></div></div><em>'+x[1]+' · '+Math.round(x[1]/tot*100)+'%</em></div>'}).join(''):'<p class="empty">Chưa có dữ liệu.</p>')+'</div>'}
+function render(){var V=rows(D.vinh),K=rows(D.khao),N=rows(D.nguoi),hk=head(D.khao);
+  $('#hd').innerHTML='<a class="btn g" href="'+GC+'" target="_blank" rel="noopener">Lượt truy cập (GoatCounter)</a><button class="btn g" onclick="load(getKey())">Tải lại</button><button class="btn g" onclick="setKey(\'\');login()">Đăng xuất</button>';
+  var names={};N.forEach(function(r){names[String(r[1]).trim().toLowerCase()]=1});V.forEach(function(r){names[String(r[1]).trim().toLowerCase()]=1});delete names[''];
+  var days={};function add(list,k){list.forEach(function(r){var d=dayOf(r[0]);days[d]=days[d]||{n:0,v:0,k:0};days[d][k]++})}add(N,'n');add(V,'v');add(K,'k');
+  var dk=Object.keys(days).sort(function(a,b){return pd(a)-pd(b)}).slice(-14),mx=1;dk.forEach(function(d){var x=days[d];mx=Math.max(mx,x.n+x.v+x.k)});
+  var col=function(n){return hk.indexOf(n)};
+  var cats=['Đối tượng','Mức hữu ích','Bảng điều tra','Sổ tay AI','Thích nhất','Chơi tiếp','Gói Pro','Giá hiển thị','Kênh','Vụ'];
+  var h='<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap"><div><h1>Tổng quan</h1><p class="mono" style="margin:4px 0 0">Cập nhật lúc '+esc(new Date(D.at).toLocaleString('vi-VN'))+'</p></div></div>';
+  h+='<div class="kpis" style="margin-top:16px">'+kpi('Người ghi danh khi vào web',N.length,'Bảng Nguoi choi')+kpi('Lượt phá án được vinh danh',V.length,'Bảng Vinh danh')+kpi('Khảo sát đã gửi',K.length,'Bảng Khao sat')+kpi('Biệt danh khác nhau',Object.keys(names).length,'Gộp ghi danh và vinh danh')+'</div>';
+  h+='<h2>Theo ngày (14 ngày gần nhất)</h2><div class="box">'+(dk.length?'<div class="days">'+dk.map(function(d){var x=days[d];return '<div class="day" title="'+esc(d)+': ghi danh '+x.n+', vinh danh '+x.v+', khảo sát '+x.k+'"><b style="color:var(--tx)">'+(x.n+x.v+x.k)+'</b><div class="st">'+seg(x.n,mx,'#C5A66B')+seg(x.v,mx,'#E04444')+seg(x.k,mx,'#5D927D')+'</div>'+esc(d.slice(0,5))+'</div>'}).join('')+'</div><div class="lg"><span><i style="background:#C5A66B"></i>Ghi danh</span><span><i style="background:#E04444"></i>Vinh danh</span><span><i style="background:#5D927D"></i>Khảo sát</span></div>':'<p class="empty">Chưa có dữ liệu.</p>')+'</div>';
+  h+='<h2>Kết quả khảo sát trong game ('+K.length+' phiếu)</h2><div class="grid2">'+cats.filter(function(c){return col(c)>=0}).map(function(c){return bars(c,K.map(function(r){return r[col(c)]}))}).join('')+'</div>';
+  h+='<h2>Vụ án được phá nhiều nhất</h2><div class="grid2">'+bars('Tên vụ',V.map(function(r){return r[3]}))+bars('Xếp loại',V.map(function(r){return r[4]}))+'</div>';
+  h+='<h2>Dữ liệu chi tiết</h2><div class="tabs">'+[['vinh','Sổ vinh danh',V.length],['nguoi','Người ghi danh',N.length],['khao','Khảo sát',K.length]].map(function(t){return '<button aria-pressed="'+(TAB===t[0])+'" onclick="TAB=\''+t[0]+'\';render()">'+t[1]+' ('+t[2]+')</button>'}).join('')+'</div>';
+  h+='<div class="tools"><input id="q" placeholder="Tìm trong bảng..." value="'+esc(Q)+'" oninput="Q=this.value;tbl()"><button class="btn g" onclick="csv()">Tải CSV</button></div><div id="tb"></div>';
+  $('#app').innerHTML=h;tbl()}
+function pd(s){var p=s.split(/[\/\-.]/).map(Number);if(p.length<3)return 0;if(p[0]>1900)return p[0]*1e4+p[1]*100+p[2];return p[2]*1e4+p[1]*100+p[0]}
+function kpi(t,n,s){return '<div class="kpi"><span>'+esc(t)+'</span><b>'+n+'</b><span>'+esc(s)+'</span></div>'}
+function seg(n,mx,c){return n?'<i style="height:'+Math.max(3,Math.round(n/mx*110))+'px;background:'+c+'"></i>':''}
+function cur(){var a=D[TAB]||[];var hd=head(a),r=rows(a).slice().reverse();var q=Q.trim().toLowerCase();if(q)r=r.filter(function(x){return x.join(' ').toLowerCase().indexOf(q)>=0});return {hd:hd,r:r}}
+function tbl(){var c=cur();$('#tb').innerHTML=c.hd.length?'<div class="tw"><table><thead><tr>'+c.hd.map(function(x){return '<th>'+esc(x)+'</th>'}).join('')+'</tr></thead><tbody>'+(c.r.length?c.r.map(function(x){return '<tr>'+x.map(function(y){return '<td>'+esc(y)+'</td>'}).join('')+'</tr>'}).join(''):'<tr><td class="empty" colspan="'+c.hd.length+'">Không có dòng nào.</td></tr>')+'</tbody></table></div>':'<p class="empty">Bảng này chưa có dữ liệu.</p>'}
+function csv(){var c=cur();var q=function(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};var t='﻿'+[c.hd].concat(c.r).map(function(r){return r.map(q).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'}));a.download='hosoluat-'+TAB+'.csv';document.body.appendChild(a);a.click();a.remove()}
+var k0=getKey();if(k0){$('#app').innerHTML='<p class="mono" style="padding:40px 0">Đang tải dữ liệu...</p>';load(k0)}else login();
+</script>
+</body>
+</html>
