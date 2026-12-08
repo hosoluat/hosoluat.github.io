@@ -1046,7 +1046,7 @@ function renderRoom(){
    </div>
   </div>`;
   bindBoard();
-  if(RS.fit){const cv=$('#cv');if(cv&&cv.clientWidth){RS.zoom=Math.max(cv.clientWidth<600?.62:.7,Math.min(1,(cv.clientWidth-24)/1120));RS.fit=false;applyTransform()}}
+  if(RS.fit){const cv=$('#cv');if(cv&&cv.clientWidth){RS.fit=false;fitBoard(true)}}
   unoverlap();drawLinks();
 }
 function unoverlap(){
@@ -1111,10 +1111,10 @@ function bindBoard(){
 }
 function applyTransform(){const w=$('#world');if(w)w.style.transform=`translate(${RS.px}px,${RS.py}px) scale(${RS.zoom})`}
 function zoomBy(d){RS.zoom=Math.min(1.6,Math.max(0.4,RS.zoom+d));applyTransform();drawLinks()}
-function fitBoard(){const cv=$('#cv'),els=[...document.querySelectorAll('#world .ev')];if(!cv||!els.length)return;
+function fitBoard(q){const cv=$('#cv'),els=[...document.querySelectorAll('#world .ev')];if(!cv||!cv.clientWidth||!els.length)return;
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;els.forEach(e=>{x0=Math.min(x0,e.offsetLeft);y0=Math.min(y0,e.offsetTop);x1=Math.max(x1,e.offsetLeft+e.offsetWidth);y1=Math.max(y1,e.offsetTop+e.offsetHeight)});
   const pad=40,top=56,W=cv.clientWidth-pad*2,H=cv.clientHeight-top-pad;const z=Math.max(0.4,Math.min(1,W/(x1-x0),H/(y1-y0)));
-  RS.zoom=z;RS.px=pad+(W-(x1-x0)*z)/2-x0*z;RS.py=top+(H-(y1-y0)*z)/2-y0*z;applyTransform();drawLinks();toast('Đã mở hết tài liệu, bảng tự thu nhỏ để bạn thấy toàn bộ')}
+  RS.zoom=z;RS.px=pad+(W-(x1-x0)*z)/2-x0*z;RS.py=top+(H-(y1-y0)*z)/2-y0*z;applyTransform();drawLinks();if(!q)toast('Đã mở hết tài liệu, bảng tự thu nhỏ để bạn thấy toàn bộ')}
 function afterOpen(was){const all=nReadF()>=K.ev.length;const allEx=K.ev.every(e=>RS.ex[e.id]);if((all&&!was)||allEx)setTimeout(fitBoard,60)}
 function setMode(m){RS.mode=m;RS.from=null;renderRoom()}
 function resetBoard(){RS.pos=defaultPos(K);RS.ex={};RS.px=0;RS.py=0;RS.fit=true;persist();renderRoom()}
