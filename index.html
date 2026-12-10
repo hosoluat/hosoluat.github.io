@@ -1211,7 +1211,7 @@ function unlockHtml(w){const nx=nextOf(K.id);if(!w)return `<div class="unl lose"
   if(!nx)return `<div class="unl"><span class="mono">HOÀN THÀNH CHƯƠNG</span><h3>Bạn đã phá hết vụ án của ${esc(SHELF.find(x=>x.k===K.chap).n)}</h3></div>`;
   const c=getCase(nx);return `<div class="unl ${RS.wasNew?'anim':''}"><span class="mono">${RS.wasNew?'VỪA MỞ KHÓA':'VỤ TIẾP THEO'}</span><h3>${esc(c.title)}</h3><p>${DIFF[nx]}${c.free?'':' · Gói Pro'}</p><a class="btn" href="#/case/${nx}">Mở hồ sơ tiếp theo</a></div>`}
 // ----- survey -----
-const PR={A:'39.000',B:'59.000'};
+const PR={A:'29.000/39.000'};
 let CH='khac';try{CH=(location.hash.split('?')[1]||'')||'khac'}catch(e){}
 const SQ=[
 {k:'who',q:'Bạn đang là',o:['Sinh viên luật năm 1','Sinh viên luật năm 2','Sinh viên luật năm 3','Sinh viên luật năm 4 trở lên','Sinh viên ngành khác','Đã đi làm']},
@@ -1220,12 +1220,12 @@ const SQ=[
 {k:'ai',q:'Sổ tay AI hỗ trợ đến mức nào?',o:['Chưa dùng','Ít','Khá','Rất hỗ trợ']},
 {k:'fav',q:'Bạn thích phần nào nhất?',o:['Đọc hồ sơ','Bảng nối manh mối','Sổ tay AI','Phiên tòa','Bẫy luật hết hiệu lực']},
 {k:'more',q:'Muốn chơi thêm nhiều vụ và chương khác không?',o:['Có','Có thể','Không']},
-{k:'pro',q:()=>`Gói Pro (mở toàn bộ chương, bẫy khó hơn, hỏi AI không giới hạn) giá ${PR[RS.pv]} đồng/tháng. Bạn sẽ:`,o:['Đăng ký ngay','Cân nhắc','Không đăng ký']},
+{k:'pro',q:()=>`Gói Pro (mở toàn bộ chương, bẫy khó hơn, hỏi AI không giới hạn) giá 29.000 đồng tháng đầu, 39.000 đồng các tháng sau. Bạn sẽ:`,o:['Đăng ký ngay','Cân nhắc','Không đăng ký']},
 {k:'txt',q:'Điều gì khiến bạn chưa muốn dùng thường xuyên? (không bắt buộc)',t:1}];
-function toSurvey(){RS.stage='survey';if(!RS.pv)RS.pv=Math.random()<.5?'A':'B';renderRoom()}
+function toSurvey(){RS.stage='survey';RS.pv='A';renderRoom()}
 function svSet(i,j){RS.sv[SQ[i].k]=j;if(RS.stage==='verdict')vdRe();else renderRoom()}
 function vdRe(){const y=window.scrollY;app.innerHTML=verdictHtml();window.scrollTo(0,y)}
-function svBlock(){if(!RS.pv)RS.pv=Math.random()<.5?'A':'B';RS.sv=RS.sv||{};
+function svBlock(){RS.pv='A';RS.sv=RS.sv||{};
   if(RS.sent==='ok'||RS.sent==='dang')return `<div class="rep" style="margin:16px 0;border-color:var(--ok)"><div class="hd"><span class="mono" style="color:var(--ok)">KHẢO SÁT NHANH</span></div><p style="color:var(--tx)">${RS.sent==='ok'?'Câu trả lời đã được gửi tới nhóm. Cảm ơn bạn đã giúp Hồ Sơ Luật tốt hơn!':'Đang gửi câu trả lời...'}</p></div>`;
   if(RS.sent==='loi')return `<div class="rep" style="margin:16px 0;border-color:var(--rw)"><div class="hd"><span class="mono" style="color:var(--rw)">KHẢO SÁT NHANH</span></div><p style="color:var(--mu);font-size:14px">Chưa gửi tự động được. Bạn sao chép đoạn dưới đây và dán vào form nhóm gửi bạn nhé.</p><textarea class="rs" id="res" readonly>${esc(resultText())}</textarea><div class="row"><button class="btn" id="cp" onclick="copyRes()">Sao chép kết quả</button><button class="btn g" onclick="sendSurvey()">Thử gửi lại</button></div></div>`;
   const ok=SQ.every(q=>q.t||RS.sv[q.k]!==undefined);
