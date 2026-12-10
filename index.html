@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HồSơLuật · Hệ thống điều tra pháp lý</title>
+<title>Hồ Sơ Luật · Hệ thống điều tra pháp lý</title>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<meta property="og:title" content="HồSơLuật · Hệ thống điều tra pháp lý">
+<meta property="og:title" content="Hồ Sơ Luật · Hệ thống điều tra pháp lý">
 <meta property="og:description" content="Luyện tư duy pháp lý qua hồ sơ vụ án: đọc tài liệu, nối chứng cứ, tra luật còn hiệu lực rồi ra tòa.">
 <meta property="og:image" content="https://hosoluat.github.io/og.png">
 <meta property="og:url" content="https://hosoluat.github.io/">
@@ -318,7 +318,7 @@ a.ch:hover{border-color:var(--rw);border-top-color:var(--c2)}
 </head>
 <body>
 <nav class="top"><div class="wrap">
-<a class="logo" href="#/"><img src="icon.png" alt="" width="32" height="32" style="border-radius:50%;display:block"><span><b>HỒSƠLUẬT</b><small>LEGAL CASE FILE SYSTEM</small></span></a>
+<a class="logo" href="#/"><img src="icon.png" alt="" width="32" height="32" style="border-radius:50%;display:block"><span><b>HỒ SƠ LUẬT</b><small>LEGAL CASE FILE SYSTEM</small></span></a>
 <button class="burger" id="bg" aria-label="Menu">MENU</button>
 <div class="links" id="lk"><a href="#/" data-k="home">Trang chủ</a><a href="#/library" data-k="library">Hồ sơ vụ án</a><a href="#/how" data-k="how">Cách chơi</a><a href="#/giangvien" data-k="gv">Cổng giảng viên</a></div>
 </div></nav>
@@ -714,7 +714,7 @@ function home(){
   <header class="hero"><div class="wrap">
     <div><div class="kick">CLASSIFIED LEGAL CASE SYSTEM</div>
       <h1>SỰ THẬT NẰM<br>TRONG HỒ SƠ.</h1>
-      <p>HồSơLuật là hệ thống luyện tư duy pháp lý qua hồ sơ vụ án. Bạn đọc tài liệu, chọn chứng cứ, nối các dữ kiện, tra điều luật còn hiệu lực rồi đối đáp trước Hội đồng xét xử.</p>
+      <p>Hồ Sơ Luật là hệ thống luyện tư duy pháp lý qua hồ sơ vụ án. Bạn đọc tài liệu, chọn chứng cứ, nối các dữ kiện, tra điều luật còn hiệu lực rồi đối đáp trước Hội đồng xét xử.</p>
       <div class="row"><a class="btn" href="#/library">Bắt đầu điều tra</a><a class="btn g" href="#/how">Cách chơi</a></div>
     </div>
     <div></div>
@@ -1226,7 +1226,7 @@ function toSurvey(){RS.stage='survey';if(!RS.pv)RS.pv=Math.random()<.5?'A':'B';r
 function svSet(i,j){RS.sv[SQ[i].k]=j;if(RS.stage==='verdict')vdRe();else renderRoom()}
 function vdRe(){const y=window.scrollY;app.innerHTML=verdictHtml();window.scrollTo(0,y)}
 function svBlock(){if(!RS.pv)RS.pv=Math.random()<.5?'A':'B';RS.sv=RS.sv||{};
-  if(RS.sent==='ok'||RS.sent==='dang')return `<div class="rep" style="margin:16px 0;border-color:var(--ok)"><div class="hd"><span class="mono" style="color:var(--ok)">KHẢO SÁT NHANH</span></div><p style="color:var(--tx)">${RS.sent==='ok'?'Câu trả lời đã được gửi tới nhóm. Cảm ơn bạn đã giúp HoSoLuat tốt hơn!':'Đang gửi câu trả lời...'}</p></div>`;
+  if(RS.sent==='ok'||RS.sent==='dang')return `<div class="rep" style="margin:16px 0;border-color:var(--ok)"><div class="hd"><span class="mono" style="color:var(--ok)">KHẢO SÁT NHANH</span></div><p style="color:var(--tx)">${RS.sent==='ok'?'Câu trả lời đã được gửi tới nhóm. Cảm ơn bạn đã giúp Hồ Sơ Luật tốt hơn!':'Đang gửi câu trả lời...'}</p></div>`;
   if(RS.sent==='loi')return `<div class="rep" style="margin:16px 0;border-color:var(--rw)"><div class="hd"><span class="mono" style="color:var(--rw)">KHẢO SÁT NHANH</span></div><p style="color:var(--mu);font-size:14px">Chưa gửi tự động được. Bạn sao chép đoạn dưới đây và dán vào form nhóm gửi bạn nhé.</p><textarea class="rs" id="res" readonly>${esc(resultText())}</textarea><div class="row"><button class="btn" id="cp" onclick="copyRes()">Sao chép kết quả</button><button class="btn g" onclick="sendSurvey()">Thử gửi lại</button></div></div>`;
   const ok=SQ.every(q=>q.t||RS.sv[q.k]!==undefined);
   return `<div class="rep" style="margin:16px 0;border-color:var(--red)"><div class="hd"><span class="mono" style="color:var(--rw)">KHẢO SÁT NHANH · KHOẢNG 1 PHÚT</span><span class="mono">ẩn danh</span></div>
@@ -1257,7 +1257,7 @@ function ghiDanh(){const v=($('#vdn')||{}).value||'';const n=v.trim().slice(0,30
 function ghiDanhHtml(w){if(!w)return'';if(!RS.named&&hslName()&&!RS.autoNamed){RS.autoNamed=1;setTimeout(()=>{const r=Math.max(RS.rep,0);hslPost({type:'name',name:hslName(),id:K.id,title:K.title,rank:r>=5?'Xuất sắc':r>=3?'Đạt':'Thắng sát nút',rep:r}).then(()=>{RS.named=hslName();if(RS.stage==='verdict')vdRe()}).catch(()=>{})},0);gc('choi/ghi-danh','Ghi danh '+K.id)}return `<div class="rep" style="margin:16px 0;border-color:var(--gold)"><div class="hd"><span class="mono" style="color:var(--gold)">SỔ VINH DANH</span><span class="mono">không bắt buộc</span></div>
   ${RS.named?`<p style="color:var(--tx)">Đã ghi danh "${esc(RS.named)}".</p>`:`<p style="color:var(--mu);font-size:14px">Nhập biệt danh để lưu tên bạn vào danh sách người đã phá vụ này. Không nhập họ tên thật hay số điện thoại.</p>
   <div class="row" style="gap:8px;margin-top:8px"><input id="vdn" maxlength="30" value="${esc(hslName())}" placeholder="Biệt danh, ví dụ: Thám tử K48" style="flex:1;min-width:180px;background:var(--bg);border:1px solid var(--bd);color:var(--tx);padding:10px 12px;font:inherit"><button class="btn" id="vdb" onclick="ghiDanh()">Ghi danh</button></div><p class="mono" id="vdm" style="margin-top:6px"></p>`}</div>`}
-function thanksHtml(){if(RS.sent!=='loi')return `<div class="vd"><h2>Cảm ơn bạn</h2><p style="color:var(--mu)">${RS.sent==='ok'?'Câu trả lời đã được gửi tới nhóm. Cảm ơn bạn đã giúp HoSoLuat tốt hơn.':'Đang gửi câu trả lời...'}</p>
+function thanksHtml(){if(RS.sent!=='loi')return `<div class="vd"><h2>Cảm ơn bạn</h2><p style="color:var(--mu)">${RS.sent==='ok'?'Câu trả lời đã được gửi tới nhóm. Cảm ơn bạn đã giúp Hồ Sơ Luật tốt hơn.':'Đang gửi câu trả lời...'}</p>
   <div class="row"><a class="btn" href="#/library/${K.chap}">Về chương</a></div></div>`;
   return thanksOld()}
 function thanksOld(){return `<div class="vd"><h2>Cảm ơn bạn</h2><p style="color:var(--mu)">Chưa gửi tự động được. Bạn sao chép đoạn dưới đây và dán vào form nhóm gửi bạn nhé.</p>
