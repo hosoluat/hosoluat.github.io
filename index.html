@@ -693,8 +693,8 @@ const getCase=id=>CASES.find(c=>c.id===id);
 let PWP='trial';
 function proState(){try{return JSON.parse(localStorage.getItem('hsl_pro')||'null')}catch(e){return null}}
 function fmtD(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
-function proSheet(){gc('pro/xem-bang-gia','Xem bảng giá Pro');const s=proState();const m=$('#md'),c=$('#mdc');
- if(s){const end=new Date(s.start+3*864e5);c.innerHTML=`<div class="pw"><button class="x" aria-label="Đóng" onclick="proClose()">×</button><div class="mono">HỒ SƠ LUẬT PRO</div><h2>${s.plan==='trial'?'Bạn đang dùng thử Pro':'Bạn đã đăng ký Pro'}</h2><p style="color:var(--mu);font-size:14px">${s.plan==='trial'?'Dùng thử miễn phí đến hết ngày '+fmtD(end)+'. Sau đó 29.000đ cho tháng đầu, từ tháng thứ hai 39.000đ/tháng.':'Gói 39.000đ/tháng.'}</p><p class="fine">Bản thử nghiệm: chưa thu tiền thật.</p><button class="btn cta" onclick="proClose()">Tiếp tục điều tra</button></div>`;m.hidden=false;return}
+function proSheet(){gc('pro/xem-bang-gia','Xem bảng giá Pro');const m=$('#md'),c=$('#mdc');
+
  const opt=(k,t1,t2,bd)=>`<button class="po ${PWP===k?'on':''}" onclick="PWP='${k}';proSheet()" aria-pressed="${PWP===k}">${bd?'<span class="bd">'+bd+'</span>':''}<span class="rd"></span><span><b>${t1}</b><small>${t2}</small></span></button>`;
  c.innerHTML=`<div class="pw"><button class="x" aria-label="Đóng" onclick="proClose()">×</button>
  <div class="mono">HỒ SƠ LUẬT PRO</div><h2>MỞ TOÀN BỘ HỒ SƠ</h2>
@@ -704,8 +704,13 @@ function proSheet(){gc('pro/xem-bang-gia','Xem bảng giá Pro');const s=proStat
  <button class="btn cta" onclick="proGo()">${PWP==='trial'?'Dùng thử miễn phí 3 ngày':'Đăng ký 39.000đ/tháng'}</button>
  <p class="fine">Trong 3 ngày dùng thử không thu tiền. Hết dùng thử, gói chuyển sang 29.000đ cho tháng đầu và 39.000đ/tháng từ tháng thứ hai; hủy bất cứ lúc nào trước khi hết dùng thử thì không bị tính phí. Thanh toán qua ví MoMo hoặc ZaloPay. <b>Bản thử nghiệm: chưa thu tiền thật.</b></p></div>`;
  m.hidden=false}
-function proGo(){const s={plan:PWP,start:Date.now()};try{localStorage.setItem('hsl_pro',JSON.stringify(s))}catch(e){}
- gc(PWP==='trial'?'pro/dung-thu-3-ngay':'pro/dang-ky-thang',PWP==='trial'?'Bấm dùng thử Pro 3 ngày':'Bấm đăng ký Pro tháng');proSheet()}
+function proGo(){const tr=PWP==='trial';gc(tr?'pro/dung-thu-3-ngay':'pro/dang-ky-thang',tr?'Bấm dùng thử Pro 3 ngày':'Bấm đăng ký Pro tháng');
+ $('#mdc').innerHTML=`<div class="pw"><button class="x" aria-label="Đóng" onclick="proClose()">×</button>
+ <div class="mono">THANH TOÁN GÓI PRO</div><h2>QUÉT MÃ ĐỂ THANH TOÁN</h2>
+ <p style="font-size:14px;margin:0 0 10px">${tr?'Dùng thử miễn phí 3 ngày, sau đó <b>29.000đ</b> cho tháng đầu và 39.000đ/tháng từ tháng thứ hai.':'Gói tháng: <b>39.000đ</b>.'}</p>
+ <img src="qr.jpg" alt="Mã VietQR minh họa" width="260" height="272" style="display:block;margin:0 auto 10px;background:#fff;padding:8px;max-width:100%;height:auto">
+ <p style="background:#2a1416;border:1px solid var(--rw);padding:10px 12px;font-size:13px;margin:0">Bản thử nghiệm: mã QR chỉ để minh họa bước thanh toán. <b>Vui lòng không chuyển khoản</b>, web chưa thu tiền và chưa kích hoạt tài khoản Pro.</p>
+ <button class="btn g cta" style="margin-top:12px" onclick="proClose()">Đóng</button></div>`}
 function proClose(){$('#md').hidden=true;$('#mdc').innerHTML=''}
 function toast(t){const e=$('#tst');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,1800)}
 function store(id,v){try{localStorage.setItem('hsl_'+id,JSON.stringify(v))}catch(e){}}
