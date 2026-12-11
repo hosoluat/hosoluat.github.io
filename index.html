@@ -312,6 +312,7 @@ a.ch:hover{border-color:var(--rw);border-top-color:var(--c2)}
 .po .bd{position:absolute;right:-1px;top:-11px;background:var(--rw);color:#fff;font:600 11px var(--m);padding:2px 8px;letter-spacing:.04em}
 .pw .cta{width:100%;font-size:16px;padding:15px;margin-top:4px;cursor:pointer}
 .pw .fine{font-size:12px;color:var(--mu);line-height:1.5;margin:12px 0 0}
+.srcb{border:1px solid var(--bd);border-left:3px solid var(--rw);padding:12px 14px;margin:14px 0;background:rgba(255,255,255,.02)}.srcb .mono{color:var(--rw);margin-bottom:4px}.srcb .mu{color:var(--mu);font-size:13px}.srcb p{color:var(--mu);font-size:14px;margin:8px 0 0}.srcb a{display:inline-block;margin-top:8px;color:var(--gold)}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--up);border:1px solid var(--bd);padding:8px 16px;font:13px var(--m);z-index:70}
 .vd{max-width:860px;margin:0 auto;padding:30px 20px 60px}
 .rep{border:1px solid var(--bd);background:var(--card);padding:22px;margin-top:16px}
@@ -337,40 +338,7 @@ a.ch:hover{border-color:var(--rw);border-top-color:var(--c2)}
 <div class="md" id="md" hidden><div id="mdc"></div></div>
 <div id="tst" class="toast" hidden></div>
 <script>
-const EV=[
-{id:'hd',tag:'Hợp đồng',title:'Hợp đồng đặt cọc giữ phòng',date:'10/08/2024',html:`<h2>HỢP ĐỒNG ĐẶT CỌC GIỮ PHÒNG</h2><div class="dd">Lập ngày 10/08/2024 tại nhà trọ Hoa Mai</div>
-<p><b>Bên A (nhận cọc):</b> Ông Trần Văn H., chủ nhà trọ.<br><b>Bên B (đặt cọc):</b> Bà Lê Thị L.</p>
-<p><b>Điều 1.</b> Bên B đặt cọc 3.000.000đ để giữ phòng số 12, thuê từ 01/09/2024, giá 3.000.000đ/tháng.</p>
-<p><b>Điều 2.</b> Bên A giữ phòng, không cho người khác thuê trước ngày 01/09/2024.</p>
-<p><b>Điều 3.</b> Nếu Bên B không thuê, Bên B mất toàn bộ tiền cọc.</p>
-<p><b>Điều 4.</b> Nếu Bên A không cho thuê, Bên A hoàn lại tiền cọc và trả thêm một khoản bằng tiền cọc.</p>
-<p><b>Điều 5.</b> Khi hai bên ký hợp đồng thuê, tiền cọc được trừ vào tiền thuê tháng đầu.</p>
-<div class="sg"><div>Bên A<i>H.</i></div><div>Bên B<i>L.</i></div></div>`},
-{id:'zl',tag:'Tin nhắn',title:'Tin nhắn Zalo giữa hai bên',date:'18/08/2024',html:`<h2>TIN NHẮN ZALO</h2><div class="dd">Ngày 18/08/2024, bản chụp màn hình do nguyên đơn nộp</div>
-<div class="z r"><small>Bà L · 20:14</small>Anh H ơi, em được xét vào ký túc xá rồi. Em xin hủy phòng 12 nha anh. Anh trả em tiền cọc 3 triệu giúp em.</div>
-<div class="z"><small>Ông H · 20:31</small>Hợp đồng ghi rõ không thuê là mất cọc em ơi. Anh vẫn giữ phòng đến 01/09 cho em, em suy nghĩ lại nhé.</div>
-<div class="z r"><small>Bà L · 20:35</small>Dạ em không thuê nữa đâu anh. Em hủy rồi ạ.</div>`},
-{id:'dn',tag:'Tài liệu khác',title:'Bảng giá điện nước nhà trọ',date:'không ghi ngày',html:`<h2>BẢNG GIÁ DỊCH VỤ</h2><div class="dd">Nhà trọ Hoa Mai, dán tại sảnh</div>
-<p>Điện: 3.500đ/kWh<br>Nước: 100.000đ/người/tháng<br>Rác, vệ sinh: 30.000đ/phòng/tháng<br>Gửi xe: 100.000đ/xe/tháng</p>`},
-{id:'xm',tag:'Biên bản',title:'Biên bản xác minh khách thuê kế tiếp',date:'05/10/2024',html:`<h2>BIÊN BẢN XÁC MINH</h2><div class="dd">Ngày 05/10/2024, do Thẩm phán lập</div>
-<p><b>Người được xác minh:</b> Ông Nguyễn Văn P., khách thuê phòng 12.</p>
-<p>Ông P. khai: ông ký hợp đồng thuê phòng 12 ngày 20/09/2024. Trước ngày đó ông chưa từng liên hệ hay hỏi thuê phòng với ông H.</p>
-<p>Ông H xuất trình sổ theo dõi phòng: phòng 12 để trống từ 01/09/2024 đến hết 19/09/2024, không có hợp đồng thuê nào khác.</p>
-<div class="sg"><div>Người khai<i>P.</i></div><div>Thẩm phán<i>Đã ký</i></div></div>`},
-{id:'pt',tag:'Phiếu thu',title:'Phiếu thu tiền cọc',date:'10/08/2024',html:`<h2>PHIẾU THU</h2><div class="dd">Ngày 10/08/2024</div>
-<p>Đã nhận của bà Lê Thị L. số tiền <b>3.000.000đ</b> (ba triệu đồng), tiền đặt cọc giữ phòng số 12.</p>
-<div class="sg"><div>Người nhận<i>H.</i></div></div>`}
-];
-const LAW=[
-{id:'l1',t:'Điều 328 Bộ luật Dân sự 2015: Đặt cọc',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Cọc bảo đảm việc giao kết hoặc thực hiện hợp đồng. Bên đặt cọc từ chối thì mất cọc. Bên nhận cọc từ chối thì phải trả lại cọc và thêm một khoản tương đương, trừ khi có thỏa thuận khác.'},
-{id:'l2',t:'Điều 358 Bộ luật Dân sự 2005: Đặt cọc',st:'bad',sl:'HẾT HIỆU LỰC',sum:'Đặt cọc là việc một bên giao cho bên kia tiền hoặc tài sản có giá trị để bảo đảm giao kết hoặc thực hiện hợp đồng. Bên đặt cọc từ chối giao kết, thực hiện hợp đồng thì mất cọc; bên nhận cọc từ chối thì phải trả lại cọc và một khoản tiền tương đương giá trị cọc, trừ khi có thỏa thuận khác.'},
-{id:'l3',t:'Điều 429 Bộ luật Dân sự 2015: Thời hiệu khởi kiện',st:'na',sl:'CÒN HIỆU LỰC, KHÔNG LIÊN QUAN',sum:'Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm.'}
-];
-const RD=[
-{who:'Luật sư bên nguyên (AI)',claim:'Ông H đã không giữ phòng cho bà L. Chính ông mới là bên không thực hiện hợp đồng.',need:'xm',g:'Sổ theo dõi phòng và lời khai ông P. cho thấy phòng 12 trống đến 19/09 và ông H không cho ai thuê trước hạn. Luận điểm của đối phương sụp đổ.',b:'Thẻ này không trả lời được câu hỏi ông H có giữ phòng hay không. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư bên nguyên (AI)',claim:'Bà L chỉ nhắn Zalo, không có văn bản hủy chính thức, nên không thể coi là từ chối thực hiện hợp đồng.',need:'zl',g:'Bà L tự nhắn xin hủy và nhắc lại "em hủy rồi" sau khi ông H khuyên suy nghĩ lại. Tin nhắn điện tử là chứng cứ cho thấy bà từ chối thực hiện hợp đồng.',b:'Thẻ này không chứng minh việc bà L từ chối thuê. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư bên nguyên (AI)',claim:'Hợp đồng không nêu rõ mất cọc khi không thuê, và 3 triệu là quá cao với một sinh viên.',need:'hd',g:'Điều 3 ghi rõ Bên B không thuê thì mất cọc, hai bên đều ký. Điều 4 còn ràng buộc ngược lại với ông H, nên thỏa thuận công bằng.',b:'Thẻ này không phản bác được việc thỏa thuận mất cọc có rõ ràng hay không. Hội đồng xét xử trừ điểm uy tín.'}
-];
+const EV=[],LAW=[],RD=[];
 
 const byId=(a,i)=>a.find(x=>x.id===i);
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -381,259 +349,279 @@ const sg=(a,b)=>`<div class="sg"><div>${a[0]}<i>${a[1]}</i></div>${b?`<div>${b[0
 const zz=(w,t,s,r)=>`<div class="z${r?' r':''}"><small>${w} · ${t}</small>${s}</div>`;
 
 const C2={ev:[
-{id:'gv',tag:'Hợp đồng',title:'Giấy vay tiền viết tay',date:'12/03/2023',html:dc('GIẤY VAY TIỀN','Lập ngày 12/03/2023',`<p>Tôi tên Phạm Anh K. xác nhận có vay của bà Đỗ Thị H. số tiền <b>60.000.000đ</b> (sáu mươi triệu đồng).</p><p>Hạn trả: 30/09/2023. Lãi suất: 3%/tháng, trả khi đáo hạn.</p>`+sg(['Người vay','K.'],['Người cho vay','H.']))},
-{id:'sk',tag:'Sao kê',title:'Sao kê chuyển khoản ngân hàng',date:'12/03/2023',html:dc('SAO KÊ TÀI KHOẢN','Tài khoản của bà Đỗ Thị H., ngày 12/03/2023',`<p>12/03/2023 · Chuyển đi <b>60.000.000đ</b></p><p>Người nhận: PHAM ANH K.<br>Nội dung: H cho K vay theo giấy vay ngày 12/03</p>`)},
-{id:'zl',tag:'Tin nhắn',title:'Tin nhắn nhắc nợ',date:'05/10/2023',html:dc('TIN NHẮN ZALO','Ngày 05/10/2023, bản chụp màn hình',zz('Bà H','09:12','Anh K ơi, quá hạn rồi, anh trả em 60 triệu nhé.',1)+zz('Anh K','09:40','Anh xin lỗi, anh đang kẹt tiền. Cho anh gia hạn thêm, 60 triệu anh sẽ trả em trong quý này.'))},
-{id:'xe',tag:'Ảnh',title:'Ảnh xe máy mới của anh K',date:'20/11/2023',html:dc('ẢNH CHỤP','Do bà H. cung cấp',`<p>Ảnh anh K. đứng cạnh xe máy mới mua tháng 11/2023, đăng trên mạng xã hội.</p><p><i>Không cho biết anh K. mua bằng tiền gì.</i></p>`)},
-{id:'bt',tag:'Tài liệu khác',title:'Bảng tính lãi do bà H tự lập',date:'01/12/2023',html:dc('BẢNG TÍNH LÃI','Bà H. tự lập, không có chữ ký anh K.',`<p>Gốc 60.000.000đ, lãi 3%/tháng, 9 tháng.<br>Lãi tạm tính: <b>16.200.000đ</b></p><p><i>Bảng tính do một bên tự lập.</i></p>`)}],
+{id:'gv',tag:'Biên nhận',title:'Biên nhận vay tiền viết tay',date:'31/12/2018',html:dc('BIÊN NHẬN VAY TIỀN','Lập ngày 31/12/2018',`<p>Tôi tên Trần Văn K. có nhận của bà Lê Thị L. số tiền <b>100.000.000đ</b> (một trăm triệu đồng).</p><p>Thời hạn vay: 03 tháng. Lãi suất: <b>3%/tháng</b>.</p>`+sg(['Người vay','K.'],['Người cho vay','L.']))},
+{id:'sk',tag:'Biên bản',title:'Biên bản hòa giải tại Tòa',date:'05/2024',html:dc('BIÊN BẢN HÒA GIẢI','Tòa án nhân dân thành phố',`<p>Ông K. thừa nhận <b>có nhận đủ 100.000.000đ</b> của bà L. ngày 31/12/2018 và chưa trả lần nào.</p><p>Ông K. chỉ không đồng ý mức lãi 3%/tháng.</p>`+sg(['Thẩm phán','Đã ký'],['Ông K.','K.']))},
+{id:'zl',tag:'Tin nhắn',title:'Tin nhắn nhắc nợ',date:'02/04/2019',html:dc('TIN NHẮN ZALO','Ngày 02/04/2019, bản chụp màn hình',zz('Bà L','08:10','Anh K ơi, quá hạn 3 tháng rồi, anh trả em 100 triệu nhé.',1)+zz('Ông K','08:55','Anh đang kẹt, em cho anh khất thêm ít lâu, 100 triệu anh lo trả em.'))},
+{id:'xe',tag:'Ảnh',title:'Ảnh ông K. sửa nhà',date:'2020',html:dc('ẢNH CHỤP','Do bà L. cung cấp',`<p>Ảnh nhà ông K. đang sửa lại mặt tiền năm 2020.</p><p><i>Không cho biết ông K. dùng tiền gì.</i></p>`)},
+{id:'bt',tag:'Tài liệu khác',title:'Bảng tính lãi do bà L. tự lập',date:'2024',html:dc('BẢNG TÍNH LÃI','Bà L. tự lập, không có chữ ký ông K.',`<p>Gốc 100.000.000đ, lãi 3%/tháng tính từ 01/2019 đến 2024.<br>Lãi tạm tính: <b>hơn 200.000.000đ</b></p><p><i>Bảng tính do một bên tự lập.</i></p>`)}],
 law:[
 {id:'l1',t:'Điều 466 Bộ luật Dân sự 2015: Nghĩa vụ trả nợ của bên vay',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Bên vay tài sản là tiền thì phải trả đủ tiền khi đến hạn; nếu tài sản là vật thì phải trả vật cùng loại đúng số lượng, chất lượng, trừ trường hợp có thỏa thuận khác.'},
 {id:'l2',t:'Điều 476 Bộ luật Dân sự 2005: Lãi suất',st:'bad',sl:'HẾT HIỆU LỰC',sum:'Lãi suất vay do các bên thỏa thuận nhưng không được vượt quá 150% của lãi suất cơ bản do Ngân hàng Nhà nước công bố đối với loại cho vay tương ứng.'},
 {id:'l3',t:'Điều 468 Bộ luật Dân sự 2015: Lãi suất',st:'na',sl:'CÒN HIỆU LỰC, KHÔNG PHẢI CĂN CỨ TRẢ GỐC',sum:'Lãi suất vay do các bên thỏa thuận nhưng không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác. Phần lãi vượt quá mức này không có hiệu lực.'}],
 rd:[
-{who:'Luật sư bên bị đơn (AI)',claim:'Bà H không chứng minh đã thực sự giao 60 triệu cho anh K.',need:'sk',g:'Sao kê cho thấy bà H đã chuyển đúng 60.000.000đ cho anh K. đúng ngày lập giấy vay, nội dung chuyển khoản nêu rõ là cho vay.',b:'Thẻ này không chứng minh việc giao tiền. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư bên bị đơn (AI)',claim:'Giấy vay chỉ là bản nháp, anh K. chưa từng đồng ý các điều khoản.',need:'gv',g:'Giấy vay có đủ số tiền, hạn trả và chữ ký của cả hai bên. Đây là thỏa thuận vay đã được xác lập.',b:'Thẻ này không phản bác được tính hiệu lực của giấy vay. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư bên bị đơn (AI)',claim:'Anh K. không phải trả vì hai bên đã thỏa thuận xóa nợ bằng miệng.',need:'zl',g:'Sau hạn trả, chính anh K. nhắn xin gia hạn và hứa trả 60 triệu. Điều đó thừa nhận khoản nợ vẫn còn, không có chuyện xóa nợ.',b:'Thẻ này không bác được việc "xóa nợ". Hội đồng xét xử trừ điểm uy tín.'}],
+{who:'Luật sư bên bị đơn (AI)',claim:'Bà L. không chứng minh đã thực sự giao 100 triệu cho ông K.',need:'sk',g:'Tại buổi hòa giải, chính ông K. thừa nhận đã nhận đủ 100.000.000đ và chưa trả lần nào.',b:'Thẻ này không chứng minh việc giao tiền. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư bên bị đơn (AI)',claim:'Biên nhận viết tay không có giá trị, ông K. chưa từng đồng ý vay.',need:'gv',g:'Biên nhận ghi rõ số tiền, thời hạn, lãi suất và có chữ ký của cả hai bên. Đây là hợp đồng vay đã được xác lập.',b:'Thẻ này không phản bác được tính hiệu lực của biên nhận. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư bên bị đơn (AI)',claim:'Hai bên đã thỏa thuận xóa nợ bằng miệng.',need:'zl',g:'Sau hạn trả, ông K. nhắn xin khất và hứa lo trả 100 triệu. Điều đó thừa nhận khoản nợ vẫn còn.',b:'Thẻ này không bác được việc "xóa nợ". Hội đồng xét xử trừ điểm uy tín.'}],
 key:['gv','sk','zl'],ok:'l1',
-title:'Khoản vay 60 triệu',chap:'dansu',role:'luật sư của bà H, người cho vay',free:true,
-brief:'Tháng 3/2023, anh K. vay bà H. 60 triệu đồng, có giấy vay viết tay, hạn trả 30/09/2023, lãi 3%/tháng. Bà H chuyển khoản đủ tiền. Quá hạn, anh K. không trả và xin gia hạn. Bà H khởi kiện đòi gốc và lãi.',
-task:'Bảo vệ yêu cầu đòi lại khoản vay của bà H.',
-judge:'Luật sư của bà H viện dẫn căn cứ pháp lý nào để buộc anh K. trả khoản tiền đã vay?',
-winT:'Tòa buộc anh K. trả 60.000.000đ tiền gốc cho bà H. Phần lãi chỉ được tính tối đa 20%/năm.',
-loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là anh K. phải trả khoản vay, xem lời giải bên dưới.',
+title:'Khoản vay 100 triệu lãi 3% một tháng',chap:'dansu',role:'luật sư của bà L., người cho vay',free:true,
+brief:'Ngày 31/12/2018, ông K. vay bà L. 100 triệu đồng, có biên nhận viết tay, thời hạn 3 tháng, lãi 3%/tháng. Quá hạn, ông K. không trả gốc lẫn lãi. Bà L. khởi kiện đòi gốc và lãi theo mức đã thỏa thuận.',
+task:'Bảo vệ yêu cầu đòi lại khoản vay của bà L.',
+judge:'Luật sư của bà L. viện dẫn căn cứ pháp lý nào để buộc ông K. trả khoản tiền đã vay?',
+winT:'Tòa buộc ông K. trả 100.000.000đ tiền gốc và 116.753.300đ tiền lãi, tổng cộng 216.753.300đ. Lãi chỉ được tính theo mức 20%/năm, không phải 3%/tháng như hai bên thỏa thuận.',
+loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là ông K. phải trả khoản vay, xem lời giải bên dưới.',
 okLaw:'Điều 466 Bộ luật Dân sự 2015',
 okR:'Đúng căn cứ. Điều 466 buộc bên vay phải trả đủ tiền khi đến hạn.',
 badR:'Điều luật này đã hết hiệu lực từ 01/01/2017. Hội đồng bác căn cứ và trừ 2 điểm uy tín.',
-naR:'Điều luật còn hiệu lực nhưng không phải căn cứ buộc trả gốc, bạn mất 1 điểm uy tín.',
-keyNote:'Ảnh xe máy không chứng minh nguồn tiền. Bảng tính lãi chỉ do một bên tự lập và còn sai luật.',
+naR:'Điều luật còn hiệu lực nhưng là căn cứ giới hạn lãi, không phải căn cứ buộc trả gốc. Bạn mất 1 điểm uy tín.',
+keyNote:'Ảnh sửa nhà không chứng minh nguồn tiền. Bảng tính lãi chỉ do một bên tự lập và tính theo mức lãi vượt trần.',
 trapNote:'Điều 476 Bộ luật Dân sự 2005 là bẫy: luật đã hết hiệu lực.',
-ana:['<b>Căn cứ đúng.</b> Giấy vay, sao kê và tin nhắn xin gia hạn chứng minh khoản vay có thật và còn nợ. Theo Điều 466 Bộ luật Dân sự 2015, anh K. phải trả đủ khi đến hạn.','<b>Bẫy lãi suất.</b> Lãi 3%/tháng là 36%/năm, vượt mức 20%/năm của Điều 468 Bộ luật Dân sự 2015. Phần lãi vượt không có hiệu lực, nên bảng tính 16.200.000đ của bà H không thể được chấp nhận nguyên văn.','<b>Bẫy luật cũ và chứng cứ nhiễu.</b> Điều 476 Bộ luật Dân sự 2005 đã hết hiệu lực. Ảnh xe máy và bảng tính tự lập không làm thay đổi việc anh K. còn nợ.']};
+ana:['<b>Căn cứ đúng.</b> Biên nhận, lời thừa nhận tại buổi hòa giải và tin nhắn xin khất nợ chứng minh khoản vay có thật và còn nợ. Theo Điều 466 Bộ luật Dân sự 2015, ông K. phải trả đủ khi đến hạn.','<b>Bẫy lãi suất.</b> Lãi 3%/tháng là 36%/năm, vượt mức 20%/năm của Điều 468 Bộ luật Dân sự 2015. Trong bản án thật, Tòa chỉ chấp nhận lãi theo mức 20%/năm, nên bảng tính hơn 200 triệu của bà L. không được chấp nhận.','<b>Bẫy luật cũ và chứng cứ nhiễu.</b> Điều 476 Bộ luật Dân sự 2005 đã hết hiệu lực. Ảnh sửa nhà và bảng tính tự lập không làm thay đổi việc ông K. còn nợ.'],
+src:{so:'Bản án số 210/2024/DS-ST',toa:'Tòa án nhân dân thành phố Vị Thanh, tỉnh Hậu Giang',ngay:'10/10/2024',kq:'Buộc bị đơn trả cho bà L. 100.000.000 đồng tiền gốc và 116.753.300 đồng tiền lãi tính theo mức 20%/năm, tổng cộng 216.753.300 đồng. Căn cứ Điều 463, 466, 468 Bộ luật Dân sự 2015.',doi:'Giữ nguyên số tiền vay, ngày vay, lãi 3%/tháng và phán quyết. Đổi tên bị đơn, dựng thêm tin nhắn, biên bản hòa giải và hai tài liệu gây nhiễu để chơi.',url:'https://static3.luatvietnam.vn/uploaded/LawJudgs/2024/10/10/ban-an-210-2024-ds-st-105014.pdf'}};
 
 const C3={ev:[
-{id:'hd',tag:'Hợp đồng',title:'Hợp đồng lao động không thời hạn',date:'01/03/2022',html:dc('HỢP ĐỒNG LAO ĐỘNG','Ký ngày 01/03/2022',`<p>Người lao động: bà Nguyễn Thị M. Công việc: nhân viên kinh doanh. Loại hợp đồng: <b>không xác định thời hạn</b>.</p><p>Lương: 12.000.000đ/tháng.</p>`+sg(['Công ty','Đã ký'],['Người lao động','M.']))},
-{id:'nq',tag:'Nội quy',title:'Nội quy lao động của công ty',date:'01/01/2022',html:dc('NỘI QUY LAO ĐỘNG','Đã đăng ký theo quy định',`<p><b>Điều 7.</b> Đi làm muộn quá 3 lần trong tháng: <b>khiển trách bằng văn bản</b>.</p><p><b>Điều 9.</b> Chỉ áp dụng sa thải với hành vi trộm cắp, tham ô, tiết lộ bí mật kinh doanh hoặc tự ý bỏ việc 5 ngày cộng dồn trong 30 ngày.</p>`)},
-{id:'tb',tag:'Thông báo',title:'Thông báo chấm dứt hợp đồng',date:'03/05/2024',html:dc('THÔNG BÁO','Ngày 03/05/2024',`<p>Công ty chấm dứt hợp đồng lao động với bà M., <b>có hiệu lực ngay</b>, lý do: đi làm muộn nhiều lần.</p><p>Không nêu thời hạn báo trước.</p>`+sg(['Giám đốc','Đã ký']))},
-{id:'tn',tag:'Tin nhắn',title:'Tin nhắn của quản lý',date:'03/05/2024',html:dc('TIN NHẮN ZALO','Ngày 03/05/2024',zz('Quản lý','16:50','Từ mai em không cần đến công ty nữa, có thông báo gửi em rồi.')+zz('Bà M','17:02','Em vẫn muốn đi làm, em chưa đồng ý nghỉ ạ.',1))},
-{id:'cc',tag:'Bảng chấm công',title:'Bảng chấm công tháng 4',date:'30/04/2024',html:dc('BẢNG CHẤM CÔNG','Tháng 4/2024',`<p>Bà M. đi muộn <b>4 lần</b> trong tháng, mỗi lần dưới 20 phút.</p><p><i>Không có ngày nghỉ không phép.</i></p>`)}],
+{id:'hd',tag:'Hợp đồng',title:'Hợp đồng lao động của anh H.',date:'01/12/2022',html:dc('HỢP ĐỒNG LAO ĐỘNG','Ký ngày 01/12/2022',`<p>Người lao động: anh Lê Trường H. Công việc: công nhân sản xuất.</p><p>Lương: <b>4.405.000đ/tháng</b> và phụ cấp.</p>`+sg(['Công ty D.','Đã ký'],['Người lao động','H.']))},
+{id:'nq',tag:'Quyết định',title:'Quyết định cho thôi việc',date:'24/07/2023',html:dc('QUYẾT ĐỊNH CHO THÔI VIỆC','Ngày 24/07/2023',`<p>Công ty cho anh H. <b>thôi việc</b> vì không trở lại làm việc.</p><p>Quyết định <b>không viện dẫn</b> trường hợp nào mà luật cho phép công ty đơn phương chấm dứt, không kèm biên bản họp xử lý kỷ luật.</p>`+sg(['Giám đốc','Đã ký']))},
+{id:'tb',tag:'Thông báo',title:'Thông báo chấm dứt hợp đồng ngày 17/06',date:'17/06/2023',html:dc('THÔNG BÁO','Ngày 17/06/2023',`<p>Công ty chấm dứt hợp đồng lao động với anh H., <b>anh H. nghỉ việc kể từ ngày nhận thông báo</b>.</p><p>Không nêu lý do theo luật, không có thời hạn báo trước.</p>`+sg(['Công ty D.','Đã ký']))},
+{id:'tn',tag:'Tin nhắn',title:'Tin nhắn của tổ trưởng',date:'17/06/2023',html:dc('TIN NHẮN ZALO','Ngày 17/06/2023',zz('Tổ trưởng','16:40','Có thông báo rồi đó, từ mai em ở nhà, không cần vào xưởng nữa.')+zz('Anh H','16:52','Em vẫn muốn đi làm, em chưa đồng ý nghỉ ạ.',1))},
+{id:'cc',tag:'Bảng lương',title:'Bảng lương tháng 5/2023',date:'31/05/2023',html:dc('BẢNG LƯƠNG','Tháng 5/2023',`<p>Anh H. đủ công, lương 4.405.000đ.</p><p><i>Không bên nào tranh cãi.</i></p>`)}],
 law:[
-{id:'l1',t:'Điều 41 Bộ luật Lao động 2019: Nghĩa vụ khi đơn phương chấm dứt trái pháp luật',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Công ty phải nhận người lao động trở lại, trả lương và đóng bảo hiểm trong những ngày không được làm việc, và bồi thường thêm ít nhất 02 tháng tiền lương.'},
+{id:'l1',t:'Điều 41 Bộ luật Lao động 2019: Nghĩa vụ khi đơn phương chấm dứt trái pháp luật',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Công ty phải nhận người lao động trở lại, trả lương và đóng bảo hiểm trong những ngày không được làm việc, bồi thường thêm ít nhất 02 tháng tiền lương; vi phạm thời hạn báo trước thì bồi thường khoản tiền tương ứng những ngày không báo trước.'},
 {id:'l2',t:'Điều 38 Bộ luật Lao động 2012: Quyền đơn phương chấm dứt của người sử dụng lao động',st:'bad',sl:'HẾT HIỆU LỰC',sum:'Người sử dụng lao động có quyền đơn phương chấm dứt hợp đồng lao động trong một số trường hợp, như người lao động thường xuyên không hoàn thành công việc theo hợp đồng hoặc bị ốm đau điều trị dài ngày, và phải báo trước cho người lao động theo thời hạn luật định.'},
 {id:'l3',t:'Điều 35 Bộ luật Lao động 2019: Quyền đơn phương chấm dứt của người lao động',st:'na',sl:'CÒN HIỆU LỰC, KHÔNG LIÊN QUAN',sum:'Người lao động có quyền đơn phương chấm dứt hợp đồng lao động nhưng phải báo trước cho người sử dụng lao động (ít nhất 45, 30 hoặc 03 ngày tùy loại hợp đồng); một số trường hợp, như không được trả đủ lương, thì không cần báo trước.'}],
 rd:[
-{who:'Luật sư công ty (AI)',claim:'Nội quy của công ty cho phép xử lý nghiêm người đi muộn, kể cả cho thôi việc.',need:'nq',g:'Nội quy chỉ quy định khiển trách bằng văn bản đối với đi muộn quá 3 lần. Cho thôi việc không nằm trong hình thức xử lý đó.',b:'Thẻ này không chứng minh nội quy không cho phép sa thải vì đi muộn. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư công ty (AI)',claim:'Công ty đã báo cho bà M. đầy đủ, đúng quy trình trước khi chấm dứt hợp đồng.',need:'tb',g:'Thông báo có hiệu lực ngay, không nêu thời hạn báo trước và lý do chỉ là đi muộn. Quy trình không đúng.',b:'Thẻ này không phản bác được việc công ty báo đúng quy trình. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư công ty (AI)',claim:'Bà M. tự nghỉ việc, công ty không hề đuổi bà.',need:'tn',g:'Quản lý nhắn "từ mai không cần đến nữa", bà M. trả lời vẫn muốn đi làm. Bà không tự nghỉ.',b:'Thẻ này không cho thấy bà M. bị buộc nghỉ hay tự nghỉ. Hội đồng xét xử trừ điểm uy tín.'}],
-key:['nq','tb','tn'],ok:'l1',
-title:'Cô M. bị cho thôi việc',chap:'laodong',role:'luật sư của bà M., người lao động',free:true,
-brief:'Bà M. làm nhân viên kinh doanh theo hợp đồng không thời hạn. Tháng 5/2024, công ty ra thông báo chấm dứt hợp đồng ngay vì bà đi muộn 4 lần trong tháng. Bà M. cho rằng công ty cho thôi việc trái pháp luật và khởi kiện.',
+{who:'Luật sư công ty (AI)',claim:'Anh H. tự ý bỏ việc từ ngày 17/06, công ty không hề đuổi.',need:'tn',g:'Tổ trưởng nhắn "từ mai em ở nhà", còn anh H. trả lời vẫn muốn đi làm. Anh H. không tự nghỉ.',b:'Thẻ này không cho thấy ai chủ động cho nghỉ. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư công ty (AI)',claim:'Công ty đã báo trước cho anh H. đúng thời hạn luật định.',need:'tb',g:'Thông báo ngày 17/06 cho anh H. nghỉ ngay từ ngày nhận, không có thời hạn báo trước và không nêu căn cứ luật.',b:'Thẻ này không phản bác được việc báo trước. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư công ty (AI)',claim:'Quyết định cho thôi việc ngày 24/07 có căn cứ pháp luật rõ ràng.',need:'nq',g:'Quyết định ra sau khi công ty đã cho anh H. nghỉ hơn một tháng, không viện dẫn trường hợp nào luật cho phép và không có biên bản xử lý kỷ luật.',b:'Thẻ này không cho thấy quyết định thiếu căn cứ. Hội đồng xét xử trừ điểm uy tín.'}],
+key:['tb','tn','nq'],ok:'l1',
+title:'Công nhân bị cho nghỉ ngay',chap:'laodong',role:'luật sư của anh H., người lao động',free:true,
+brief:'Anh H. làm công nhân cho Công ty D. từ 12/2022, lương 4.405.000đ/tháng. Ngày 17/06/2023, công ty ra thông báo cho anh nghỉ ngay. Đến 24/07/2023, công ty ra quyết định cho thôi việc vì anh "không trở lại làm việc". Anh H. khởi kiện cho rằng công ty chấm dứt hợp đồng trái luật.',
 task:'Chứng minh công ty đơn phương chấm dứt hợp đồng trái pháp luật.',
-judge:'Luật sư của bà M. viện dẫn căn cứ pháp lý nào để buộc công ty chịu trách nhiệm?',
-winT:'Tòa xác định công ty chấm dứt hợp đồng trái pháp luật, phải nhận bà M. trở lại làm việc, trả lương và bồi thường theo Điều 41.',
+judge:'Luật sư của anh H. viện dẫn căn cứ pháp lý nào để buộc công ty chịu trách nhiệm?',
+winT:'Tòa tuyên quyết định cho thôi việc là trái luật. Công ty phải trả lương những ngày anh H. không được làm việc (27.759.166đ), bồi thường 2 tháng lương, thêm 2 tháng lương theo khoản 3 Điều 41, 1 tháng lương vì không báo trước và đóng bổ sung bảo hiểm.',
 loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là công ty chấm dứt trái pháp luật, xem lời giải bên dưới.',
 okLaw:'Điều 41 Bộ luật Lao động 2019',
 okR:'Đúng căn cứ. Điều 41 quy định nghĩa vụ của công ty khi đơn phương chấm dứt hợp đồng trái pháp luật.',
 badR:'Điều luật này đã hết hiệu lực từ 01/01/2021. Hội đồng bác căn cứ và trừ 2 điểm uy tín.',
 naR:'Điều luật còn hiệu lực nhưng nói về quyền của người lao động, bạn mất 1 điểm uy tín.',
-keyNote:'Bảng chấm công đúng nhưng không bên nào tranh cãi, và nó khớp với mức khiển trách trong nội quy. Hợp đồng chỉ là nền, không quyết định.',
+keyNote:'Bảng lương tháng 5 đúng nhưng không ai tranh cãi. Hợp đồng chỉ là nền, không quyết định ai đúng.',
 trapNote:'Điều 38 Bộ luật Lao động 2012 là bẫy: luật đã hết hiệu lực.',
-ana:['<b>Căn cứ đúng.</b> Nội quy chỉ cho khiển trách khi đi muộn, nhưng công ty lại cho thôi việc, không báo trước và không có lý do hợp pháp. Theo Điều 41 Bộ luật Lao động 2019, công ty phải nhận bà M. trở lại, trả lương trong những ngày không được làm việc và bồi thường thêm ít nhất 02 tháng lương.','<b>Bẫy luật hết hiệu lực.</b> Điều 38 Bộ luật Lao động 2012 đã bị thay thế từ 01/01/2021. Vụ việc năm 2024 phải áp dụng Bộ luật Lao động 2019.','<b>Bẫy nhầm chủ thể.</b> Điều 35 là quyền của người lao động tự nghỉ. Bà M. không nghỉ, nên điều này không phải căn cứ.']};
+ana:['<b>Căn cứ đúng.</b> Công ty cho anh H. nghỉ ngay từ 17/06/2023, không báo trước, không nêu căn cứ luật, rồi mới hợp thức hóa bằng quyết định ngày 24/07/2023. Theo Điều 41 Bộ luật Lao động 2019, công ty phải trả lương những ngày không được làm việc và bồi thường.','<b>Bẫy luật hết hiệu lực.</b> Điều 38 Bộ luật Lao động 2012 đã bị thay thế từ 01/01/2021. Vụ việc năm 2023 phải áp dụng Bộ luật Lao động 2019.','<b>Kết cục ngoài đời.</b> Công ty kháng cáo. Ở phiên phúc thẩm, hai bên tự thỏa thuận công ty trả anh H. 6.607.000đ và Tòa công nhận thỏa thuận này. Thắng ở sơ thẩm không có nghĩa là nhận đủ số tiền đã tuyên.'],
+src:{so:'Bản án số 38/2023/LĐ-ST và 08/2024/LĐ-PT',toa:'Tòa án nhân dân huyện Đức Hòa và Tòa án nhân dân tỉnh Long An',ngay:'22/11/2023 và 05/07/2024',kq:'Sơ thẩm tuyên quyết định thôi việc số 038072023/QĐTV trái luật, buộc công ty trả lương những ngày không được làm việc 27.759.166 đồng, bồi thường theo khoản 1 và khoản 3 Điều 41 mỗi khoản 8.810.000 đồng, 4.405.000 đồng vi phạm báo trước và 5.829.424 đồng bảo hiểm. Phúc thẩm công nhận thỏa thuận: công ty trả 6.607.000 đồng.',doi:'Giữ nguyên mức lương, các mốc 17/06/2023 và 24/07/2023, kết quả sơ thẩm và phúc thẩm. Dựng thêm tin nhắn của tổ trưởng và bảng lương gây nhiễu để chơi.',url:'https://static3.luatvietnam.vn/uploaded/LawJudgs/2024/07/05/ban-an-08-2024-ld-pt-213412.pdf'}};
 
 const C4={ev:[
-{id:'bb',tag:'Biên bản',title:'Biên bản của công an giao thông',date:'14/06/2024',html:dc('BIÊN BẢN GIẢI QUYẾT TAI NẠN','Ngày 14/06/2024, tại ngã tư Lê Lợi',`<p>Xe của anh D. đi hướng Bắc vào ngã tư khi đèn tín hiệu <b>đang đỏ</b>, va chạm với xe của chị T. đi hướng Đông khi đèn xanh.</p><p>Kết luận sơ bộ: anh D. vi phạm tín hiệu đèn giao thông.</p>`+sg(['Cán bộ lập','Đã ký']))},
-{id:'bv',tag:'Bệnh án',title:'Hồ sơ bệnh án của chị T.',date:'14/06/2024',html:dc('TÓM TẮT BỆNH ÁN','Bệnh viện đa khoa, nhập viện 14/06/2024',`<p>Chẩn đoán: <b>gãy xương cẳng chân trái</b>. Không ghi nhận chấn thương vùng đầu.</p><p>Điều trị nội trú 6 ngày.</p>`)},
-{id:'hd',tag:'Hóa đơn',title:'Hóa đơn viện phí và sửa xe',date:'20/06/2024',html:dc('HÓA ĐƠN','Các khoản chi của chị T.',`<p>Viện phí: <b>12.000.000đ</b><br>Sửa xe máy: <b>8.000.000đ</b></p><p>Tổng: 20.000.000đ, có hóa đơn từng khoản.</p>`)},
-{id:'gp',tag:'Giấy tờ',title:'Giấy phép lái xe của chị T.',date:'2022',html:dc('GIẤY PHÉP LÁI XE','Còn hiệu lực đến 2032',`<p>Hạng A1, đứng tên chị T.</p><p><i>Không bên nào nghi ngờ giấy tờ này.</i></p>`)},
-{id:'gx',tag:'Tài liệu khác',title:'Bảng giá xe máy mới',date:'06/2024',html:dc('BẢNG GIÁ','Của một đại lý xe máy',`<p>Xe cùng loại với xe chị T.: 28.000.000đ.</p><p><i>Chị T. không yêu cầu mua xe mới.</i></p>`)}],
+{id:'bb',tag:'Biên bản',title:'Biên bản khám nghiệm hiện trường',date:'25/03/2021',html:dc('BIÊN BẢN KHÁM NGHIỆM HIỆN TRƯỜNG','Ngày 25/03/2021, Quốc lộ 1',`<p>Ông T. đi bộ <b>băng qua dải phân cách</b> giữa quốc lộ. Ông K. điều khiển xe mô tô <b>không giảm tốc độ, không kịp xử lý</b> nên va chạm.</p><p>Kết luận sơ bộ: cả hai bên đều có vi phạm.</p>`+sg(['Cán bộ lập','Đã ký']))},
+{id:'bv',tag:'Giám định',title:'Kết luận giám định thương tật',date:'2021',html:dc('KẾT LUẬN GIÁM ĐỊNH','Trung tâm pháp y',`<p>Ông T. bị tổn thương nặng ở chân, <b>tỷ lệ tổn thương cơ thể 41%</b>.</p>`)},
+{id:'hd',tag:'Bảng kê',title:'Bảng kê thiệt hại có chứng từ',date:'2024',html:dc('BẢNG KÊ THIỆT HẠI','Ông T. lập, kèm hóa đơn',`<p>Chi phí điều trị, thu nhập bị mất, người chăm sóc và tổn thất tinh thần.</p><p>Tổng thiệt hại được Tòa xác định: <b>185.197.142đ</b>.</p>`)},
+{id:'gp',tag:'Biên nhận',title:'Giấy nhận tiền 35 triệu',date:'04/2021',html:dc('GIẤY NHẬN TIỀN','Gia đình ông T. ký nhận',`<p>Ông K. đã đưa trước <b>35.000.000đ</b> để lo viện phí.</p><p><i>Không bên nào tranh cãi.</i></p>`)},
+{id:'gx',tag:'Ảnh',title:'Ảnh xe mô tô của ông K.',date:'25/03/2021',html:dc('ẢNH CHỤP','Sau va chạm',`<p>Xe mô tô trầy phần đầu.</p><p><i>Ông K. không yêu cầu bồi thường xe.</i></p>`)}],
 law:[
 {id:'l1',t:'Điều 584 Bộ luật Dân sự 2015: Căn cứ phát sinh trách nhiệm bồi thường thiệt hại',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Người nào có hành vi xâm phạm tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín, tài sản, quyền, lợi ích hợp pháp khác của người khác mà gây thiệt hại thì phải bồi thường, trừ trường hợp luật có quy định khác.'},
 {id:'l2',t:'Điều 604 Bộ luật Dân sự 2005: Căn cứ phát sinh trách nhiệm bồi thường',st:'bad',sl:'HẾT HIỆU LỰC',sum:'Người nào do lỗi cố ý hoặc lỗi vô ý xâm phạm tính mạng, sức khỏe, danh dự, nhân phẩm, uy tín, tài sản, quyền, lợi ích hợp pháp khác của cá nhân, pháp nhân mà gây thiệt hại thì phải bồi thường.'},
 {id:'l3',t:'Điều 357 Bộ luật Dân sự 2015: Trách nhiệm do chậm thực hiện nghĩa vụ',st:'na',sl:'CÒN HIỆU LỰC, KHÔNG LIÊN QUAN',sum:'Bên có nghĩa vụ chậm trả tiền thì phải trả lãi đối với số tiền chậm trả tương ứng với thời gian chậm trả.'}],
 rd:[
-{who:'Luật sư bị đơn (AI)',claim:'Không có bằng chứng nào cho thấy anh D. vượt đèn đỏ.',need:'bb',g:'Biên bản của công an giao thông ghi anh D. vào ngã tư khi đèn đỏ, còn chị T. đi đèn xanh.',b:'Thẻ này không chứng minh ai vi phạm tín hiệu đèn. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư bị đơn (AI)',claim:'Chị T. không đội mũ bảo hiểm, nên chị cũng có lỗi và thương tích là do chính chị.',need:'bv',g:'Bệnh án cho thấy chị T. gãy chân, không có chấn thương vùng đầu. Việc đội mũ không liên quan đến thiệt hại đang đòi.',b:'Thẻ này không phản bác việc đội mũ và thương tích. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư bị đơn (AI)',claim:'Khoản 20 triệu đồng chị T. đòi là con số thổi phồng, không có căn cứ.',need:'hd',g:'Hóa đơn ghi rõ viện phí 12 triệu và sửa xe 8 triệu, có chứng từ từng khoản.',b:'Thẻ này không chứng minh số tiền thiệt hại. Hội đồng xét xử trừ điểm uy tín.'}],
+{who:'Luật sư bị đơn (AI)',claim:'Ông T. tự lao qua dải phân cách, ông K. hoàn toàn không có lỗi nên không phải bồi thường.',need:'bb',g:'Biên bản ghi ông K. không giảm tốc độ, không kịp xử lý. Ông T. có lỗi nhưng ông K. cũng có lỗi, nên ông K. vẫn phải bồi thường phần tương ứng.',b:'Thẻ này không chứng minh lỗi của ông K. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư bị đơn (AI)',claim:'Ông T. chỉ bị thương nhẹ, thiệt hại bị thổi phồng.',need:'bv',g:'Kết luận giám định xác định tỷ lệ tổn thương cơ thể 41%, không phải thương tích nhẹ.',b:'Thẻ này không chứng minh mức độ thương tích. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư bị đơn (AI)',claim:'Con số thiệt hại hơn 185 triệu không có căn cứ.',need:'hd',g:'Bảng kê có hóa đơn, chứng từ từng khoản và được Tòa đối chiếu, xác định tổng thiệt hại 185.197.142đ.',b:'Thẻ này không chứng minh số tiền thiệt hại. Hội đồng xét xử trừ điểm uy tín.'}],
 key:['bb','bv','hd'],ok:'l1',
-title:'Va chạm ở ngã tư',chap:'dansu',role:'luật sư của chị T., người bị thiệt hại',free:true,
-brief:'Tháng 6/2024, anh D. đi xe máy vào ngã tư khi đèn đỏ và va chạm với chị T. đang đi đèn xanh. Chị T. gãy chân, hỏng xe, chi tổng cộng 20 triệu đồng. Chị khởi kiện đòi anh D. bồi thường.',
-task:'Chứng minh anh D. có lỗi và phải bồi thường đủ thiệt hại cho chị T.',
-judge:'Luật sư của chị T. viện dẫn căn cứ pháp lý nào để buộc anh D. bồi thường?',
-winT:'Tòa buộc anh D. bồi thường 20.000.000đ cho chị T., vì thiệt hại do hành vi vượt đèn đỏ của anh gây ra.',
-loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là anh D. phải bồi thường, xem lời giải bên dưới.',
+title:'Va chạm trên quốc lộ',chap:'dansu',role:'luật sư của ông T., người bị thiệt hại',free:true,
+brief:'Tháng 3/2021, ông T. đi bộ băng qua dải phân cách trên quốc lộ thì bị xe mô tô do ông K. điều khiển tông phải. Ông T. bị tổn thương 41%, ông K. đã đưa trước 35 triệu đồng. Ông T. khởi kiện đòi bồi thường phần thiệt hại còn lại.',
+task:'Chứng minh ông K. phải bồi thường, dù ông T. cũng có một phần lỗi.',
+judge:'Luật sư của ông T. viện dẫn căn cứ pháp lý nào để buộc ông K. bồi thường?',
+winT:'Tòa xác định hai bên cùng có lỗi ngang nhau. Ông K. chịu 50% thiệt hại 185.197.142đ, tức 92.598.571đ; trừ 35.000.000đ đã đưa trước, ông K. còn phải trả 57.598.571đ.',
+loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là ông K. vẫn phải bồi thường phần lỗi của mình, xem lời giải bên dưới.',
 okLaw:'Điều 584 Bộ luật Dân sự 2015',
-okR:'Đúng căn cứ. Điều 584 là căn cứ phát sinh trách nhiệm bồi thường khi xâm phạm sức khỏe, tài sản.',
+okR:'Đúng căn cứ. Điều 584 là căn cứ phát sinh trách nhiệm bồi thường khi xâm phạm sức khỏe của người khác.',
 badR:'Điều luật này đã hết hiệu lực từ 01/01/2017. Hội đồng bác căn cứ và trừ 2 điểm uy tín.',
 naR:'Điều luật còn hiệu lực nhưng không xác định trách nhiệm bồi thường, bạn mất 1 điểm uy tín.',
-keyNote:'Giấy phép lái xe của chị T. đúng nhưng không bên nào tranh cãi. Bảng giá xe mới không liên quan vì chị không đòi mua xe mới.',
+keyNote:'Giấy nhận 35 triệu đúng nhưng không ai tranh cãi, nó chỉ được trừ vào số tiền cuối cùng. Ảnh xe của ông K. không liên quan.',
 trapNote:'Điều 604 Bộ luật Dân sự 2005 là bẫy: luật đã hết hiệu lực.',
-ana:['<b>Căn cứ đúng.</b> Biên bản công an xác định anh D. vượt đèn đỏ, bệnh án và hóa đơn chứng minh thiệt hại 20 triệu. Theo Điều 584 Bộ luật Dân sự 2015, người xâm phạm sức khỏe, tài sản của người khác phải bồi thường.','<b>Bẫy luật hết hiệu lực.</b> Điều 604 Bộ luật Dân sự 2005 đã bị thay thế từ 01/01/2017, nên không dùng cho vụ việc năm 2024.','<b>Bẫy lập luận lỗi.</b> Việc không đội mũ chỉ đáng bàn nếu nó góp phần gây thương tích. Bệnh án cho thấy tổn thương ở chân, nên lập luận này yếu.']};
+ana:['<b>Căn cứ đúng.</b> Ông K. có lỗi khi không giảm tốc độ và đã gây thương tích 41% cho ông T. Theo Điều 584 Bộ luật Dân sự 2015, ông K. phải bồi thường.','<b>Lỗi hỗn hợp.</b> Ông T. cũng có lỗi khi băng qua dải phân cách. Theo khoản 4 Điều 585, bên bị thiệt hại không được bồi thường phần thiệt hại do lỗi của chính mình. Vì vậy Tòa chia 50/50 và trừ 35 triệu đã nhận, còn 57.598.571đ.','<b>Bẫy luật hết hiệu lực.</b> Điều 604 Bộ luật Dân sự 2005 đã bị thay thế từ 01/01/2017.'],
+src:{so:'Bản án số 92/2024/DS-ST',toa:'Tòa án nhân dân quận Ô Môn, thành phố Cần Thơ',ngay:'30/08/2024',kq:'Xác định hai bên cùng có lỗi, mỗi bên 50%. Tổng thiệt hại 185.197.142 đồng; bị đơn chịu 92.598.571 đồng, trừ 35.000.000 đồng đã trả trước, còn phải trả 57.598.571 đồng. Căn cứ Điều 584, 585, 586, 589, 590 Bộ luật Dân sự 2015.',doi:'Giữ nguyên ngày tai nạn, tỷ lệ tổn thương 41%, tỷ lệ lỗi, các con số và kết quả. Rút gọn diễn biến thành một biên bản, dựng thêm ảnh xe gây nhiễu để chơi.',url:'https://static3.luatvietnam.vn/uploaded/LawJudgs/2024/08/30/ban-an-92-2024-ds-st-155611.pdf'}};
 
-const C1={ev:EV,law:LAW,rd:RD,key:['hd','zl','xm'],ok:'l1',
-title:'Tiền cọc phòng 12',chap:'dansu',role:'luật sư của ông H, chủ nhà trọ',free:true,
-brief:'Tháng 8/2024, bà L đặt cọc 3 triệu đồng để giữ phòng 12 từ 01/09. Chưa đến ngày thuê, bà nhắn xin hủy vì vào được ký túc xá. Ông H giữ cọc. Bà L khởi kiện đòi lại tiền.',
-task:'Bảo vệ quyền giữ cọc của ông H.',
-judge:'Luật sư của ông H viện dẫn căn cứ pháp lý nào để ông H được giữ khoản tiền cọc?',
-winT:'Tòa xác định bà L đã từ chối thực hiện hợp đồng, nên 3.000.000đ tiền cọc thuộc về ông H.',
-loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng của vụ này là ông H được giữ cọc, xem lời giải bên dưới.',
+const C1={ev:[
+{id:'hd',tag:'Hợp đồng',title:'Hợp đồng đặt cọc thuê mặt bằng',date:'14/10/2023',html:dc('HỢP ĐỒNG ĐẶT CỌC THUÊ MẶT BẰNG','Lập ngày 14/10/2023',`<p><b>Bên A (cho thuê):</b> Bà Nguyễn Thị Kim O.<br><b>Bên B (thuê):</b> Chị H.</p><p><b>Điều 1.</b> Bên B thuê mặt bằng phía trước nhà Bên A để mở quán ăn, thời hạn <b>01 năm</b> từ 14/10/2023, giá <b>3.500.000đ/tháng</b>.</p><p><b>Điều 2.</b> Bên B đặt cọc <b>10.500.000đ</b>.</p><p><b>Điều 3.</b> Bên B tự ý chấm dứt trước thời hạn thì không được nhận lại tiền cọc.</p><p><b>Điều 4.</b> Bên A đơn phương lấy lại mặt bằng trước thời hạn thì trả lại cọc và một khoản bằng tiền cọc.</p>`+sg(['Bên A','O.'],['Bên B','H.']))},
+{id:'zl',tag:'Tin nhắn',title:'Tin nhắn Zalo giữa hai bên',date:'01/2024',html:dc('TIN NHẮN ZALO','Tháng 01/2024, bản chụp màn hình do bị đơn nộp',zz('Chị H','19:20','Chị O ơi quán ế quá, tháng sau em dẹp quán. Chị trả em một nửa tiền cọc nha.',1)+zz('Bà O','19:41','Hợp đồng một năm mà em, em nghỉ ngang thì cọc tính theo hợp đồng.')+zz('Chị H','19:45','Em vẫn nghỉ, em dọn đồ đi rồi chị.',1))},
+{id:'xm',tag:'Biên bản',title:'Biên bản bàn giao mặt bằng',date:'14/10/2023',html:dc('BIÊN BẢN BÀN GIAO','Ngày 14/10/2023',`<p>Bà O. giao mặt bằng đúng vị trí, đủ điện nước như thỏa thuận.</p><p>Chị H. ký nhận, <b>không có ý kiến</b> gì về tình trạng mặt bằng.</p>`+sg(['Bên giao','O.'],['Bên nhận','H.']))},
+{id:'dn',tag:'Hóa đơn',title:'Hóa đơn tiền điện của quán',date:'11/2023',html:dc('HÓA ĐƠN TIỀN ĐIỆN','Tháng 11/2023',`<p>Tiền điện quán ăn: 1.240.000đ.</p><p><i>Không liên quan đến tiền cọc.</i></p>`)},
+{id:'pt',tag:'Phiếu thu',title:'Phiếu thu tiền cọc',date:'14/10/2023',html:dc('PHIẾU THU','Ngày 14/10/2023',`<p>Đã nhận của chị H. số tiền <b>10.500.000đ</b>, tiền đặt cọc thuê mặt bằng.</p>`+sg(['Người nhận','O.']))}],
+law:[
+{id:'l1',t:'Điều 328 Bộ luật Dân sự 2015: Đặt cọc',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Cọc bảo đảm việc giao kết hoặc thực hiện hợp đồng. Bên đặt cọc từ chối thì mất cọc. Bên nhận cọc từ chối thì phải trả lại cọc và thêm một khoản tương đương, trừ khi có thỏa thuận khác.'},
+{id:'l2',t:'Điều 358 Bộ luật Dân sự 2005: Đặt cọc',st:'bad',sl:'HẾT HIỆU LỰC',sum:'Đặt cọc là việc một bên giao cho bên kia tiền hoặc tài sản có giá trị để bảo đảm giao kết hoặc thực hiện hợp đồng. Bên đặt cọc từ chối giao kết, thực hiện hợp đồng thì mất cọc; bên nhận cọc từ chối thì phải trả lại cọc và một khoản tiền tương đương giá trị cọc, trừ khi có thỏa thuận khác.'},
+{id:'l3',t:'Điều 429 Bộ luật Dân sự 2015: Thời hiệu khởi kiện',st:'na',sl:'CÒN HIỆU LỰC, KHÔNG LIÊN QUAN',sum:'Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm.'}],
+rd:[
+{who:'Luật sư bên nguyên (AI)',claim:'Bà O. giao mặt bằng không đúng thỏa thuận nên chị H. buộc phải nghỉ.',need:'xm',g:'Biên bản bàn giao cho thấy mặt bằng đúng vị trí, đủ điện nước, chị H. ký nhận không ý kiến. Bà O. không vi phạm.',b:'Thẻ này không trả lời được việc bà O. có giao đúng mặt bằng hay không. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư bên nguyên (AI)',claim:'Chị H. chỉ tạm ngưng bán, chưa hề chấm dứt hợp đồng thuê.',need:'zl',g:'Chị H. tự nhắn dẹp quán, đòi lại tiền cọc và khẳng định "em vẫn nghỉ, em dọn đồ đi rồi". Đó là chấm dứt hợp đồng trước hạn.',b:'Thẻ này không chứng minh việc chị H. bỏ thuê. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư bên nguyên (AI)',claim:'Hợp đồng không nói gì về việc nghỉ trước hạn, nên công bằng nhất là chia đôi tiền cọc.',need:'hd',g:'Điều 3 ghi rõ bên thuê tự ý chấm dứt trước hạn thì không được nhận lại cọc. Điều 4 ràng buộc ngược lại với bà O., nên thỏa thuận công bằng.',b:'Thẻ này không phản bác được nội dung thỏa thuận về cọc. Hội đồng xét xử trừ điểm uy tín.'}],
+key:['hd','zl','xm'],ok:'l1',
+title:'Tiền cọc mặt bằng quán ăn',chap:'dansu',role:'luật sư của bà O., người cho thuê mặt bằng',free:true,
+brief:'Tháng 10/2023, chị H. đặt cọc 10,5 triệu đồng thuê mặt bằng trước nhà bà O. để mở quán ăn, thời hạn một năm, giá 3,5 triệu đồng/tháng. Khoảng ba tháng sau, quán vắng khách, chị H. trả mặt bằng và đòi lại một nửa tiền cọc. Bà O. không đồng ý. Chị H. khởi kiện.',
+task:'Bảo vệ quyền giữ cọc của bà O.',
+judge:'Luật sư của bà O. viện dẫn căn cứ pháp lý nào để bà O. được giữ khoản tiền cọc?',
+winT:'Tòa xác định chị H. tự chấm dứt hợp đồng thuê trước thời hạn, nên không chấp nhận yêu cầu đòi lại 5.250.000đ. Tiền cọc thuộc về bà O.',
+loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng của vụ này là bà O. được giữ cọc, xem lời giải bên dưới.',
 okLaw:'Điều 328 Bộ luật Dân sự 2015',
 okR:'Đúng căn cứ. Điều 328 nói rõ bên đặt cọc từ chối thực hiện hợp đồng thì tiền cọc thuộc về bên nhận cọc.',
 badR:'Điều luật này đã hết hiệu lực từ 01/01/2017. Hội đồng bác căn cứ và trừ 2 điểm uy tín.',
 naR:'Điều luật còn hiệu lực nhưng không giải quyết việc ai được giữ tiền cọc. Bạn mất 1 điểm uy tín.',
-keyNote:'Phiếu thu đúng nhưng không bên nào tranh cãi. Bảng giá điện nước không liên quan.',
+keyNote:'Phiếu thu đúng nhưng không bên nào tranh cãi. Hóa đơn tiền điện không liên quan.',
 trapNote:'Điều 358 Bộ luật Dân sự 2005 là bẫy: luật đã hết hiệu lực.',
-ana:['<b>Căn cứ đúng.</b> Bà L là bên đặt cọc và đã từ chối thực hiện hợp đồng, nên theo Điều 328 Bộ luật Dân sự 2015, tiền cọc thuộc về ông H. Điều 3 hợp đồng cũng ghi rõ thỏa thuận mất cọc.','<b>Bẫy luật hết hiệu lực.</b> Điều 358 Bộ luật Dân sự 2005 không còn áp dụng vì bộ luật 2015 có hiệu lực từ 01/01/2017.','<b>Bẫy chứng cứ gây nhiễu.</b> Bảng giá điện nước không liên quan. Phiếu thu chỉ chứng minh tiền cọc đã được giao, một điều không bên nào tranh cãi.']};
+ana:['<b>Căn cứ đúng.</b> Chị H. là bên đặt cọc và đã tự chấm dứt hợp đồng thuê trước hạn một năm, trong khi bà O. không vi phạm gì. Theo Điều 328 Bộ luật Dân sự 2015, tiền cọc thuộc về bà O.','<b>Ngoài đời, sơ thẩm từng xử ngược.</b> Tòa sơ thẩm chấp nhận cho người thuê lấy lại một nửa tiền cọc. Tòa phúc thẩm sửa án và bác yêu cầu này. Đây là lý do luật sư phải bám vào chứng cứ về việc ai vi phạm hợp đồng.','<b>Bẫy luật hết hiệu lực.</b> Điều 358 Bộ luật Dân sự 2005 không còn áp dụng vì bộ luật 2015 có hiệu lực từ 01/01/2017.'],
+src:{so:'Bản án số 426/2024/DS-PT',toa:'Tòa án nhân dân tỉnh Tiền Giang',ngay:'16/08/2024',kq:'Sửa bản án sơ thẩm, không chấp nhận yêu cầu của người thuê đòi lại 5.250.000 đồng, tức một nửa tiền cọc 10.500.000 đồng, vì người thuê tự chấm dứt hợp đồng thuê mặt bằng trước thời hạn. Căn cứ Điều 328 Bộ luật Dân sự 2015.',doi:'Giữ nguyên ngày đặt cọc, số tiền cọc, giá thuê, thời hạn một năm và kết quả phúc thẩm. Ẩn tên người thuê, dựng thêm tin nhắn, biên bản bàn giao và hóa đơn gây nhiễu để chơi.',url:'https://thuvienphapluat.vn/banan/ban-an/ban-an-ve-tranh-chap-hop-dong-dat-coc-so-4262024dspt-356334'}};
 
 const CASES=[
 {id:'c1',...C1},{id:'c3',...C3},{id:'c2',...C2},{id:'c4',...C4}];
-const CHAP={dansu:{n:'Chương 1 · Luật Dân sự',d:'Đặt cọc, vay tài sản, bồi thường ngoài hợp đồng'},laodong:{n:'Chương 2 · Luật Lao động',d:'Chấm dứt hợp đồng lao động'}};
+const CHAP={dansu:{n:'Chương 1 · Luật Dân sự',d:'Đặt cọc, vay tài sản, bồi thường ngoài hợp đồng'},laodong:{n:'Chương 2 · Luật Lao động',d:'Chấm dứt hợp đồng, trợ cấp thôi việc, làm thêm giờ'}};
 </script>
 <script>
 const C6={ev:[
-{id:'gv',tag:'Hợp đồng',title:'Giấy vay tiền',date:'15/03/2019',html:dc('GIẤY VAY TIỀN','Lập ngày 15/03/2019',`<p>Anh Trần Văn N. vay bà Q. số tiền <b>80.000.000đ</b>. Hạn trả: <b>15/03/2020</b>.</p>`+sg(['Người vay','N.'],['Người cho vay','Q.']))},
-{id:'dk',tag:'Đơn kiện',title:'Đơn khởi kiện và dấu tiếp nhận của Tòa',date:'20/05/2024',html:dc('ĐƠN KHỞI KIỆN','Bà Q. nộp tại Tòa án',`<p>Bà Q. yêu cầu anh N. trả 80.000.000đ tiền vay.</p><p>Dấu tiếp nhận của Tòa án: <b>ngày 20/05/2024</b>.</p>`)},
-{id:'tn',tag:'Tin nhắn',title:'Lịch sử tin nhắn giữa bà Q. và anh N.',date:'03/2020 đến 05/2024',html:dc('LỊCH SỬ TIN NHẮN','Do cả hai bên cung cấp, từ 03/2020 đến 05/2024',`<p>Trong gần bốn năm, <b>không có tin nhắn nào</b> bà Q. nhắc nợ hay anh N. thừa nhận còn nợ.</p><p>Tin nhắn gần nhất liên quan là ngày 10/03/2020: "Anh sắp đến hạn rồi nhé."</p>`)},
-{id:'sk',tag:'Sao kê',title:'Sao kê chuyển tiền năm 2019',date:'15/03/2019',html:dc('SAO KÊ','Tài khoản của bà Q.',`<p>15/03/2019 · Chuyển <b>80.000.000đ</b> cho TRAN VAN N.</p><p><i>Không bên nào tranh cãi việc đã giao tiền.</i></p>`)},
-{id:'nh',tag:'Giấy tờ',title:'Giấy tờ nhà đất của anh N.',date:'2023',html:dc('GIẤY CHỨNG NHẬN','Của anh N.',`<p>Anh N. đang đứng tên một mảnh đất.</p><p><i>Không liên quan đến thời hiệu khởi kiện.</i></p>`)}],
+{id:'gv',tag:'Giấy nợ',title:'Giấy ghi nhận hai khoản vay',date:'2017',html:dc('GIẤY GHI NỢ','Bà B. ký nhận',`<p>Ngày 02/05/2017: bà Trần Thị Ngọc B. vay chị T. <b>7.000.000đ</b>.<br>Ngày 06/06/2017: vay thêm <b>30.000.000đ</b>.</p><p>Lãi thỏa thuận miệng 1,5%/tháng. Hạn trả cuối cùng: <b>06/07/2017</b>.</p>`+sg(['Người vay','B.'],['Người cho vay','T.']))},
+{id:'dk',tag:'Đơn kiện',title:'Đơn khởi kiện và dấu tiếp nhận của Tòa',date:'20/04/2022',html:dc('ĐƠN KHỞI KIỆN','Chị T. nộp tại Tòa án',`<p>Chị T. yêu cầu bà B. <b>trả lại 37.000.000đ tiền gốc</b> mà bà B. đang giữ.</p><p>Dấu tiếp nhận của Tòa án: <b>ngày 20/04/2022</b>.</p>`)},
+{id:'tn',tag:'Sổ ghi',title:'Sổ ghi các lần trả tiền',date:'2017 đến 2022',html:dc('SỔ GHI TRẢ TIỀN','Chị T. ghi, bà B. không phản đối',`<p>Bà B. chỉ trả <b>một tháng tiền lãi</b> của khoản 7 triệu rồi ngưng.</p><p>Tiền gốc 37.000.000đ <b>chưa trả đồng nào</b>.</p>`)},
+{id:'sk',tag:'Tài liệu khác',title:'Sổ tay cho vay của chị T.',date:'2017',html:dc('SỔ TAY','Chị T. tự ghi',`<p>Danh sách những người khác chị T. từng cho vay trong xóm.</p><p><i>Không liên quan đến khoản nợ của bà B.</i></p>`)},
+{id:'nh',tag:'Giấy tờ',title:'Giấy tờ nhà đất của bà B.',date:'2020',html:dc('GIẤY CHỨNG NHẬN','Của bà B.',`<p>Bà B. đang đứng tên một mảnh đất.</p><p><i>Không quyết định việc bà B. có phải trả tiền hay không.</i></p>`)}],
 law:[
-{id:'l1',t:'Điều 429 Bộ luật Dân sự 2015: Thời hiệu khởi kiện',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Thời hiệu khởi kiện để yêu cầu giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm.'},
+{id:'l1',t:'Điều 166 Bộ luật Dân sự 2015: Quyền đòi lại tài sản',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Chủ sở hữu, chủ thể có quyền khác đối với tài sản có quyền đòi lại tài sản từ người chiếm hữu, người sử dụng tài sản, người được lợi về tài sản không có căn cứ pháp luật.'},
 {id:'l2',t:'Điều 427 Bộ luật Dân sự 2005: Thời hiệu khởi kiện',st:'bad',sl:'HẾT HIỆU LỰC',sum:'Thời hiệu khởi kiện để yêu cầu Tòa án giải quyết tranh chấp hợp đồng dân sự là hai năm, kể từ ngày quyền và lợi ích hợp pháp của cá nhân, pháp nhân, chủ thể khác bị xâm phạm.'},
-{id:'l3',t:'Điều 466 Bộ luật Dân sự 2015: Nghĩa vụ trả nợ của bên vay',st:'na',sl:'CÒN HIỆU LỰC, KHÔNG PHẢI CĂN CỨ BẢO VỆ',sum:'Bên vay tài sản là tiền thì phải trả đủ tiền khi đến hạn; nếu tài sản là vật thì phải trả vật cùng loại đúng số lượng, chất lượng, trừ trường hợp có thỏa thuận khác.'}],
+{id:'l3',t:'Điều 429 Bộ luật Dân sự 2015: Thời hiệu khởi kiện về hợp đồng',st:'na',sl:'CÒN HIỆU LỰC, CÓ LỢI CHO BÊN VAY',sum:'Thời hiệu khởi kiện để yêu cầu giải quyết tranh chấp hợp đồng là 03 năm, kể từ ngày người có quyền yêu cầu biết hoặc phải biết quyền, lợi ích hợp pháp của mình bị xâm phạm.'}],
 rd:[
-{who:'Luật sư bên nguyên (AI)',claim:'Khoản vay chưa đến hạn trả vào thời điểm khởi kiện nên bà Q. kiện đúng.',need:'gv',g:'Giấy vay ghi hạn trả là 15/03/2020. Quyền của bà Q. bị xâm phạm từ ngày sau đó, nên thời hiệu bắt đầu tính từ đây.',b:'Thẻ này không chứng minh hạn trả của khoản vay. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư bên nguyên (AI)',claim:'Bà Q. khởi kiện hoàn toàn còn trong thời hiệu.',need:'dk',g:'Tòa tiếp nhận đơn ngày 20/05/2024, hơn bốn năm sau hạn trả, vượt quá thời hiệu ba năm.',b:'Thẻ này không chứng minh thời điểm khởi kiện. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư bên nguyên (AI)',claim:'Anh N. đã nhiều lần thừa nhận nợ, nên thời hiệu được tính lại.',need:'tn',g:'Lịch sử tin nhắn cho thấy từ sau hạn trả đến lúc kiện, không có lời nhắc nợ hay thừa nhận nợ nào của anh N.',b:'Thẻ này không phản bác việc anh N. thừa nhận nợ. Hội đồng xét xử trừ điểm uy tín.'}],
+{who:'Luật sư bên bị đơn (AI)',claim:'Chị T. không chứng minh được bà B. từng vay tiền.',need:'gv',g:'Giấy ghi nợ có chữ ký bà B., ghi rõ hai khoản 7 triệu và 30 triệu cùng ngày vay.',b:'Thẻ này không chứng minh khoản vay. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư bên bị đơn (AI)',claim:'Từ hạn trả 06/07/2017 đến nay đã gần năm năm, quá thời hiệu ba năm nên Tòa phải bác toàn bộ đơn kiện.',need:'dk',g:'Đơn kiện cho thấy chị T. chỉ đòi lại đúng 37 triệu tiền gốc mà bà B. đang giữ. Đây là yêu cầu đòi lại tài sản của mình, không bị chặn bởi thời hiệu ba năm của tranh chấp hợp đồng.',b:'Thẻ này không làm rõ chị T. đang đòi gì. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư bên bị đơn (AI)',claim:'Bà B. đã trả xong nợ từ lâu.',need:'tn',g:'Sổ ghi cho thấy bà B. chỉ trả một tháng lãi rồi ngưng, tiền gốc 37 triệu chưa trả đồng nào.',b:'Thẻ này không chứng minh việc chưa trả. Hội đồng xét xử trừ điểm uy tín.'}],
 key:['gv','dk','tn'],ok:'l1',
-title:'Đòi nợ sau bốn năm',chap:'dansu',role:'luật sư của anh N., người vay',free:false,
-brief:'Tháng 3/2019, anh N. vay bà Q. 80 triệu đồng, hạn trả 15/03/2020. Anh N. không trả. Đến 20/05/2024, bà Q. mới nộp đơn kiện đòi nợ. Anh N. cho rằng bà Q. đã hết thời hiệu khởi kiện.',
-task:'Chứng minh bà Q. đã hết thời hiệu khởi kiện. Lưu ý: Tòa chỉ áp dụng thời hiệu khi bị đơn có yêu cầu.',
-judge:'Luật sư của anh N. viện dẫn căn cứ pháp lý nào để đề nghị Tòa áp dụng thời hiệu?',
-winT:'Tòa chấp nhận yêu cầu áp dụng thời hiệu của anh N. và đình chỉ giải quyết yêu cầu của bà Q. vì đã hết thời hiệu khởi kiện.',
-loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là yêu cầu của bà Q. đã hết thời hiệu, xem lời giải bên dưới.',
-okLaw:'Điều 429 Bộ luật Dân sự 2015',
-okR:'Đúng căn cứ. Điều 429 quy định thời hiệu khởi kiện tranh chấp hợp đồng là 03 năm.',
+title:'Đòi nợ sau gần năm năm',chap:'dansu',role:'luật sư của chị T., người cho vay',free:false,
+brief:'Năm 2017, bà B. vay chị T. hai lần, tổng cộng 37 triệu đồng, hạn trả cuối cùng 06/07/2017. Bà B. chỉ trả một tháng lãi rồi ngưng. Tháng 4/2022, chị T. mới khởi kiện. Phía bà B. cho rằng đã hết thời hiệu nên chị T. mất quyền đòi.',
+task:'Chứng minh chị T. vẫn đòi lại được tiền gốc dù thời hiệu khởi kiện tranh chấp hợp đồng đã qua.',
+judge:'Luật sư của chị T. viện dẫn căn cứ pháp lý nào để buộc bà B. trả lại tiền?',
+winT:'Tòa xác định thời hiệu tranh chấp hợp đồng đã hết, nhưng chị T. vẫn có quyền đòi lại tài sản của mình. Tòa buộc bà B. trả 37.000.000đ tiền gốc. Phần lãi chị T. tự rút nên Tòa đình chỉ.',
+loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là chị T. vẫn đòi được tiền gốc, xem lời giải bên dưới.',
+okLaw:'Điều 166 Bộ luật Dân sự 2015',
+okR:'Đúng căn cứ. Điều 166 cho chủ sở hữu quyền đòi lại tài sản. Yêu cầu này không bị chặn bởi thời hiệu ba năm của tranh chấp hợp đồng.',
 badR:'Điều luật này đã hết hiệu lực từ 01/01/2017. Hội đồng bác căn cứ và trừ 2 điểm uy tín.',
-naR:'Điều luật còn hiệu lực nhưng lại có lợi cho bên cho vay, bạn mất 1 điểm uy tín.',
-keyNote:'Sao kê chứng minh việc đã giao tiền, điều không ai tranh cãi. Giấy tờ nhà đất không liên quan.',
-trapNote:'Điều 427 Bộ luật Dân sự 2005 là bẫy: luật đã hết hiệu lực.',
-ana:['<b>Căn cứ đúng.</b> Hạn trả là 15/03/2020, bà Q. kiện ngày 20/05/2024 nên đã quá thời hiệu 03 năm theo Điều 429 Bộ luật Dân sự 2015, và không có lời thừa nhận nợ nào làm thời hiệu tính lại.','<b>Điều kiện để Tòa áp dụng.</b> Theo Điều 149 Bộ luật Dân sự 2015, Tòa chỉ áp dụng thời hiệu khi một bên có yêu cầu, và yêu cầu này phải đưa ra trước khi Tòa sơ thẩm ra bản án. Luật sư phải chủ động đề nghị.','<b>Bẫy luật cũ.</b> Điều 427 Bộ luật Dân sự 2005 quy định hai năm, đã hết hiệu lực. Nếu dùng nhầm, thời hiệu tính sai.']};
+naR:'Điều 429 còn hiệu lực nhưng là căn cứ bên vay dùng để né nợ, không giúp chị T. Bạn mất 1 điểm uy tín.',
+keyNote:'Sổ tay cho vay của chị T. không liên quan đến bà B. Việc bà B. có đất không quyết định nghĩa vụ trả tiền.',
+trapNote:'Điều 427 Bộ luật Dân sự 2005 là bẫy: luật đã hết hiệu lực và chỉ quy định hai năm.',
+ana:['<b>Căn cứ đúng.</b> Hạn trả cuối là 06/07/2017, chị T. kiện ngày 20/04/2022, nên thời hiệu ba năm của tranh chấp hợp đồng (Điều 429) đã qua. Tòa không bác đơn mà xác định quan hệ là đòi lại tài sản theo Điều 166 Bộ luật Dân sự 2015 và buộc bà B. trả 37 triệu tiền gốc.','<b>Vì sao không bị chặn bởi thời hiệu.</b> Khoản 2 Điều 155 Bộ luật Dân sự 2015 quy định không áp dụng thời hiệu khởi kiện với yêu cầu bảo vệ quyền sở hữu. Thứ thường mất khi kiện muộn là phần lãi theo hợp đồng, nên trong vụ thật chị T. rút yêu cầu tính lãi.','<b>Bẫy luật cũ.</b> Điều 427 Bộ luật Dân sự 2005 quy định hai năm và đã hết hiệu lực.'],
+src:{so:'Bản án số 219/2022/DS-ST',toa:'Tòa án nhân dân huyện Gò Công Tây, tỉnh Tiền Giang',ngay:'27/07/2022',kq:'Nhận định thời hiệu tranh chấp hợp đồng vay đã hết theo Điều 429, chuyển sang giải quyết là tranh chấp đòi lại tài sản theo Điều 166 Bộ luật Dân sự 2015. Buộc bị đơn trả 37.000.000 đồng tiền gốc. Nguyên đơn rút yêu cầu tính lãi nên Tòa đình chỉ phần này.',doi:'Giữ nguyên hai khoản vay 7 triệu và 30 triệu năm 2017, ngày nộp đơn tháng 4/2022 và phán quyết. Trong vụ thật bị đơn vắng mặt và không yêu cầu áp dụng thời hiệu; game để luật sư AI đưa ra lập luận này để người chơi phản bác. Gộp hai bị đơn thành một.',url:'https://thuvienphapluat.vn/banan/ban-an/ban-an-ve-tranh-chap-doi-lai-tai-san-so-2192022dsst-275717'}};
 
 const C7={ev:[
-{id:'bl',tag:'Bảng lương',title:'Bảng lương thử việc của chị P.',date:'02/2025',html:dc('BẢNG LƯƠNG','Tháng 02/2025, vị trí kế toán',`<p>Lương thử việc thực nhận: <b>7.000.000đ/tháng</b>.</p>`)},
-{id:'tm',tag:'Thư mời',title:'Thư mời nhận việc',date:'20/01/2025',html:dc('THƯ MỜI NHẬN VIỆC','Công ty gửi chị P.',`<p>Vị trí: kế toán. Thời gian thử việc: <b>60 ngày</b>.</p><p>Mức lương chính thức của vị trí: <b>10.000.000đ/tháng</b>.</p>`+sg(['Công ty','Đã ký']))},
-{id:'tn',tag:'Tin nhắn',title:'Tin nhắn với phòng nhân sự',date:'05/02/2025',html:dc('TIN NHẮN ZALO','Ngày 05/02/2025',zz('Chị P','10:05','Chị ơi, em nghe thử việc phải trả ít nhất 85% lương mà em chỉ nhận 70%.',1)+zz('Nhân sự','10:20','Công ty áp dụng 70% cho mọi người, theo quy chế. Em không đồng ý thì công ty không nhận.'))},
-{id:'bc',tag:'Giấy tờ',title:'Bằng đại học của chị P.',date:'2023',html:dc('BẰNG TỐT NGHIỆP','Chị P.',`<p>Cử nhân kế toán.</p><p><i>Không bên nào tranh cãi.</i></p>`)},
-{id:'dg',tag:'Đánh giá',title:'Phiếu đánh giá kết quả thử việc',date:'20/03/2025',html:dc('PHIẾU ĐÁNH GIÁ','Kết thúc thử việc',`<p>Kết quả: <b>đạt</b>. Chị P. được ký hợp đồng lao động chính thức.</p><p><i>Không liên quan đến mức lương thử việc.</i></p>`)}],
+{id:'bl',tag:'Bảo hiểm',title:'Quá trình làm việc và đóng bảo hiểm',date:'04/2022 đến 11/2022',html:dc('XÁC NHẬN QUÁ TRÌNH LÀM VIỆC','Công ty N.',`<p>Bà N. làm việc từ <b>22/04/2022</b> đến <b>19/11/2022</b>, tức khoảng <b>7 tháng</b>.</p><p>Lương chính thức: 8.500.000đ/tháng.</p>`)},
+{id:'tm',tag:'Email',title:'Email mời nhận việc',date:'21/03/2022',html:dc('EMAIL MỜI NHẬN VIỆC','Công ty gửi bà N.',`<p>Vị trí: nhân viên hành chính nhân sự. Thử việc <b>01 tháng</b>, hưởng 85% lương.</p><p>Lương chính thức: <b>8.500.000đ/tháng</b>.</p>`+sg(['Trưởng phòng nhân sự','Đã ký']))},
+{id:'tn',tag:'Đơn',title:'Đơn xin nghỉ việc của bà N.',date:'15/11/2022',html:dc('ĐƠN XIN NGHỈ VIỆC','Bà N. nộp ngày 15/11/2022',`<p>Tôi xin nghỉ việc kể từ ngày <b>19/11/2022</b>.</p><p><i>Đơn nộp trước 4 ngày. Giám đốc chưa duyệt.</i></p>`+sg(['Người làm đơn','N.']))},
+{id:'bc',tag:'Giấy tờ',title:'Bằng tốt nghiệp của bà N.',date:'2012',html:dc('BẰNG TỐT NGHIỆP','Bà N.',`<p>Cử nhân quản trị nhân lực.</p><p><i>Không bên nào tranh cãi.</i></p>`)},
+{id:'dg',tag:'Biên bản',title:'Biên bản bàn giao công việc',date:'19/11/2022',html:dc('BIÊN BẢN BÀN GIAO','Bà N. để lại văn phòng',`<p>Bàn giao hồ sơ nhân sự và con dấu.</p><p><i>Không liên quan đến trợ cấp thôi việc.</i></p>`)}],
 law:[
-{id:'l1',t:'Điều 26 Bộ luật Lao động 2019: Tiền lương thử việc',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Tiền lương thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.'},
-{id:'l2',t:'Điều 28 Bộ luật Lao động 2012: Tiền lương trong thời gian thử việc',st:'bad',sl:'HẾT HIỆU LỰC',sum:'Tiền lương của người lao động trong thời gian thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.'},
-{id:'l3',t:'Điều 25 Bộ luật Lao động 2019: Thời gian thử việc',st:'na',sl:'CÒN HIỆU LỰC, KHÔNG ĐƯỢC TRANH CÃI',sum:'Thời gian thử việc do hai bên thỏa thuận, chỉ được thử việc một lần đối với một công việc và không quá 180 ngày với người quản lý doanh nghiệp, 60 ngày với công việc cần trình độ cao đẳng trở lên, 30 ngày với trình độ trung cấp, công nhân kỹ thuật, 06 ngày làm việc với công việc khác.'}],
+{id:'l1',t:'Điều 46 Bộ luật Lao động 2019: Trợ cấp thôi việc',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Người sử dụng lao động trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương, trừ một số trường hợp như người lao động đơn phương chấm dứt trái luật.'},
+{id:'l2',t:'Điều 48 Bộ luật Lao động 2012: Trợ cấp thôi việc',st:'bad',sl:'HẾT HIỆU LỰC',sum:'Khi hợp đồng lao động chấm dứt, người sử dụng lao động có trách nhiệm chi trả trợ cấp thôi việc cho người lao động đã làm việc thường xuyên từ đủ 12 tháng trở lên, mỗi năm làm việc được trợ cấp một nửa tháng tiền lương.'},
+{id:'l3',t:'Điều 26 Bộ luật Lao động 2019: Tiền lương thử việc',st:'na',sl:'CÒN HIỆU LỰC, KHÔNG LIÊN QUAN',sum:'Tiền lương thử việc do hai bên thỏa thuận nhưng ít nhất phải bằng 85% mức lương của công việc đó.'}],
 rd:[
-{who:'Luật sư công ty (AI)',claim:'Công ty đã trả lương thử việc đúng như thỏa thuận.',need:'bl',g:'Bảng lương cho thấy chị P. chỉ nhận 7.000.000đ/tháng, tức 70% mức lương chính thức, không phải mức chị đòi.',b:'Thẻ này không chứng minh mức lương thực nhận. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư công ty (AI)',claim:'Mức lương của vị trí kế toán không phải 10 triệu đồng.',need:'tm',g:'Thư mời nhận việc do công ty ký ghi rõ mức lương chính thức của vị trí là 10.000.000đ/tháng và thử việc 60 ngày.',b:'Thẻ này không chứng minh mức lương chính thức. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư công ty (AI)',claim:'Chị P. đã tự nguyện đồng ý mức 70% nên không còn quyền đòi.',need:'tn',g:'Tin nhắn cho thấy chị P. đã phản đối và công ty buộc phải chấp nhận hoặc bị từ chối nhận việc. Đây không phải thỏa thuận tự nguyện.',b:'Thẻ này không chứng minh chị P. phản đối. Hội đồng xét xử trừ điểm uy tín.'}],
+{who:'Luật sư bà N. (AI)',claim:'Bà N. đã làm việc cho công ty hơn một năm nên đủ điều kiện nhận trợ cấp thôi việc.',need:'bl',g:'Xác nhận quá trình làm việc cho thấy bà N. chỉ làm từ 22/04/2022 đến 19/11/2022, khoảng 7 tháng, chưa đủ 12 tháng.',b:'Thẻ này không chứng minh thời gian làm việc. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư bà N. (AI)',claim:'Bà N. được tuyển từ tháng 3/2022, cộng cả thời gian chờ việc thì đã đủ thâm niên.',need:'tm',g:'Email ngày 21/03/2022 chỉ là lời mời nhận việc kèm một tháng thử việc. Dù tính từ ngày mời, thời gian vẫn dưới 12 tháng.',b:'Thẻ này không làm rõ thời điểm bắt đầu làm việc. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư bà N. (AI)',claim:'Bà N. nghỉ việc đúng luật, đã báo trước đầy đủ.',need:'tn',g:'Đơn nộp ngày 15/11 và nghỉ ngày 19/11, chỉ báo trước 4 ngày, không đủ 30 ngày theo hợp đồng mà Tòa xác định.',b:'Thẻ này không chứng minh thời hạn báo trước. Hội đồng xét xử trừ điểm uy tín.'}],
 key:['bl','tm','tn'],ok:'l1',
-title:'Lương thử việc chỉ 70 phần trăm',chap:'laodong',role:'luật sư của chị P., người lao động',free:true,
-brief:'Chị P. thử việc 60 ngày vị trí kế toán, lương chính thức 10 triệu đồng nhưng chỉ nhận 7 triệu khi thử việc. Công ty nói áp dụng 70% theo quy chế. Chị P. cho rằng công ty trả thiếu lương và khởi kiện đòi phần chênh lệch.',
-task:'Chứng minh công ty trả lương thử việc thấp hơn mức luật cho phép.',
-judge:'Luật sư của chị P. viện dẫn căn cứ pháp lý nào để đòi phần lương chênh lệch?',
-winT:'Tòa buộc công ty trả phần lương thử việc còn thiếu cho chị P. (ít nhất 85% mức lương, tức chênh lệch khoảng 1.500.000đ mỗi tháng).',
-loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là công ty trả thiếu lương thử việc, xem lời giải bên dưới.',
-okLaw:'Điều 26 Bộ luật Lao động 2019',
-okR:'Đúng căn cứ. Điều 26 quy định lương thử việc ít nhất bằng 85% mức lương của công việc đó.',
+title:'Đòi trợ cấp thôi việc sau bảy tháng',chap:'laodong',role:'luật sư của Công ty N., người sử dụng lao động',free:true,
+brief:'Bà N. làm nhân viên hành chính nhân sự cho Công ty N. từ tháng 4/2022, lương 8,5 triệu đồng, hai bên chưa ký hợp đồng bằng văn bản. Ngày 15/11/2022, bà nộp đơn và nghỉ từ 19/11/2022. Bà khởi kiện đòi một tháng lương trợ cấp thôi việc và tiền bảo hiểm xã hội.',
+task:'Chứng minh công ty không phải trả trợ cấp thôi việc cho bà N.',
+judge:'Luật sư của công ty viện dẫn căn cứ pháp lý nào để bác yêu cầu trợ cấp thôi việc?',
+winT:'Tòa không chấp nhận yêu cầu trợ cấp thôi việc 8.500.000đ vì bà N. làm việc chưa đủ 12 tháng và tự nghỉ không báo trước đủ 30 ngày. Tòa cũng bác khoản bồi thường bảo hiểm 7.536.438đ, chỉ buộc hai bên đóng bổ sung bảo hiểm xã hội cho thời gian đã làm.',
+loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là bà N. không đủ điều kiện nhận trợ cấp thôi việc, xem lời giải bên dưới.',
+okLaw:'Điều 46 Bộ luật Lao động 2019',
+okR:'Đúng căn cứ. Điều 46 chỉ cho trợ cấp thôi việc khi làm việc thường xuyên từ đủ 12 tháng trở lên.',
 badR:'Điều luật này đã hết hiệu lực từ 01/01/2021. Hội đồng bác căn cứ và trừ 2 điểm uy tín.',
-naR:'Điều luật còn hiệu lực nhưng nói về thời gian, không tranh chấp ở đây. Bạn mất 1 điểm uy tín.',
-keyNote:'Bằng đại học đúng nhưng không ai tranh cãi. Phiếu đánh giá "đạt" không liên quan đến mức lương thử việc.',
-trapNote:'Điều 28 Bộ luật Lao động 2012 là bẫy: luật đã hết hiệu lực.',
-ana:['<b>Căn cứ đúng.</b> Thư mời cho thấy lương chính thức 10 triệu, bảng lương cho thấy chỉ trả 7 triệu (70%). Theo Điều 26 Bộ luật Lao động 2019, lương thử việc phải ít nhất 85%, tức 8,5 triệu, nên mỗi tháng thiếu khoảng 1,5 triệu.','<b>Bẫy luật hết hiệu lực.</b> Mức 70% chỉ có trong quy định cũ trước năm 2013; Điều 28 Bộ luật Lao động 2012 đã nâng lên 85%, và bộ luật này cũng hết hiệu lực từ 01/01/2021 nên không thể viện dẫn.','<b>Bẫy thỏa thuận.</b> Một thỏa thuận thấp hơn mức tối thiểu của luật không có lợi cho công ty chỉ vì người lao động buộc phải chấp nhận.']};
+naR:'Điều luật còn hiệu lực nhưng nói về lương thử việc, không ai tranh chấp ở đây. Bạn mất 1 điểm uy tín.',
+keyNote:'Bằng tốt nghiệp đúng nhưng không ai tranh cãi. Biên bản bàn giao chỉ cho thấy bà N. đã nghỉ, không quyết định trợ cấp.',
+trapNote:'Điều 48 Bộ luật Lao động 2012 là bẫy: luật đã hết hiệu lực.',
+ana:['<b>Căn cứ đúng.</b> Bà N. làm khoảng 7 tháng, chưa đủ 12 tháng theo Điều 46 Bộ luật Lao động 2019. Bà còn tự nghỉ chỉ sau 4 ngày báo trước, nên theo Điều 40 cũng không được trợ cấp thôi việc.','<b>Không ký hợp đồng vẫn có hợp đồng.</b> Tòa áp dụng Án lệ 20/2018/AL: hết thử việc mà người lao động vẫn tiếp tục làm thì coi như hai bên đã giao kết hợp đồng lao động. Vì thế bà N. phải báo trước như với hợp đồng xác định thời hạn.','<b>Bẫy luật hết hiệu lực.</b> Điều 48 Bộ luật Lao động 2012 đã bị thay thế từ 01/01/2021. Điều 26 về lương thử việc 85% đúng nhưng không phải vấn đề của vụ này.'],
+src:{so:'Bản án số 06/2023/LĐ-ST',toa:'Tòa án nhân dân Quận 8, Thành phố Hồ Chí Minh',ngay:'24/07/2023',kq:'Không chấp nhận yêu cầu trợ cấp thôi việc 8.500.000 đồng và bồi thường bảo hiểm xã hội 7.536.438 đồng. Đình chỉ yêu cầu tiền lương vì công ty đã trả. Buộc hai bên đóng bảo hiểm xã hội trên mức lương 8.500.000 đồng cho thời gian từ 22/04/2022 đến 19/11/2022. Căn cứ Điều 35, 40, 46 Bộ luật Lao động 2019 và Án lệ 20/2018/AL.',doi:'Giữ nguyên vị trí, mức lương, email mời việc, ngày nộp đơn, ngày nghỉ và phán quyết. Rút gọn hồ sơ bảo hiểm thành một thẻ, dựng thêm bằng tốt nghiệp gây nhiễu để chơi.',url:'https://thuvienphapluat.vn/banan/ban-an/ban-an-ve-viec-tranh-chap-doi-tien-luong-bao-hiem-xa-hoi-tro-cap-thoi-viec-so-062023ldst-302592'}};
 
 const C8={ev:[
-{id:'sk',tag:'Sao kê',title:'Sao kê lương của anh Q.',date:'03/2025 đến 05/2025',html:dc('SAO KÊ','Tài khoản nhận lương của anh Q.',`<p>Lương tháng 3 được trả ngày <b>20/05/2025</b>.<br>Lương tháng 4 được trả ngày <b>05/06/2025</b>.</p><p>Hợp đồng quy định trả lương vào ngày 10 hằng tháng.</p>`)},
-{id:'tb',tag:'Thông báo',title:'Văn bản anh Q. gửi công ty',date:'10/06/2025',html:dc('THÔNG BÁO NGHỈ VIỆC','Email của anh Q. gửi giám đốc',`<p>Do công ty trả lương trễ hai tháng liên tiếp, tôi chấm dứt hợp đồng lao động từ ngày 10/06/2025.</p>`)},
-{id:'tn',tag:'Tin nhắn',title:'Phản hồi của công ty',date:'10/06/2025',html:dc('EMAIL PHẢN HỒI','Công ty trả lời anh Q.',zz('Giám đốc','11:15','Đã nhận thông báo của em. Công ty sẽ chốt công nợ cho em.'))},
-{id:'hd',tag:'Hợp đồng',title:'Hợp đồng lao động không thời hạn',date:'01/2024',html:dc('HỢP ĐỒNG LAO ĐỘNG','Ký ngày 01/01/2024',`<p>Loại hợp đồng: <b>không xác định thời hạn</b>. Trả lương: ngày 10 hằng tháng.</p>`)},
-{id:'nq',tag:'Nội quy',title:'Nội quy yêu cầu báo trước 45 ngày',date:'2024',html:dc('NỘI QUY LAO ĐỘNG','Điều 12',`<p>Người lao động nghỉ việc phải báo trước 45 ngày.</p><p><i>Nội quy không thể quy định trái luật cho trường hợp luật cho phép nghỉ không cần báo trước.</i></p>`)}],
+{id:'sk',tag:'Sao kê',title:'Sao kê trả lương cho ông T.',date:'11/2023 đến 01/2024',html:dc('SAO KÊ','Tài khoản trả lương của công ty',`<p>Lương tháng 11, 12/2023 và 01/2024 của ông T. đều được chuyển <b>đúng ngày</b> theo hợp đồng.</p>`)},
+{id:'tb',tag:'Chấm công',title:'Bảng chấm công tháng 02/2024',date:'02/2024',html:dc('BẢNG CHẤM CÔNG','Tháng 02/2024, ông T., quản đốc',`<p>Ông T. <b>vắng mặt từ 16/02/2024</b>, không có đơn xin nghỉ, không báo lý do.</p>`+sg(['Phòng nhân sự','Đã ký']))},
+{id:'tn',tag:'Thông báo',title:'Hai thông báo mời ông T. đến làm việc',date:'19/03 và 23/04/2024',html:dc('THÔNG BÁO MỜI HỌP','Gửi ông T. qua đường bưu điện',`<p>Ngày 19/03/2024 và 23/04/2024, công ty mời ông T. đến giải quyết việc nghỉ làm.</p><p>Ông T. <b>không đến</b> và không phản hồi.</p>`)},
+{id:'hd',tag:'Hợp đồng',title:'Hợp đồng lao động không thời hạn',date:'01/03/2015',html:dc('HỢP ĐỒNG LAO ĐỘNG','Ký ngày 01/03/2015, phụ lục năm 2022',`<p>Loại hợp đồng: <b>không xác định thời hạn</b>. Chức danh: quản đốc.</p><p>Lương từ 01/07/2022: <b>5.250.000đ/tháng</b>.</p>`)},
+{id:'nq',tag:'Thỏa thuận',title:'Thỏa thuận bảo mật thông tin kỹ thuật',date:'26/08/2018',html:dc('THỎA THUẬN BẢO MẬT','Ông T. ký năm 2018',`<p>Ông T. cam kết bảo mật công thức sản xuất của công ty.</p><p><i>Không quyết định việc ông T. nghỉ đúng hay sai luật.</i></p>`)}],
 law:[
-{id:'l1',t:'Điều 35 Bộ luật Lao động 2019: Quyền đơn phương chấm dứt của người lao động',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Người lao động không cần báo trước nếu không được trả đủ lương hoặc trả lương không đúng thời hạn (trừ một số trường hợp luật cho phép chậm).'},
-{id:'l2',t:'Điều 37 Bộ luật Lao động 2012: Đơn phương chấm dứt của người lao động',st:'bad',sl:'HẾT HIỆU LỰC',sum:'Người lao động làm theo hợp đồng xác định thời hạn có quyền đơn phương chấm dứt hợp đồng trong một số trường hợp, như không được trả lương đầy đủ hoặc trả không đúng thời hạn, và phải báo trước cho người sử dụng lao động theo thời hạn luật định.'},
-{id:'l3',t:'Điều 40 Bộ luật Lao động 2019: Nghĩa vụ khi người lao động chấm dứt trái pháp luật',st:'na',sl:'CÒN HIỆU LỰC, KHÔNG ÁP DỤNG',sum:'Người lao động đơn phương chấm dứt hợp đồng trái pháp luật thì không được trợ cấp thôi việc, phải bồi thường nửa tháng tiền lương cùng khoản tiền tương ứng với những ngày không báo trước, và hoàn trả chi phí đào tạo nếu có.'}],
+{id:'l1',t:'Điều 40 Bộ luật Lao động 2019: Nghĩa vụ khi người lao động chấm dứt trái pháp luật',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Người lao động đơn phương chấm dứt hợp đồng trái pháp luật thì không được trợ cấp thôi việc, phải bồi thường nửa tháng tiền lương cùng khoản tiền tương ứng với những ngày không báo trước, và hoàn trả chi phí đào tạo nếu có.'},
+{id:'l2',t:'Điều 43 Bộ luật Lao động 2012: Nghĩa vụ của người lao động khi chấm dứt trái pháp luật',st:'bad',sl:'HẾT HIỆU LỰC',sum:'Người lao động đơn phương chấm dứt hợp đồng lao động trái pháp luật thì không được trợ cấp thôi việc, phải bồi thường nửa tháng tiền lương và một khoản tiền tương ứng với tiền lương trong những ngày không báo trước.'},
+{id:'l3',t:'Điều 35 khoản 2 Bộ luật Lao động 2019: Nghỉ việc không cần báo trước',st:'na',sl:'CÒN HIỆU LỰC, KHÔNG ÁP DỤNG',sum:'Người lao động được nghỉ không cần báo trước trong một số trường hợp, như không được trả đủ lương hoặc trả lương không đúng thời hạn, bị ngược đãi, quấy rối tình dục.'}],
 rd:[
-{who:'Luật sư công ty (AI)',claim:'Anh Q. bỏ việc, không có lý do chính đáng.',need:'tb',g:'Anh Q. đã gửi văn bản nêu rõ lý do là công ty trả lương trễ hai tháng liên tiếp.',b:'Thẻ này không chứng minh lý do nghỉ việc. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư công ty (AI)',claim:'Công ty luôn trả lương đúng hạn cho nhân viên.',need:'sk',g:'Sao kê cho thấy lương tháng 3 trả ngày 20/05 và tháng 4 trả ngày 05/06, trong khi hợp đồng quy định trả ngày 10 hằng tháng.',b:'Thẻ này không chứng minh việc trả lương trễ. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư công ty (AI)',claim:'Công ty chưa từng nhận được thông báo nào của anh Q.',need:'tn',g:'Giám đốc đã trả lời email ngày 10/06, xác nhận đã nhận thông báo và sẽ chốt công nợ.',b:'Thẻ này không chứng minh công ty đã nhận thông báo. Hội đồng xét xử trừ điểm uy tín.'}],
+{who:'Luật sư ông T. (AI)',claim:'Ông T. nghỉ vì công ty trả lương chậm, nên được nghỉ không cần báo trước.',need:'sk',g:'Sao kê cho thấy lương ba tháng gần nhất đều được trả đúng ngày. Không có căn cứ nào để ông T. nghỉ không báo trước.',b:'Thẻ này không chứng minh việc trả lương đúng hạn. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư ông T. (AI)',claim:'Ông T. đã xin nghỉ và được công ty đồng ý.',need:'tb',g:'Bảng chấm công ghi ông T. vắng từ 16/02/2024, không có đơn xin nghỉ và không báo lý do.',b:'Thẻ này không chứng minh việc ông T. tự nghỉ. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư ông T. (AI)',claim:'Công ty chưa hề liên hệ để ông T. giải thích, tự ý coi là nghỉ việc.',need:'tn',g:'Công ty đã hai lần gửi thông báo mời ông T. đến làm việc, ông T. không đến và không phản hồi.',b:'Thẻ này không chứng minh công ty đã liên hệ. Hội đồng xét xử trừ điểm uy tín.'}],
 key:['sk','tb','tn'],ok:'l1',
-title:'Nghỉ việc vì bị trả lương trễ',chap:'laodong',role:'luật sư của anh Q., người lao động',free:true,
-brief:'Anh Q. làm theo hợp đồng không thời hạn. Công ty trả lương tháng 3 và tháng 4 năm 2025 trễ nhiều tuần. Anh Q. gửi email nghỉ việc từ 10/06/2025, không báo trước 45 ngày. Công ty đòi anh bồi thường vì nghỉ trái luật.',
-task:'Chứng minh anh Q. nghỉ đúng luật, không phải bồi thường.',
-judge:'Luật sư của anh Q. viện dẫn căn cứ pháp lý nào để anh được nghỉ không cần báo trước?',
-winT:'Tòa xác định anh Q. nghỉ việc đúng luật vì công ty trả lương không đúng hạn, anh không phải bồi thường.',
-loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là anh Q. nghỉ đúng luật, xem lời giải bên dưới.',
-okLaw:'Điều 35 Bộ luật Lao động 2019',
-okR:'Đúng căn cứ. Điều 35 cho phép người lao động nghỉ không cần báo trước khi bị trả lương không đúng hạn.',
+title:'Quản đốc nghỉ ngang',chap:'laodong',role:'luật sư của công ty, người sử dụng lao động',free:true,
+brief:'Ông T. làm quản đốc theo hợp đồng không thời hạn từ năm 2015, lương 5.250.000đ/tháng. Từ ngày 16/02/2024, ông tự nghỉ, không báo trước, không đến khi công ty mời. Công ty khởi kiện yêu cầu chấm dứt hợp đồng, không trả trợ cấp thôi việc và buộc ông T. bồi thường.',
+task:'Chứng minh ông T. đơn phương chấm dứt hợp đồng trái luật và phải bồi thường.',
+judge:'Luật sư của công ty viện dẫn căn cứ pháp lý nào để buộc ông T. bồi thường?',
+winT:'Tòa chấp nhận toàn bộ yêu cầu của công ty: hợp đồng chấm dứt từ 16/02/2024, không phải trả trợ cấp thôi việc, ông T. bồi thường 10.500.000đ gồm nửa tháng lương (2.625.000đ) và 1,5 tháng lương cho 45 ngày không báo trước (7.875.000đ).',
+loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là ông T. nghỉ trái luật và phải bồi thường, xem lời giải bên dưới.',
+okLaw:'Điều 40 Bộ luật Lao động 2019',
+okR:'Đúng căn cứ. Điều 40 quy định nghĩa vụ bồi thường của người lao động nghỉ trái luật.',
 badR:'Điều luật này đã hết hiệu lực từ 01/01/2021. Hội đồng bác căn cứ và trừ 2 điểm uy tín.',
-naR:'Điều luật còn hiệu lực nhưng là căn cứ của phía công ty, bạn mất 1 điểm uy tín.',
-keyNote:'Hợp đồng không thời hạn đúng nhưng không giúp anh Q. Nội quy báo trước 45 ngày không thể trái luật.',
-trapNote:'Điều 37 Bộ luật Lao động 2012 là bẫy: luật đã hết hiệu lực.',
-ana:['<b>Căn cứ đúng.</b> Sao kê cho thấy trả lương trễ hai tháng, anh Q. đã thông báo rõ lý do và công ty xác nhận nhận được. Theo Điều 35 Bộ luật Lao động 2019, anh có quyền nghỉ không cần báo trước.','<b>Bẫy luật hết hiệu lực.</b> Điều 37 Bộ luật Lao động 2012 đã bị thay thế từ 01/01/2021.','<b>Bẫy nhầm phía.</b> Điều 40 chỉ áp dụng khi người lao động chấm dứt trái luật. Vì anh Q. nghỉ đúng luật nên không phải bồi thường.']};
-
-
+naR:'Điều luật còn hiệu lực nhưng chỉ áp dụng khi công ty vi phạm, như trả lương chậm. Ở đây công ty trả đúng hạn. Bạn mất 1 điểm uy tín.',
+keyNote:'Hợp đồng không thời hạn là nền để tính 45 ngày báo trước. Thỏa thuận bảo mật không quyết định việc nghỉ đúng hay sai.',
+trapNote:'Điều 43 Bộ luật Lao động 2012 là bẫy: luật đã hết hiệu lực.',
+ana:['<b>Căn cứ đúng.</b> Hợp đồng không thời hạn buộc ông T. báo trước ít nhất 45 ngày. Ông tự nghỉ từ 16/02/2024, không báo, không đến khi được mời. Theo Điều 40 Bộ luật Lao động 2019, ông phải bồi thường nửa tháng lương cộng tiền lương cho 45 ngày không báo trước, và không được trợ cấp thôi việc.','<b>Bẫy nhầm trường hợp.</b> Khoản 2 Điều 35 chỉ cho nghỉ không báo trước khi công ty vi phạm, như nợ lương. Sao kê cho thấy công ty trả đúng hạn, nên ông T. không được hưởng ngoại lệ này.','<b>Bẫy luật hết hiệu lực.</b> Điều 43 Bộ luật Lao động 2012 đã bị thay thế từ 01/01/2021.'],
+src:{so:'Bản án số 01/2024/LĐ-ST',toa:'Tòa án nhân dân quận Dương Kinh, thành phố Hải Phòng',ngay:'26/09/2024',kq:'Chấp nhận toàn bộ yêu cầu của công ty: hợp đồng chấm dứt từ 16/02/2024, không trả trợ cấp thôi việc, người lao động bồi thường 10.500.000 đồng (2.625.000 đồng nửa tháng lương và 7.875.000 đồng cho 45 ngày không báo trước), đồng thời phải tuân thủ cam kết bảo mật và không làm cho doanh nghiệp cùng ngành trong 02 năm. Căn cứ Điều 35, 39, 40 Bộ luật Lao động.',doi:'Giữ nguyên chức danh, mức lương, ngày nghỉ, các lần mời họp và phán quyết. Lược phần cam kết không cạnh tranh, dựng thêm sao kê lương để người chơi phân biệt với trường hợp được nghỉ không báo trước.',url:'https://static3.luatvietnam.vn/uploaded/LawJudgs/2024/09/26/ban-an-01-2024-ld-st-082608.pdf'}};
 
 const C9={ev:[
-{id:'cc',tag:'Chấm công',title:'Bảng chấm công làm thêm giờ',date:'11/2025',html:dc('BẢNG CHẤM CÔNG','Tháng 11/2025, chị H.',`<p>Làm thêm giờ vào ngày thường: <b>20 giờ</b>, có chữ ký xác nhận của quản lý.</p>`+sg(['Quản lý','Đã ký']))},
-{id:'bl',tag:'Bảng lương',title:'Bảng lương tháng 11',date:'11/2025',html:dc('BẢNG LƯƠNG','Tháng 11/2025, chị H.',`<p>Lương giờ: 50.000đ. Tiền làm thêm giờ đã trả: <b>1.000.000đ</b> cho 20 giờ (tức 50.000đ mỗi giờ).</p>`)},
-{id:'tn',tag:'Tin nhắn',title:'Tin nhắn của quản lý',date:'14/11/2025',html:dc('TIN NHẮN ZALO','Ngày 14/11/2025',zz('Quản lý','17:30','Hôm nay em ở lại làm thêm đến 21h kiểm kho giúp anh, cuối tháng anh tính tiền.')+zz('Chị H','17:32','Dạ vâng ạ.',1))},
-{id:'hd',tag:'Hợp đồng',title:'Hợp đồng lao động của chị H.',date:'01/2025',html:dc('HỢP ĐỒNG LAO ĐỘNG','Ký ngày 01/01/2025',`<p>Vị trí: nhân viên cửa hàng. Lương: 50.000đ/giờ.</p><p><i>Không bên nào tranh cãi.</i></p>`)},
-{id:'nq',tag:'Nội quy',title:'Nội quy công ty về làm thêm giờ',date:'2025',html:dc('NỘI QUY','Điều 15',`<p>Làm thêm giờ được trả bằng 100% lương giờ.</p><p><i>Nội quy không được trái với mức tối thiểu của luật.</i></p>`)}],
+{id:'cc',tag:'Chấm công',title:'Bảng chấm công làm thêm có xác nhận',date:'2021',html:dc('BẢNG CHẤM CÔNG','Ông L., có chữ ký xác nhận',`<p>Làm thêm <b>2 giờ</b> trong tháng 4/2021 và <b>17,5 giờ</b> trong tháng 11 và 12/2021.</p>`+sg(['Quản lý','Đã ký']))},
+{id:'bl',tag:'Bảng lương',title:'Bảng lương các tháng có làm thêm',date:'2021',html:dc('BẢNG LƯƠNG','Tháng 4, 11, 12/2021, ông L.',`<p>Chỉ có lương cơ bản và phụ cấp. <b>Không có dòng tiền làm thêm giờ</b>.</p>`)},
+{id:'tn',tag:'Tin nhắn',title:'Tin nhắn của quản lý',date:'11/2021',html:dc('TIN NHẮN ZALO','Tháng 11/2021',zz('Quản lý','16:45','Cuối năm hàng gấp, tối nay em ở lại thêm 2 tiếng giúp anh.')+zz('Ông L','16:47','Dạ vâng anh.',1))},
+{id:'hd',tag:'Hợp đồng',title:'Hợp đồng lao động của ông L.',date:'2019',html:dc('HỢP ĐỒNG LAO ĐỘNG','Ký năm 2019',`<p>Vị trí: công nhân. Làm việc 8 giờ mỗi ngày.</p><p><i>Không bên nào tranh cãi.</i></p>`)},
+{id:'nq',tag:'Tài liệu khác',title:'Bảng tự kê đòi 358 triệu',date:'2022',html:dc('BẢNG TỰ KÊ','Ông L. tự lập',`<p>Tổng tiền làm thêm tự tính cho nhiều năm: <b>358.051.000đ</b>.</p><p><i>Không có chữ ký xác nhận của công ty.</i></p>`)}],
 law:[
 {id:'l1',t:'Điều 98 Bộ luật Lao động 2019: Tiền lương làm thêm giờ',st:'ok',sl:'CÒN HIỆU LỰC',sum:'Người làm thêm giờ được trả ít nhất 150% lương giờ vào ngày thường, 200% vào ngày nghỉ hằng tuần, 300% vào ngày lễ.'},
 {id:'l2',t:'Điều 97 Bộ luật Lao động 2012: Tiền lương làm thêm giờ, làm việc ban đêm',st:'bad',sl:'HẾT HIỆU LỰC',sum:'Người lao động làm thêm giờ được trả lương ít nhất 150% vào ngày thường, 200% vào ngày nghỉ hằng tuần, 300% vào ngày lễ, ngày nghỉ có hưởng lương; làm việc vào ban đêm được trả thêm ít nhất 30%.'},
 {id:'l3',t:'Điều 107 Bộ luật Lao động 2019: Làm thêm giờ',st:'na',sl:'CÒN HIỆU LỰC, KHÔNG PHẢI CĂN CỨ ĐÒI LƯƠNG',sum:'Làm thêm giờ phải được người lao động đồng ý, không quá 50% số giờ làm việc bình thường trong một ngày, không quá 40 giờ trong một tháng và không quá 200 giờ trong một năm (300 giờ với một số ngành, nghề).'}],
 rd:[
-{who:'Luật sư công ty (AI)',claim:'Chị H không làm thêm đủ 20 giờ trong tháng 11.',need:'cc',g:'Bảng chấm công ghi rõ 20 giờ làm thêm ngày thường, có quản lý ký xác nhận.',b:'Thẻ này không chứng minh số giờ làm thêm. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư công ty (AI)',claim:'Công ty đã trả đủ tiền làm thêm giờ cho chị H.',need:'bl',g:'Bảng lương cho thấy chỉ trả 1.000.000đ cho 20 giờ, tức 100% lương giờ, thấp hơn 150% theo luật.',b:'Thẻ này không chứng minh mức tiền đã trả. Hội đồng xét xử trừ điểm uy tín.'},
-{who:'Luật sư công ty (AI)',claim:'Chị H tự ý ở lại làm thêm, công ty không yêu cầu.',need:'tn',g:'Quản lý nhắn yêu cầu chị H ở lại làm thêm đến 21h và hứa tính tiền, chị H đồng ý làm theo.',b:'Thẻ này không chứng minh công ty yêu cầu làm thêm. Hội đồng xét xử trừ điểm uy tín.'}],
+{who:'Luật sư công ty (AI)',claim:'Ông L. không hề làm thêm giờ nào.',need:'cc',g:'Bảng chấm công có quản lý ký xác nhận 2 giờ tháng 4/2021 và 17,5 giờ tháng 11, 12/2021.',b:'Thẻ này không chứng minh số giờ làm thêm. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư công ty (AI)',claim:'Công ty đã trả đủ tiền làm thêm trong lương hằng tháng.',need:'bl',g:'Bảng lương các tháng đó chỉ có lương cơ bản và phụ cấp, không có khoản tiền làm thêm giờ nào.',b:'Thẻ này không chứng minh khoản tiền đã trả. Hội đồng xét xử trừ điểm uy tín.'},
+{who:'Luật sư công ty (AI)',claim:'Ông L. tự ý ở lại xưởng, công ty không yêu cầu.',need:'tn',g:'Quản lý nhắn yêu cầu ông L. ở lại thêm 2 tiếng vì hàng gấp, ông L. đồng ý.',b:'Thẻ này không chứng minh công ty yêu cầu làm thêm. Hội đồng xét xử trừ điểm uy tín.'}],
 key:['cc','bl','tn'],ok:'l1',
-title:'Làm thêm giờ chỉ trả 100 phần trăm',chap:'laodong',role:'luật sư của chị H., người lao động',free:false,
-brief:'Tháng 11/2025, chị H. làm thêm 20 giờ vào ngày thường theo yêu cầu của quản lý. Công ty trả 50.000đ mỗi giờ, đúng bằng lương giờ. Chị H. cho rằng công ty trả thiếu và khởi kiện đòi phần chênh lệch.',
-task:'Chứng minh công ty phải trả ít nhất 150% lương giờ cho giờ làm thêm.',
-judge:'Luật sư của chị H. viện dẫn căn cứ pháp lý nào để đòi phần tiền làm thêm giờ còn thiếu?',
-winT:'Tòa buộc công ty trả thêm 500.000đ, đủ 150% lương giờ cho 20 giờ làm thêm.',
-loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là công ty trả thiếu tiền làm thêm giờ, xem lời giải bên dưới.',
+title:'Đòi 358 triệu tiền làm thêm giờ',chap:'laodong',role:'luật sư của ông L., người lao động',free:false,
+brief:'Ông L. làm công nhân, cho rằng nhiều năm làm thêm giờ mà công ty không trả, tự tính và đòi 358 triệu đồng theo mức 150% và 200%. Công ty cho rằng đã trả đủ và ông L. không làm thêm.',
+task:'Chứng minh công ty còn nợ tiền làm thêm giờ cho những giờ có chứng cứ.',
+judge:'Luật sư của ông L. viện dẫn căn cứ pháp lý nào để đòi tiền làm thêm giờ?',
+winT:'Tòa buộc công ty trả 2.835.933đ cho 19,5 giờ làm thêm có chấm công xác nhận. Phần đòi cho các tháng trước đó bị đình chỉ vì đã hết thời hiệu, nên con số 358 triệu không được chấp nhận.',
+loseT:'Bạn hết uy tín trước Hội đồng. Đáp án đúng là công ty còn nợ tiền làm thêm, xem lời giải bên dưới.',
 okLaw:'Điều 98 Bộ luật Lao động 2019',
-okR:'Đúng căn cứ. Điều 98 quy định tiền làm thêm giờ ngày thường ít nhất 150% lương giờ.',
+okR:'Đúng căn cứ. Điều 98 quy định tiền làm thêm giờ ít nhất 150% ngày thường, 200% ngày nghỉ hằng tuần.',
 badR:'Điều luật này đã hết hiệu lực từ 01/01/2021. Hội đồng bác căn cứ và trừ 2 điểm uy tín.',
 naR:'Điều luật còn hiệu lực nhưng chỉ giới hạn số giờ, không quy định mức trả. Bạn mất 1 điểm uy tín.',
-keyNote:'Hợp đồng đúng nhưng không bên nào tranh cãi. Nội quy trả 100% không thể trái mức tối thiểu của luật.',
+keyNote:'Hợp đồng không ai tranh cãi. Bảng tự kê 358 triệu không có xác nhận của công ty nên không chứng minh được số giờ.',
 trapNote:'Điều 97 Bộ luật Lao động 2012 là bẫy: luật đã hết hiệu lực.',
-ana:['<b>Căn cứ đúng.</b> Chấm công, bảng lương và tin nhắn chứng minh 20 giờ làm thêm theo yêu cầu, công ty trả 100%. Theo Điều 98 Bộ luật Lao động 2019, mức tối thiểu ngày thường là 150%, nên thiếu 500.000đ (20 giờ x 50.000đ x 50%).','<b>Bẫy luật hết hiệu lực.</b> Điều 97 Bộ luật Lao động 2012 đã bị thay thế từ 01/01/2021.','<b>Bẫy nội quy.</b> Nội quy trả 100% trái mức tối thiểu của luật nên không có giá trị bảo vệ công ty.']};
+ana:['<b>Căn cứ đúng.</b> Chấm công có xác nhận, bảng lương không có khoản làm thêm và tin nhắn yêu cầu ở lại chứng minh công ty còn nợ. Theo Điều 98 Bộ luật Lao động 2019, giờ làm thêm phải trả ít nhất 150% hoặc 200%.','<b>Chứng cứ quyết định số tiền.</b> Trong vụ thật, ông L. đòi 358 triệu nhưng chỉ 19,5 giờ có chấm công xác nhận, nên Tòa chỉ chấp nhận 2.835.933đ. Các tháng xa hơn bị đình chỉ vì hết thời hiệu theo Điều 190 Bộ luật Lao động 2019.','<b>Bẫy luật hết hiệu lực.</b> Điều 97 Bộ luật Lao động 2012 đã bị thay thế từ 01/01/2021.'],
+src:{so:'Bản án số 04/2024/LĐ-PT',toa:'Tòa án nhân dân tỉnh Đồng Nai (phúc thẩm bản án 02/2023/LĐ-ST của Tòa án nhân dân huyện Trảng Bom)',ngay:'24/05/2024',kq:'Người lao động đòi 358.051.000 đồng tiền làm thêm giờ. Tòa đình chỉ phần yêu cầu đã hết thời hiệu và buộc công ty trả 2.835.933 đồng cho 2 giờ tháng 4/2021 và 17,5 giờ tháng 11, 12/2021. Căn cứ Điều 98, 107, 190 Bộ luật Lao động 2019.',doi:'Giữ nguyên số tiền đòi, số giờ được chấp nhận và phán quyết. Dựng thêm tin nhắn của quản lý và rút gọn hồ sơ chấm công để chơi.',url:'https://static3.luatvietnam.vn/uploaded/LawJudgs/2024/05/24/ban-an-04-2024-ld-pt-184607.pdf'}};
 
 CASES.push({id:'c6',...C6},{id:'c7',...C7},{id:'c8',...C8},{id:'c9',...C9});
 </script>
 <script>
 // Cặp chứng cứ then chốt mỗi vụ: a↔b, t = điều chúng chứng minh, s = nhãn ngắn trên dây. x = câu nhiễu.
 const LINKS={
-c1:{p:[{a:'zl',b:'hd',t:'Bà L tự nhắn hủy thuê phòng, nên theo Điều 3 hợp đồng bà mất tiền cọc.',s:'Từ chối thuê → mất cọc'},
-       {a:'xm',b:'hd',t:'Ông H để trống phòng đến 19/09, đúng cam kết giữ phòng ở Điều 2 hợp đồng.',s:'Ông H giữ phòng đúng hẹn'}],
-    x:['Phiếu thu cho thấy ông H nhận cọc trái phép nên phải trả lại.']},
-c2:{p:[{a:'gv',b:'sk',t:'Khoản vay có thật: số tiền và ngày trên giấy vay khớp với lần chuyển khoản.',s:'Khoản vay có thật'},
-       {a:'zl',b:'gv',t:'Quá hạn trả, anh K vẫn nhắn xin gia hạn khoản 60 triệu, tức thừa nhận còn nợ.',s:'Thừa nhận còn nợ'}],
-    x:['Anh K mua xe máy mới bằng chính tiền vay nên phải trả gấp đôi.']},
-c3:{p:[{a:'nq',b:'cc',t:'Đi muộn 4 lần chỉ thuộc mức khiển trách trong nội quy, không phải lý do cho thôi việc.',s:'Vi phạm nhẹ, không thể sa thải'},
-       {a:'tb',b:'tn',t:'Công ty chủ động cho bà M nghỉ ngay, còn bà M nói vẫn muốn đi làm.',s:'Công ty đuổi, không phải tự nghỉ'}],
-    x:['Hợp đồng không thời hạn nên công ty được chấm dứt bất cứ lúc nào.']},
-c4:{p:[{a:'bb',b:'bv',t:'Hành vi vượt đèn đỏ của anh D gây ra thương tích gãy chân của chị T.',s:'Lỗi gây ra thương tích'},
-       {a:'bv',b:'hd',t:'Khoản 20 triệu có chứng từ và khớp với thương tích, hư hỏng thực tế.',s:'Thiệt hại có chứng từ'}],
-    x:['Chị T có giấy phép lái xe nên anh D phải bồi thường gấp đôi.']},
-c6:{p:[{a:'gv',b:'dk',t:'Từ hạn trả 15/03/2020 đến ngày kiện 20/05/2024 đã quá 3 năm thời hiệu.',s:'Quá thời hiệu 3 năm'},
-       {a:'tn',b:'dk',t:'Trước ngày kiện, không có lần nào anh N thừa nhận nợ để thời hiệu tính lại.',s:'Không có lần thừa nhận nợ'}],
-    x:['Anh N đứng tên đất nên khoản nợ không bao giờ hết thời hiệu.']},
-c7:{p:[{a:'bl',b:'tm',t:'Lương thử việc thực nhận 7 triệu chỉ bằng 70% mức 10 triệu ghi trong thư mời.',s:'Chỉ trả 70% lương'},
-       {a:'tn',b:'bl',t:'Chị P phản đối mức 70%, việc nhận lương thấp không phải tự nguyện thỏa thuận.',s:'Không tự nguyện chấp nhận'}],
-    x:['Chị P đạt thử việc nên công ty không phải trả thêm.']},
-c8:{p:[{a:'sk',b:'hd',t:'Lương tháng 3 và tháng 4 trả trễ so với ngày 10 hằng tháng trong hợp đồng.',s:'Trả lương trễ hạn'},
-       {a:'tb',b:'tn',t:'Anh Q báo rõ lý do nghỉ và công ty xác nhận đã nhận thông báo.',s:'Đã báo, công ty đã nhận'}],
-    x:['Nội quy yêu cầu báo trước 45 ngày nên anh Q phải bồi thường.']},
-c9:{p:[{a:'cc',b:'bl',t:'20 giờ làm thêm được xác nhận nhưng chỉ trả bằng 100% lương giờ.',s:'Trả thiếu giờ làm thêm'},
-       {a:'tn',b:'cc',t:'Chị H làm thêm theo yêu cầu của quản lý, và quản lý đã ký xác nhận số giờ.',s:'Làm thêm theo yêu cầu'}],
-    x:['Nội quy trả 100% nên công ty đã làm đúng luật.']}
+c1:{p:[{a:'zl',b:'hd',t:'Chị H. tự nghỉ ngang trước hạn một năm, nên theo Điều 3 hợp đồng chị không được nhận lại cọc.',s:'Nghỉ trước hạn → mất cọc'},
+       {a:'xm',b:'hd',t:'Bà O. giao mặt bằng đúng như hợp đồng, nên bà không phải bên vi phạm.',s:'Bà O. không vi phạm'}],
+    x:['Phiếu thu cho thấy bà O. phải trả lại một nửa tiền cọc.']},
+c2:{p:[{a:'gv',b:'sk',t:'Khoản vay có thật: số tiền trên biên nhận khớp với lời thừa nhận của ông K. tại buổi hòa giải.',s:'Khoản vay có thật'},
+       {a:'zl',b:'gv',t:'Quá hạn trả, ông K. vẫn nhắn xin khất khoản 100 triệu, tức thừa nhận còn nợ.',s:'Thừa nhận còn nợ'}],
+    x:['Ông K. sửa nhà bằng tiền vay nên phải trả gấp đôi.']},
+c3:{p:[{a:'tb',b:'tn',t:'Công ty chủ động cho anh H. nghỉ ngay ngày 17/06, còn anh H. nói vẫn muốn đi làm.',s:'Công ty cho nghỉ, không phải tự nghỉ'},
+       {a:'nq',b:'tb',t:'Quyết định thôi việc ra sau khi đã cho nghỉ hơn một tháng và không có căn cứ luật.',s:'Hợp thức hóa sau, thiếu căn cứ'}],
+    x:['Anh H. được trả đủ lương tháng 5 nên công ty được cho nghỉ bất cứ lúc nào.']},
+c4:{p:[{a:'bb',b:'bv',t:'Ông K. không giảm tốc độ đã gây ra thương tích 41% cho ông T.',s:'Lỗi của ông K. gây thương tích'},
+       {a:'bv',b:'hd',t:'Thiệt hại 185 triệu có chứng từ và tương xứng với mức tổn thương 41%.',s:'Thiệt hại có chứng từ'}],
+    x:['Ông K. đã đưa 35 triệu nên không phải bồi thường thêm.']},
+c6:{p:[{a:'gv',b:'tn',t:'Bà B. vay 37 triệu và chỉ trả một tháng lãi, tiền gốc vẫn nằm trong tay bà B.',s:'Gốc chưa trả'},
+       {a:'dk',b:'gv',t:'Chị T. chỉ đòi lại đúng 37 triệu tiền gốc ghi trong giấy nợ, tức đòi lại tài sản của mình.',s:'Đòi lại tài sản'}],
+    x:['Bà B. đứng tên đất nên khoản nợ không bao giờ hết thời hiệu.']},
+c7:{p:[{a:'bl',b:'tm',t:'Từ thư mời tháng 3 đến ngày nghỉ tháng 11/2022, bà N. làm chưa đủ 12 tháng.',s:'Chưa đủ 12 tháng'},
+       {a:'tn',b:'bl',t:'Bà N. nộp đơn và nghỉ chỉ sau 4 ngày, không đủ thời hạn báo trước.',s:'Nghỉ không báo trước đủ'}],
+    x:['Bà N. có bằng cử nhân nên được trợ cấp thôi việc gấp đôi.']},
+c8:{p:[{a:'tb',b:'hd',t:'Hợp đồng không thời hạn buộc báo trước 45 ngày, nhưng ông T. nghỉ ngay từ 16/02/2024.',s:'Không báo trước 45 ngày'},
+       {a:'sk',b:'tb',t:'Công ty trả lương đúng hạn, nên ông T. không có lý do được nghỉ không báo trước.',s:'Không có lý do chính đáng'}],
+    x:['Ông T. ký thỏa thuận bảo mật nên phải bồi thường gấp đôi.']},
+c9:{p:[{a:'cc',b:'bl',t:'19,5 giờ làm thêm được xác nhận nhưng bảng lương không có khoản tiền làm thêm nào.',s:'Làm thêm chưa được trả'},
+       {a:'tn',b:'cc',t:'Ông L. làm thêm theo yêu cầu của quản lý, và quản lý đã ký xác nhận số giờ.',s:'Làm thêm theo yêu cầu'}],
+    x:['Bảng tự kê đã đủ để buộc công ty trả 358 triệu.']}
 };
 const NOLINK='Hai tài liệu này không chứng minh điều gì cho vụ án, bỏ nối.';
 </script>
@@ -660,24 +648,24 @@ c4:{k:'Bồi thường thiệt hại ngoài hợp đồng',p:'Người có hành
  m:'Cho rằng chỉ cần chỉ ra lỗi bất kỳ của bên bị hại là bên gây thiệt hại thoát trách nhiệm. Lỗi của bên bị hại chỉ làm giảm phần tương ứng với lỗi đó.',
  q:[{q:'Chi phí sửa xe máy bị hỏng sau va chạm thuộc loại thiệt hại nào?',o:['Thiệt hại do tài sản bị xâm phạm','Thiệt hại về tinh thần','Không được bồi thường'],a:0,e:'Điều 589 quy định thiệt hại do tài sản bị xâm phạm, gồm chi phí sửa chữa, khắc phục.'},
     {q:'Bên bị hại cũng có lỗi một phần. Điều gì xảy ra?',o:['Bên gây hại không phải bồi thường gì','Bên bị hại không được bồi thường phần thiệt hại do lỗi của mình','Bên gây hại phải bồi thường gấp đôi'],a:1,e:'Điều 585 loại trừ phần thiệt hại xảy ra do lỗi của chính bên bị thiệt hại.'}]},
-c6:{k:'Thời hiệu khởi kiện',p:'Tranh chấp hợp đồng có thời hiệu khởi kiện 03 năm kể từ ngày người có quyền biết hoặc phải biết quyền của mình bị xâm phạm. Tòa không tự áp dụng thời hiệu mà chỉ áp dụng khi một bên yêu cầu, và yêu cầu phải đưa ra trước khi Tòa sơ thẩm ra bản án. Nếu bên có nghĩa vụ thừa nhận nợ hoặc trả một phần, thời hiệu được tính lại từ đầu.',
- a:[['Điều 429 BLDS 2015','Thời hiệu khởi kiện tranh chấp hợp đồng 03 năm'],['Điều 149 BLDS 2015','Tòa áp dụng thời hiệu theo yêu cầu của đương sự'],['Điều 157 BLDS 2015','Các trường hợp thời hiệu bắt đầu lại']],
- m:'Quên rằng một tin nhắn thừa nhận nợ có thể làm thời hiệu bắt đầu lại. Luôn rà lịch sử liên lạc trước khi kết luận hết thời hiệu.',
- q:[{q:'Bị đơn không nêu gì về thời hiệu. Tòa có tự áp dụng thời hiệu không?',o:['Có, Tòa luôn tự áp dụng','Không, chỉ áp dụng khi có yêu cầu của một bên','Chỉ áp dụng nếu Viện kiểm sát đề nghị'],a:1,e:'Điều 149: Tòa chỉ áp dụng thời hiệu theo yêu cầu của một bên hoặc các bên.'},
-    {q:'Năm thứ hai sau hạn trả, bên vay nhắn "anh sẽ trả 80 triệu". Hệ quả?',o:['Không ảnh hưởng gì','Thời hiệu khởi kiện bắt đầu lại','Khoản nợ được xóa'],a:1,e:'Điều 157: bên có nghĩa vụ thừa nhận nghĩa vụ thì thời hiệu bắt đầu lại.'}]},
-c7:{k:'Thử việc',p:'Hai bên có thể thỏa thuận thử việc, và chỉ được thử việc một lần cho một công việc. Thời gian thử việc tối đa phụ thuộc vào tính chất công việc. Lương thử việc do hai bên thỏa thuận nhưng ít nhất bằng 85% mức lương của công việc đó.',
- a:[['Điều 24 BLLĐ 2019','Thỏa thuận thử việc'],['Điều 25 BLLĐ 2019','Thời gian thử việc tối đa theo loại công việc'],['Điều 26 BLLĐ 2019','Tiền lương thử việc ít nhất 85%']],
- m:'Chấp nhận mức 70% theo quy chế công ty hoặc viện dẫn Bộ luật Lao động 2012 đã hết hiệu lực. Bộ luật Lao động 2019 quy định mức tối thiểu là 85%.',
- q:[{q:'Lương chính thức 10 triệu. Lương thử việc thấp nhất hợp pháp là bao nhiêu?',o:['7 triệu','8,5 triệu','10 triệu'],a:1,e:'Điều 26: ít nhất 85%, tức 8,5 triệu.'},
-    {q:'Công việc cần trình độ đại học (như kế toán). Thời gian thử việc tối đa là?',o:['30 ngày','60 ngày','180 ngày'],a:1,e:'Điều 25: không quá 60 ngày với công việc cần trình độ từ cao đẳng trở lên.'}]},
-c8:{k:'Quyền nghỉ việc của người lao động',p:'Người lao động được đơn phương chấm dứt hợp đồng nhưng thường phải báo trước, với hợp đồng không thời hạn là ít nhất 45 ngày. Tuy nhiên luật cho phép nghỉ không cần báo trước trong một số trường hợp, như không được trả đủ lương hoặc trả lương không đúng thời hạn, bị ngược đãi hoặc quấy rối.',
- a:[['Điều 35 BLLĐ 2019','Quyền đơn phương chấm dứt của người lao động'],['Điều 97 BLLĐ 2019','Kỳ hạn trả lương và trường hợp được chậm'],['Điều 40 BLLĐ 2019','Nghĩa vụ khi người lao động nghỉ trái luật']],
- m:'Nghĩ rằng nội quy công ty (ví dụ báo trước 45 ngày) luôn ràng buộc. Khi luật cho phép nghỉ không cần báo trước, nội quy không thể bắt buộc ngược lại.',
- q:[{q:'Hợp đồng không thời hạn, trường hợp thông thường người lao động phải báo trước ít nhất?',o:['30 ngày','45 ngày','3 ngày'],a:1,e:'Điều 35: ít nhất 45 ngày với hợp đồng không xác định thời hạn.'},
-    {q:'Trường hợp nào người lao động được nghỉ không cần báo trước?',o:['Muốn đổi công ty khác lương cao hơn','Bị trả lương không đúng thời hạn','Không thích quản lý mới'],a:1,e:'Điều 35 cho phép nghỉ không báo trước khi không được trả đủ lương hoặc trả không đúng hạn.'}]},
+c6:{k:'Thời hiệu khởi kiện và quyền đòi lại tài sản',p:'Tranh chấp hợp đồng có thời hiệu khởi kiện 03 năm kể từ ngày người có quyền biết hoặc phải biết quyền của mình bị xâm phạm. Tuy nhiên luật không áp dụng thời hiệu với yêu cầu bảo vệ quyền sở hữu. Vì vậy trong nhiều vụ đòi nợ kiện muộn, Tòa vẫn buộc trả tiền gốc theo quan hệ đòi lại tài sản; phần dễ mất là tiền lãi theo hợp đồng.',
+ a:[['Điều 429 BLDS 2015','Thời hiệu khởi kiện tranh chấp hợp đồng 03 năm'],['Khoản 2 Điều 155 BLDS 2015','Không áp dụng thời hiệu với yêu cầu bảo vệ quyền sở hữu'],['Điều 166 BLDS 2015','Quyền đòi lại tài sản']],
+ m:'Nghĩ rằng quá 3 năm là mất trắng khoản cho vay. Thực tiễn xét xử cho thấy tiền gốc vẫn có thể đòi được; cần xác định đúng mình đang đòi gốc hay đòi lãi.',
+ q:[{q:'Cho vay năm 2017, kiện năm 2022 chỉ để đòi lại tiền gốc. Trong bản án 219/2022/DS-ST, Tòa xử thế nào?',o:['Bác đơn vì hết thời hiệu','Buộc trả tiền gốc theo quan hệ đòi lại tài sản','Buộc trả gốc và lãi 1,5%/tháng'],a:1,e:'Tòa xác định thời hiệu hợp đồng đã hết nhưng vẫn buộc trả 37 triệu tiền gốc theo Điều 166.'},
+    {q:'Thời hiệu khởi kiện tranh chấp hợp đồng theo Bộ luật Dân sự 2015 là bao lâu?',o:['02 năm','03 năm','05 năm'],a:1,e:'Điều 429: 03 năm. Mức 02 năm là của Bộ luật Dân sự 2005 đã hết hiệu lực.'}]},
+c7:{k:'Trợ cấp thôi việc',p:'Trợ cấp thôi việc chỉ trả cho người lao động đã làm việc thường xuyên từ đủ 12 tháng trở lên, mỗi năm làm việc được một nửa tháng lương. Người lao động tự nghỉ trái luật, chẳng hạn không báo trước đủ thời hạn, thì không được trợ cấp thôi việc. Nếu hết thử việc mà vẫn tiếp tục làm, hai bên được coi là đã giao kết hợp đồng lao động dù chưa ký giấy.',
+ a:[['Điều 46 BLLĐ 2019','Điều kiện và mức trợ cấp thôi việc'],['Điều 35 BLLĐ 2019','Thời hạn báo trước khi người lao động nghỉ'],['Điều 40 BLLĐ 2019','Hệ quả khi người lao động nghỉ trái luật']],
+ m:'Nghĩ rằng cứ nghỉ việc là được một tháng lương trợ cấp. Cần đủ 12 tháng làm việc và nghỉ đúng luật.',
+ q:[{q:'Làm việc 7 tháng rồi nghỉ đúng luật. Người lao động có được trợ cấp thôi việc không?',o:['Có, một tháng lương','Không, vì chưa đủ 12 tháng','Có, nửa tháng lương'],a:1,e:'Điều 46 yêu cầu làm việc thường xuyên từ đủ 12 tháng trở lên.'},
+    {q:'Hết thử việc, công ty chưa ký hợp đồng nhưng người lao động vẫn đi làm. Theo Án lệ 20/2018/AL thì sao?',o:['Hai bên không có quan hệ lao động','Coi như đã giao kết hợp đồng lao động','Người lao động vẫn đang thử việc'],a:1,e:'Án lệ 20/2018/AL: tiếp tục làm sau thử việc thì coi như đã giao kết hợp đồng lao động.'}]},
+c8:{k:'Người lao động nghỉ ngang',p:'Người lao động được quyền nghỉ việc nhưng phải báo trước, với hợp đồng không thời hạn là ít nhất 45 ngày. Chỉ một số trường hợp như bị nợ lương, bị ngược đãi mới được nghỉ không báo trước. Nghỉ trái luật thì mất trợ cấp thôi việc, phải bồi thường nửa tháng lương và tiền lương tương ứng những ngày không báo trước.',
+ a:[['Điều 35 BLLĐ 2019','Quyền nghỉ việc và thời hạn báo trước'],['Điều 39 BLLĐ 2019','Thế nào là đơn phương chấm dứt trái luật'],['Điều 40 BLLĐ 2019','Nghĩa vụ khi người lao động nghỉ trái luật']],
+ m:'Nghĩ rằng nghỉ ngang chỉ mất tháng lương cuối. Theo luật, người lao động còn phải bồi thường và không được trợ cấp thôi việc.',
+ q:[{q:'Hợp đồng không thời hạn, người lao động phải báo trước ít nhất bao lâu?',o:['30 ngày','45 ngày','3 ngày'],a:1,e:'Điều 35: ít nhất 45 ngày với hợp đồng không xác định thời hạn.'},
+    {q:'Lương 5.250.000đ, nghỉ ngang không báo trước 45 ngày. Bồi thường theo bản án 01/2024/LĐ-ST là bao nhiêu?',o:['2.625.000đ','10.500.000đ','5.250.000đ'],a:1,e:'Nửa tháng lương 2.625.000đ cộng 1,5 tháng lương cho 45 ngày không báo trước 7.875.000đ.'}]},
 c9:{k:'Làm thêm giờ',p:'Giờ làm thêm được trả ít nhất 150% lương giờ vào ngày thường, 200% vào ngày nghỉ hằng tuần và 300% vào ngày lễ, Tết. Luật còn giới hạn số giờ làm thêm theo ngày, tháng và năm, và công ty phải có sự đồng ý của người lao động.',
  a:[['Điều 98 BLLĐ 2019','Tiền lương làm thêm giờ'],['Điều 107 BLLĐ 2019','Giới hạn và điều kiện làm thêm giờ']],
- m:'Trả làm thêm giờ bằng đúng lương giờ thường vì nội quy ghi vậy. Mức tối thiểu của luật luôn đứng trên nội quy.',
+ m:'Tự kê số giờ làm thêm mà không có chấm công xác nhận. Tòa chỉ chấp nhận những giờ có chứng cứ, và yêu cầu quá thời hiệu sẽ bị đình chỉ.',
  q:[{q:'Làm thêm vào ngày nghỉ hằng tuần, mức trả tối thiểu là?',o:['150%','200%','300%'],a:1,e:'Điều 98: ít nhất 200% vào ngày nghỉ hằng tuần.'},
     {q:'Theo Điều 107, số giờ làm thêm tối đa trong một tháng là?',o:['20 giờ','40 giờ','100 giờ'],a:1,e:'Điều 107 giới hạn không quá 40 giờ trong một tháng.'}]}
 };
@@ -686,9 +674,11 @@ c9:{k:'Làm thêm giờ',p:'Giờ làm thêm được trả ít nhất 150% lư�
 // ---------- helpers ----------
 const $=s=>document.querySelector(s);
 const app=$('#app');
-const CHAPX={dansu:{n:'Luật Dân sự',d:'Đặt cọc, vay tài sản, bồi thường ngoài hợp đồng, thời hiệu'},laodong:{n:'Luật Lao động',d:'Chấm dứt hợp đồng, lương thử việc, làm thêm giờ'}};
+const CHAPX={dansu:{n:'Luật Dân sự',d:'Đặt cọc, vay tài sản, bồi thường ngoài hợp đồng, thời hiệu'},laodong:{n:'Luật Lao động',d:'Chấm dứt hợp đồng, trợ cấp thôi việc, làm thêm giờ'}};
 const DIFF={c1:'Dễ',c2:'Dễ',c3:'Trung bình',c4:'Khó',c6:'Khó',c7:'Trung bình',c8:'Khó',c9:'Trung bình'};
 const getCase=id=>CASES.find(c=>c.id===id);
+function srcBox(c,full){const s=c.src;if(!s)return '';return `<div class="srcb"><div class="mono">DỰA TRÊN BẢN ÁN THẬT</div><b>${esc(s.so)}</b><div class="mu">${esc(s.toa)} · ngày ${esc(s.ngay)}</div>${full?`<p><b>Phán quyết thật:</b> ${esc(s.kq)}</p><p><b>Game đã đổi:</b> ${esc(s.doi)}</p>`:''}<a href="${esc(s.url)}" target="_blank" rel="noopener">Đọc toàn văn bản án ↗</a></div>`}
+
 // ---------- gói Pro: dùng thử 3 ngày rồi 29.000đ tháng đầu ----------
 let PWP='trial';
 function proState(){try{return JSON.parse(localStorage.getItem('hsl_pro')||'null')}catch(e){return null}}
@@ -769,7 +759,7 @@ function home(){
     <a class="btn g" href="#/giangvien">Vào cổng giảng viên</a>
   </div></section>
   <footer class="ft"><div class="wrap">
-    <div class="disc"><b>LƯU Ý</b> Toàn bộ tình huống là hư cấu, lấy cảm hứng từ thực tiễn xét xử nhằm rèn luyện tư duy pháp lý. Số điều luật chỉ để minh họa và cần luật sư hoặc giảng viên kiểm duyệt trước khi dùng thật. Sổ tay AI có thể trả lời sai.</div>
+    <div class="disc"><b>LƯU Ý</b> Mỗi hồ sơ được dựng lại từ một bản án thật đã công bố công khai (Cổng thông tin công bố bản án của Tòa án nhân dân, congbobanan.toaan.gov.vn), có ghi số bản án và phán quyết thật để đối chiếu. Tên đương sự được ẩn, một số chứng cứ được rút gọn hoặc dựng thêm để chơi. Nội dung cần giảng viên kiểm duyệt trước khi dùng giảng dạy. Sổ tay AI có thể trả lời sai.</div>
     <div class="end">MỖI HỒ SƠ LÀ MỘT TÌNH HUỐNG. MỖI TÌNH HUỐNG LÀ MỘT BÀI HỌC.</div>
     <div class="mono">Bản dựng thử (MVP) cho tiểu luận môn Khởi nghiệp và Đổi mới sáng tạo. Ảnh minh họa (bàn làm việc, giấy, điện thoại) được tạo bằng AI (Google Gemini).</div>
   </div></footer>`;
@@ -864,6 +854,7 @@ function caseDetail(id){
     <h1 style="font-size:34px;margin:6px 0 10px">${esc(c.title)}</h1>
     <div class="im" style="height:150px;border:1px solid var(--bd);margin-bottom:16px">${caseArt(id)}</div>
     <h3 style="font-size:17px;margin-bottom:6px">Tóm tắt</h3><p style="color:var(--mu)">${esc(c.brief)}</p>
+    ${srcBox(c,false)}
     <h3 style="font-size:17px;margin:16px 0 6px">Nhiệm vụ điều tra</h3><p style="color:var(--mu)">Bạn là ${esc(c.role)}. ${esc(c.task)}</p>
    </div>
    <div>
@@ -1222,6 +1213,7 @@ function toVerdict(){gc(RS.rep>0?'choi/thang-vu':'choi/thua-vu',(RS.rep>0?'Thắ
 function verdictHtml(){const w=RS.rep>0,r=Math.max(RS.rep,0);const rank=r>=5?'Xuất sắc':r>=3?'Đạt':w?'Thắng sát nút':'Cần ôn lại';
   return `<div class="vd"><div class="stp ${w?'w':'l'}">${w?'THẮNG KIỆN':'THUA KIỆN'}</div>
   <p style="color:var(--mu);max-width:65ch">${!w&&RS.loseWhy?esc(RS.loseWhy)+' ':''}${esc(w?K.winT:K.loseT)} Uy tín còn lại ${r}/5, xếp loại <b style="color:var(--tx)">${rank}</b>.</p>
+  ${srcBox(K,true)}
   ${svBlock()}
   ${ghiDanhHtml(w)}
   <div class="rep"><div class="hd"><span class="mono">BÁO CÁO ĐIỀU TRA · ${caseCode(K.id)}</span><span class="mono">${esc(K.title)}</span></div>
