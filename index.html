@@ -301,6 +301,17 @@ a.ch:hover{border-color:var(--rw);border-top-color:var(--c2)}
 .doc .sg{display:flex;justify-content:space-around;margin-top:18px;font-size:14px;text-align:center}.doc .sg i{display:block;font-family:cursive;color:#27408b;font-size:20px}
 .fm{background:var(--card);border:1px solid var(--bd);padding:18px;max-width:420px;width:100%;margin-top:60px}
 .fm h3{margin-bottom:10px}.fm label{display:block;font:11px var(--m);letter-spacing:.1em;color:var(--mu);margin:10px 0 4px;text-transform:uppercase}
+.pw{background:var(--card);border:1px solid var(--bd);max-width:460px;width:100%;margin:auto;position:relative;padding:26px 22px 20px;box-shadow:0 20px 50px #000a}
+.pw .x{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--mu);font-size:24px;cursor:pointer;width:44px;height:44px}
+.pw h2{font:700 24px var(--h);letter-spacing:.06em;margin:4px 0 10px}
+.pw ul{list-style:none;padding:0;margin:0 0 16px}.pw li{padding:4px 0 4px 26px;position:relative;font-size:14px}.pw li::before{content:"✓";position:absolute;left:4px;color:var(--rw);font-weight:700}
+.po{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--up);border:1px solid var(--bd);color:var(--tx);padding:14px;margin:0 0 10px;cursor:pointer;position:relative;font:inherit}
+.po.on{border:2px solid var(--rw);background:#2a1416}
+.po .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--mu);flex:none}.po.on .rd{border:6px solid #fff}
+.po b{display:block;font-size:16px}.po small{color:var(--mu);font-size:13px}
+.po .bd{position:absolute;right:-1px;top:-11px;background:var(--rw);color:#fff;font:600 11px var(--m);padding:2px 8px;letter-spacing:.04em}
+.pw .cta{width:100%;font-size:16px;padding:15px;margin-top:4px;cursor:pointer}
+.pw .fine{font-size:12px;color:var(--mu);line-height:1.5;margin:12px 0 0}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--up);border:1px solid var(--bd);padding:8px 16px;font:13px var(--m);z-index:70}
 .vd{max-width:860px;margin:0 auto;padding:30px 20px 60px}
 .rep{border:1px solid var(--bd);background:var(--card);padding:22px;margin-top:16px}
@@ -320,7 +331,7 @@ a.ch:hover{border-color:var(--rw);border-top-color:var(--c2)}
 <nav class="top"><div class="wrap">
 <a class="logo" href="#/"><img src="icon.png" alt="" width="32" height="32" style="border-radius:50%;display:block"><span><b>HỒ SƠ LUẬT</b><small>LEGAL CASE FILE SYSTEM</small></span></a>
 <button class="burger" id="bg" aria-label="Menu">MENU</button>
-<div class="links" id="lk"><a href="#/" data-k="home">Trang chủ</a><a href="#/library" data-k="library">Hồ sơ vụ án</a><a href="#/how" data-k="how">Cách chơi</a><a href="#/giangvien" data-k="gv">Cổng giảng viên</a></div>
+<div class="links" id="lk"><a href="#/" data-k="home">Trang chủ</a><a href="#/library" data-k="library">Hồ sơ vụ án</a><a href="#/how" data-k="how">Cách chơi</a><a href="#/giangvien" data-k="gv">Cổng giảng viên</a><a href="#" onclick="event.preventDefault();proSheet()" style="color:var(--rw)">Gói Pro</a></div>
 </div></nav>
 <div id="app"></div>
 <div class="md" id="md" hidden><div id="mdc"></div></div>
@@ -678,6 +689,24 @@ const app=$('#app');
 const CHAPX={dansu:{n:'Luật Dân sự',d:'Đặt cọc, vay tài sản, bồi thường ngoài hợp đồng, thời hiệu'},laodong:{n:'Luật Lao động',d:'Chấm dứt hợp đồng, lương thử việc, làm thêm giờ'}};
 const DIFF={c1:'Dễ',c2:'Dễ',c3:'Trung bình',c4:'Khó',c6:'Khó',c7:'Trung bình',c8:'Khó',c9:'Trung bình'};
 const getCase=id=>CASES.find(c=>c.id===id);
+// ---------- gói Pro: dùng thử 3 ngày rồi 29.000đ tháng đầu ----------
+let PWP='trial';
+function proState(){try{return JSON.parse(localStorage.getItem('hsl_pro')||'null')}catch(e){return null}}
+function fmtD(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
+function proSheet(){gc('pro/xem-bang-gia','Xem bảng giá Pro');const s=proState();const m=$('#md'),c=$('#mdc');
+ if(s){const end=new Date(s.start+3*864e5);c.innerHTML=`<div class="pw"><button class="x" aria-label="Đóng" onclick="proClose()">×</button><div class="mono">HỒ SƠ LUẬT PRO</div><h2>${s.plan==='trial'?'Bạn đang dùng thử Pro':'Bạn đã đăng ký Pro'}</h2><p style="color:var(--mu);font-size:14px">${s.plan==='trial'?'Dùng thử miễn phí đến hết ngày '+fmtD(end)+'. Sau đó 29.000đ cho tháng đầu, từ tháng thứ hai 39.000đ/tháng.':'Gói 39.000đ/tháng.'}</p><p class="fine">Bản thử nghiệm: chưa thu tiền thật.</p><button class="btn cta" onclick="proClose()">Tiếp tục điều tra</button></div>`;m.hidden=false;return}
+ const opt=(k,t1,t2,bd)=>`<button class="po ${PWP===k?'on':''}" onclick="PWP='${k}';proSheet()" aria-pressed="${PWP===k}">${bd?'<span class="bd">'+bd+'</span>':''}<span class="rd"></span><span><b>${t1}</b><small>${t2}</small></span></button>`;
+ c.innerHTML=`<div class="pw"><button class="x" aria-label="Đóng" onclick="proClose()">×</button>
+ <div class="mono">HỒ SƠ LUẬT PRO</div><h2>MỞ TOÀN BỘ HỒ SƠ</h2>
+ <ul><li>Mọi vụ án ở tất cả các chương</li><li>Bẫy luật khó hơn, phiên tòa nhiều lượt hơn</li><li>Hỏi Sổ tay AI không giới hạn</li></ul>
+ ${opt('trial','3 ngày dùng thử miễn phí','Sau đó 29.000đ tháng đầu, 39.000đ/tháng từ tháng thứ hai','Ưu đãi tốt nhất')}
+ ${opt('month','Hàng tháng 39.000đ','Thanh toán ngay, không có thời gian dùng thử')}
+ <button class="btn cta" onclick="proGo()">${PWP==='trial'?'Dùng thử miễn phí 3 ngày':'Đăng ký 39.000đ/tháng'}</button>
+ <p class="fine">Trong 3 ngày dùng thử không thu tiền. Hết dùng thử, gói chuyển sang 29.000đ cho tháng đầu và 39.000đ/tháng từ tháng thứ hai; hủy bất cứ lúc nào trước khi hết dùng thử thì không bị tính phí. Thanh toán qua ví MoMo hoặc ZaloPay. <b>Bản thử nghiệm: chưa thu tiền thật.</b></p></div>`;
+ m.hidden=false}
+function proGo(){const s={plan:PWP,start:Date.now()};try{localStorage.setItem('hsl_pro',JSON.stringify(s))}catch(e){}
+ gc(PWP==='trial'?'pro/dung-thu-3-ngay':'pro/dang-ky-thang',PWP==='trial'?'Bấm dùng thử Pro 3 ngày':'Bấm đăng ký Pro tháng');proSheet()}
+function proClose(){$('#md').hidden=true;$('#mdc').innerHTML=''}
 function toast(t){const e=$('#tst');e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,1800)}
 function store(id,v){try{localStorage.setItem('hsl_'+id,JSON.stringify(v))}catch(e){}}
 function load(id){try{return JSON.parse(localStorage.getItem('hsl_'+id)||'null')}catch(e){return null}}
@@ -836,6 +865,7 @@ function caseDetail(id){
     <div class="file"><h3>THÔNG TIN HỒ SƠ</h3>
      <dl class="kv"><dt>Chương</dt><dd>${CHAPX[c.chap].n}</dd><dt>Độ khó</dt><dd>${DIFF[id]}</dd><dt>Trạng thái</dt><dd>Chưa giải quyết</dd><dt>Chứng cứ</dt><dd>${c.ev.length} tài liệu</dd><dt>Điều luật</dt><dd>${c.law.length} điều để tra</dd><dt>Vai của bạn</dt><dd>${esc(c.role)}</dd></dl>
      <div class="row"><a class="btn" href="#/room/${id}" style="width:100%;text-align:center">Tiến hành điều tra</a></div>
+     ${c.free?'':'<button class="btn g" style="width:100%;margin-top:8px;cursor:pointer" onclick="proSheet()">Mở gói Pro · dùng thử 3 ngày</button>'}
      <p class="mono" style="margin-top:10px">Tiến độ và ghi chú được lưu trên trình duyệt của bạn.</p>
     </div>
    </div>
